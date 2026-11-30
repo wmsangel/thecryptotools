@@ -34,7 +34,7 @@ const guide: Guide = {
       "Each manual compound costs gas, so daily compounding isn't always worth it on small positions.",
       "Advertised yields move constantly with pool size and token prices — treat them as a snapshot.",
     ] },
-    { type: "p", text: "Use the calculators below to convert between APR and APY and to project how compounding grows a balance over time." },
+    { type: "p", text: "Use the calculators below to convert between APR and APY and to project how compounding grows a balance over time. For the same conversion on ordinary loans and savings rather than crypto yield, a [general APR calculator](https://calclumen.com/en/apr-calculator) does the arithmetic with fees and payment schedules included." },
     { type: "tool", slug: "compound-interest-calculator" },
   ],
   faq: [

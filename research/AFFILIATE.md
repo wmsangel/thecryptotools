@@ -98,6 +98,14 @@
 - AliExpress и GetYourGuide на сайте не используются (в коде их нет).
 - События воронки: `cta_view` (ссылка показана) → `affiliate_click` (нажата, только доверенное) + маячок `b.izntools.com` (то же + `tool_opened`/`tool_used`/`download`/`outbound_click`).
 
+## CJ Affiliate (30.11.2026)
+
+- **Площадка thecryptotools добавлена** в CJ через Chrome владельца: «TheCryptoTools (thecryptotools.com) – Crypto Calculators», **Property ID 101945175**, Website, модель Content/Blog/Media (основная у аккаунта остаётся CalcLumen). Рядом площадки calclumen / rightweekend / almanackit.
+- **Каталог крипто/финтех (Clear Filters — по умолчанию стоит фильтр KYRGYZSTAN и каталог пуст):** поиск «crypto/bitcoin/wallet/ledger/tax» — крипто-программ почти нет. Единственная профильная: **Invity.io** (агрегатор обмена, интеграция с Trezor) — 350 CZK (~€14) за лид (установка приложения + регистрация), cookie 30 дней, рынок EEA+Швейцария, платная реклама (SEM) запрещена → **заявка подана 30.11, статус Pending Application** (ручная проверка рекламодателем). Ledger, биржи, Koinly/CoinLedger в CJ нет.
+- Смежное (безопасность кошельков), заявки НЕ подавал: 1Password (25% с продажи, EPC высокий), Surfshark (40%, «higher approval odds»), Dashlane, VeePN. Подать по решению, если нужен ещё один VPN/менеджер паролей в гайдах `crypto-wallet-security`.
+- **Когда одобрят:** взять ссылку в CJ, вписать в `platforms.ts` (slug `invity`, категория exchange/wallet), sub-id `sid` = placement (добавить `cj` в `netOf` скрипта `build-go-redirects.ts` → параметр `sid`), клик-тест по правилу «ссылка готова после клика». Гео-оговорка: показывать только ЕС/CH-трафику (рынок программы).
+- Awin закрыт для сети (автоотказ на уровне аккаунта владельца).
+
 ## Tangem (прямая партнёрка — ПЕРЕГОВОРЫ 16.11)
 
 Кошелёк-карта (NFC, без seed-фразы). Менеджер: **Alex Shulha, Influencer Manager**. Владелец отвечает сам, диспетчер готовит письмо.
