@@ -30,6 +30,10 @@
     "u": "https://coinledger.io?fpr=eb2ref",
     "n": "direct"
   },
+  "coinpanda": {
+    "u": "https://coinpanda.io/?ref=13fa1b4307e9",
+    "n": "direct"
+  },
   "crypto-com": {
     "u": "https://o10o.xyz/6ac88e093361d",
     "n": "indoleads"

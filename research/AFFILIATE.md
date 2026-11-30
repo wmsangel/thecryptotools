@@ -106,6 +106,14 @@
 - **Когда одобрят:** взять ссылку в CJ, вписать в `platforms.ts` (slug `invity`, категория exchange/wallet), sub-id `sid` = placement (добавить `cj` в `netOf` скрипта `build-go-redirects.ts` → параметр `sid`), клик-тест по правилу «ссылка готова после клика». Гео-оговорка: показывать только ЕС/CH-трафику (рынок программы).
 - Awin закрыт для сети (автоотказ на уровне аккаунта владельца).
 
+## Coinpanda (30.11.2026) — РАЗМЕЩЕНО (реферальная программа)
+
+- Своя программа Coinpanda (Nexus Finance Ltd), внешней сети нет. **Реферальная программа** (вступил через Chrome владельца: меню профиля → Invite Friends → Join Program): ссылка `https://coinpanda.io/?ref=13fa1b4307e9`, другу $15 скидка, нам 10% (до $40 за друга), кабинет `app.coinpanda.io/referral` (Signups / Buys / All-time Payout / Reward Balance). `app.coinpanda.io/affiliate` ведёт на ту же страницу.
+- **Премиум-партнёрка** (20% базово, до 40% по объёму, кастомная ссылка, Affiliate Dashboard): подаётся **письмом на affiliates@coinpanda.io** (кнопки заявки в кабинете нет) — письмо исходящее от имени владельца, нужен «да» (вопрос диспетчеру).
+- **Выплата:** terms — «generally via PayPal», минимум $100, запрос раз в 30 дней, холд 30 дней. Платёжные реквизиты вводит владелец (в кабинете «Request Payout»).
+- **Размещено:** `platforms.ts` (slug `coinpanda`, категория tax) → `/go/coinpanda` (гейт+токен; sub-id у программы нет — только реф-код, атрибуция по GA4/маячку placement) → tax-CTA на налоговых гайдах (`affiliate:"tax"`, рядом с Koinly/CoinLedger) и compare. Прод: клик-тест Chrome на `/guides/best-crypto-tax-software/` → `coinpanda.io/?ref=13fa1b4307e9` ✓; матрица гейта (Chrome полный → 302, голый URL/curl → 204) ✓.
+- Правила программы: не выдавать себя за Coinpanda, не рекламировать напрямую, без спама; ссылки disclosed (rel=sponsored).
+
 ## Tangem (прямая партнёрка — ПЕРЕГОВОРЫ 16.11)
 
 Кошелёк-карта (NFC, без seed-фразы). Менеджер: **Alex Shulha, Influencer Manager**. Владелец отвечает сам, диспетчер готовит письмо.

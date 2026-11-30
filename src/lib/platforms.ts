@@ -374,6 +374,19 @@ export const platforms: Platform[] = [
     url: "https://coinledger.io?fpr=eb2ref",
   },
   {
+    slug: "coinpanda",
+    name: "Coinpanda",
+    category: "tax",
+    icon: "🐼",
+    tagline: "Country-specific crypto tax reports",
+    bestFor: "Filers outside the US",
+    description:
+      "Coinpanda imports your exchange and wallet history and builds tax reports using the cost-basis method your country requires, covering gains, income and DeFi.",
+    highlights: ["FIFO, LIFO, HIFO & ACB methods", "Exchange & wallet imports", "DeFi and NFT support"],
+    bonus: "$15 off your first Coinpanda tax plan",
+    url: "https://coinpanda.io/?ref=13fa1b4307e9",
+  },
+  {
     slug: "cointracker",
     name: "CoinTracker",
     category: "tax",
