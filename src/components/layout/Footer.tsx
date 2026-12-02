@@ -99,7 +99,7 @@ export function Footer() {
               rel="nofollow noopener noreferrer"
               className="hover:text-brand-ink underline"
             >
-              izagorodnyi.dev
+              Igor Zagorodnyi
             </a>
           </p>
           <p>

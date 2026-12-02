@@ -45,19 +45,19 @@ export function SearchBar({ items }: { items: SearchItem[] }) {
   useEffect(() => setActive(0), [query]);
 
   /**
-   * Report the search term once typing settles, never per keystroke ("b", "bt",
-   * "btc" are one search, not three).
+   * Report one search once typing settles, never per keystroke ("b", "bt", "btc"
+   * are one search, not three).
    *
-   * `has_results: false` is the row worth reading: an on-site search that finds
-   * nothing is a visitor telling us, in their own words, which tool is missing.
-   * That is how "crypto mortgage calculator" would surface before Search
-   * Console ever shows it.
+   * NO query text is sent — it is user input (network rule, 02.12.2026: only
+   * `len`, `results`, `kind`). `kind: "empty"` is the row worth reading: searches
+   * that find nothing still show up as a count, and what people actually type for
+   * missing tools is read from Search Console, not from our own events.
    */
   useEffect(() => {
     const q = query.trim().toLowerCase();
     if (q.length < 3) return;
     const timer = setTimeout(() => {
-      track("search", { search_term: q.slice(0, 60), has_results: results.length > 0 });
+      track("search", { len: q.length, results: results.length, kind: results.length > 0 ? "tool" : "empty" });
     }, 900);
     return () => clearTimeout(timer);
   }, [query, results.length]);

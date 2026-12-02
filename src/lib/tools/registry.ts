@@ -25,6 +25,7 @@ import randomDataGenerator from "./configs/random-data-generator";
 import jsonGenerator from "./configs/json-generator";
 import satoshiConverter from "./configs/satoshi-converter";
 import impermanentLossCalculator from "./configs/impermanent-loss-calculator";
+import lpValueCalculator from "./configs/lp-value-calculator";
 import fundingRateCalculator from "./configs/funding-rate-calculator";
 import ethUnitConverter from "./configs/eth-unit-converter";
 import gasFeeCalculator from "./configs/gas-fee-calculator";
@@ -100,6 +101,7 @@ const builtinTools: ToolConfig[] = [
   jsonGenerator,
   satoshiConverter,
   impermanentLossCalculator,
+  lpValueCalculator,
   fundingRateCalculator,
   ethUnitConverter,
   gasFeeCalculator,

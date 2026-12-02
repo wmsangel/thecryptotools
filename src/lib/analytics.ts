@@ -91,6 +91,9 @@ function beaconPayload(
       return ["cta_view", out({ network: s(p.platform), placement: s(p.placement) })];
     case "outbound_click":
       return ["outbound_click", out({ host: s(p.host) })];
+    case "search":
+      // Length and kind only — never the text (network standard).
+      return ["search", out({ len: s(p.len), kind: s(p.kind) })];
     case "portfolio_run":
       return ["tool_used", { tool: "portfolio-analyzer", action: "run" }];
     case "backtest_run":

@@ -260,6 +260,9 @@ export function organizationJsonLd(): Record<string, unknown> {
       url: absoluteUrl(site.organization.logo),
     },
     sameAs: [...site.organization.sameAs],
+    // Who built it — name and site only (no address or phone), so search engines
+    // and AI answers can credit the right person.
+    founder: { "@type": "Person", name: "Igor Zagorodnyi", url: "https://izagorodnyi.dev" },
   };
 }
 

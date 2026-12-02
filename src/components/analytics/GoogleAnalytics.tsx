@@ -39,6 +39,10 @@ export function GoogleAnalytics() {
     `var s=document.createElement('script');s.async=true;` +
     `s.src='https://www.googletagmanager.com/gtag/js?id=${id}';` +
     `document.head.appendChild(s);` +
-    `gtag('js',new Date());gtag('config','${id}');})();`;
+    `gtag('js',new Date());` +
+    // Search parameters in the address bar are user input: cut them from page_location
+    // before GA4 sees it (q, s, query, search).
+    `var u=new URL(location.href);['q','s','query','search'].forEach(function(k){u.searchParams.delete(k)});` +
+    `gtag('config','${id}',{page_location:u.toString()});})();`;
   return <script dangerouslySetInnerHTML={{ __html: code }} />;
 }
