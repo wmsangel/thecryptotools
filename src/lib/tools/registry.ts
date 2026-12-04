@@ -26,6 +26,7 @@ import jsonGenerator from "./configs/json-generator";
 import satoshiConverter from "./configs/satoshi-converter";
 import impermanentLossCalculator from "./configs/impermanent-loss-calculator";
 import lpValueCalculator from "./configs/lp-value-calculator";
+import bitcoinFireCalculator from "./configs/bitcoin-fire-calculator";
 import fundingRateCalculator from "./configs/funding-rate-calculator";
 import ethUnitConverter from "./configs/eth-unit-converter";
 import gasFeeCalculator from "./configs/gas-fee-calculator";
@@ -102,6 +103,7 @@ const builtinTools: ToolConfig[] = [
   satoshiConverter,
   impermanentLossCalculator,
   lpValueCalculator,
+  bitcoinFireCalculator,
   fundingRateCalculator,
   ethUnitConverter,
   gasFeeCalculator,

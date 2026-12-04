@@ -58,7 +58,7 @@ function Offer({ p, placement, sub }: { p: Platform; placement: string; sub: str
 export function BuyCryptoCTA() {
   const country = useCountry();
   const exchanges = exchangesForCountry(country, 2);
-  const wallets = ["trezor", "ledger"]
+  const wallets = ["tangem", "trezor", "ledger"]
     .map((s) => platforms.find((p) => p.slug === s))
     .filter((p): p is Platform => !!p);
 

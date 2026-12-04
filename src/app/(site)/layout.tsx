@@ -5,6 +5,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { PriceTicker } from "@/components/PriceTicker";
 import { ThemeScript } from "@/components/ThemeScript";
+import { site } from "@/lib/site";
 import { ConsentModeScript } from "@/components/ConsentModeScript";
 import { AdSenseScript } from "@/components/ads/AdSenseScript";
 import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
@@ -41,14 +42,20 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
         <ThemeScript />
-        <ConsentModeScript />
-        {/* Must come after ConsentModeScript — consent defaults first, tags second. */}
-        <GoogleAnalytics />
-        <IznBeacon />
+        {site.adsenseClient ? (
+          <meta name="google-adsense-account" content={site.adsenseClient} />
+        ) : null}
         <AdSenseScript />
         <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
       </head>
       <body className="min-h-screen font-sans">
+        {/* Consent Mode v2 defaults: first child of <body>, not <head>. An inline
+            script in <head> next to adsbygoogle.js (which injects its own script at
+            the top of <head>) breaks hydration (React #418). It still runs at parse
+            time, long before the async AdSense/GA tags finish loading. */}
+        <ConsentModeScript />
+        <GoogleAnalytics />
+        <IznBeacon />
         {/* First tab stop on every page: the header alone is ~15 links, and a
             keyboard or screen-reader user should not walk them to reach the
             calculator they came for. */}

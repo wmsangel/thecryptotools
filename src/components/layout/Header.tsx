@@ -5,6 +5,7 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 import { Logo } from "@/components/Logo";
 import { MainNav } from "@/components/layout/MainNav";
 import Link from "next/link";
+import { NewYearAccent } from "@/components/layout/NewYearAccent";
 
 export function Header() {
   const searchIndex = getSearchIndex();
@@ -28,6 +29,7 @@ export function Header() {
         <MainNav categories={activeCategories} />
         <ThemeToggle />
       </div>
+      <NewYearAccent />
     </header>
   );
 }
