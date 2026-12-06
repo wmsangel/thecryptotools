@@ -78,7 +78,7 @@ const tool: ToolConfig = {
       breakdown: [
         { label: "Expected value / trade", value: `${fmtNumber(evPerTrade, 3)}% of capital`, emphasis: true },
         { label: "Losses in a row to hit ruin", value: Number.isFinite(lossesToRuin) ? fmtNumber(lossesToRuin, 0) : "—" },
-        { label: "Chance of such a streak (rough)", value: Number.isFinite(streakOdds) ? `${fmtNumber(streakOdds * 100, 1)}%` : "—" },
+        { label: "Chance of such a streak (rough)", value: Number.isFinite(streakOdds) ? (streakOdds * 100 < 0.01 ? "<0.01%" : `${fmtNumber(streakOdds * 100, 2)}%`) : "—" },
         { label: "Win rate", value: `${fmtNumber(winRate * 100, 0)}%` },
         { label: "Risk per trade", value: `${fmtNumber(risk * 100)}%` },
         { label: "Reward : risk", value: `${fmtNumber(rr)} : 1` },
