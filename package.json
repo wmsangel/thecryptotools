@@ -8,6 +8,7 @@
     "build": "node scripts/dca-snapshot.mjs && node scripts/fng-snapshot.mjs && next build && node scripts/generate-og.mjs && node scripts/generate-llms.mjs && node scripts/generate-404.mjs && npx --yes tsx scripts/build-go-redirects.ts",
     "start": "next start",
     "lint": "next lint",
+    "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "history": "node scripts/generate-history.mjs",
     "unlocks": "node scripts/generate-unlocks.mjs",
@@ -34,7 +35,8 @@
     "eslint-config-next": "^14.2.35",
     "postcss": "^8.4.47",
     "tailwindcss": "^3.4.13",
-    "typescript": "^5.5.4"
+    "typescript": "^5.5.4",
+    "vitest": "^2.1.9"
   },
   "engines": {
     "node": ">=18.17.0"
