@@ -17,6 +17,7 @@ import apyCalculator from "./configs/apy-calculator";
 import roiCalculator from "./configs/roi-calculator";
 import liquidationCalculator from "./configs/liquidation-calculator";
 import averageEntryCalculator from "./configs/average-entry-calculator";
+import averageDownCalculator from "./configs/average-down-calculator";
 import base64Encoder from "./configs/base64-encoder";
 import timestampConverter from "./configs/timestamp-converter";
 import fakeWalletGenerator from "./configs/fake-wallet-generator";
@@ -94,6 +95,7 @@ const builtinTools: ToolConfig[] = [
   roiCalculator,
   liquidationCalculator,
   averageEntryCalculator,
+  averageDownCalculator,
   base64Encoder,
   timestampConverter,
   fakeWalletGenerator,
