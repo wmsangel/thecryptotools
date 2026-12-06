@@ -33,7 +33,7 @@ const tool: ToolConfig = {
       "safe withdrawal rate bitcoin",
     ],
     description:
-      "Free Bitcoin FIRE calculator: enter your yearly spending and withdrawal rate to get your FIRE number in dollars and BTC, your progress, time to goal and the effect of a drawdown.",
+      "Free Bitcoin FIRE calculator: enter your yearly spending and withdrawal rate to get your FIRE number in USD and BTC, progress and time to goal.",
   },
   inputs: [
     { name: "expenses", label: "Annual spending in retirement", type: "number", suffix: "USD", default: 40000, min: 0, step: 500 },

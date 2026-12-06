@@ -25,7 +25,7 @@ const tool: ToolConfig = {
       "crypto gain calculator",
     ],
     description:
-      "Free crypto profit calculator. Enter your buy price, sell price and amount to instantly see profit, loss and ROI in dollars — after trading fees. Works for BTC, ETH and any coin, with the live price.",
+      "Free crypto profit calculator. Enter buy price, sell price and amount to see profit, loss and ROI in dollars after fees, for BTC, ETH and any coin.",
   },
   inputs: [
     { name: "buyPrice", label: "Buy Price", type: "number", suffix: "USD", default: 20000, min: 0, step: 0.01 },

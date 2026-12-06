@@ -58,7 +58,7 @@ const tool: ToolConfig = {
       "sample portfolio json",
     ],
     description:
-      "Free fake crypto portfolio simulator. Generate a realistic-looking portfolio — allocation, coin amounts, sample USD values and a simulated 24h change — as a readable dashboard and copyable JSON for mockups, screenshots and QA. Simulated data only.",
+      "Free fake crypto portfolio simulator: a realistic-looking allocation, coin amounts and sample USD values as a dashboard and JSON. Simulated data only.",
   },
   inputs: [
     { name: "assets", label: "Number of assets", type: "number", default: 5, min: 1, max: 12, step: 1 },

@@ -28,7 +28,7 @@ const tool: ToolConfig = {
       "burn rate crypto calculator",
     ],
     description:
-      "Free token burn calculator. Enter supply, price and burn amount to see the new supply, the implied price if market cap holds, and whether emissions cancel the burn out.",
+      "Free token burn calculator. Enter supply, price and burn amount to see the new supply, the implied price if market cap holds and net burn vs emissions.",
   },
   inputs: [
     { name: "supply", label: "Circulating supply", type: "number", suffix: "tokens", default: 1000000000, min: 0, step: 1 },

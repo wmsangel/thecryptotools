@@ -70,7 +70,7 @@ const tool: ToolConfig = {
       "sample wallet data",
     ],
     description:
-      "Free fake crypto wallet simulator. Generate realistic ETH, BTC, Solana and Tron wallet snapshots — address, sample balance and transaction history — for mockups, screenshots and QA. Simulated data only, no private keys, never real funds.",
+      "Free fake crypto wallet simulator: realistic ETH, BTC, Solana and Tron wallet snapshots for mockups and QA. Simulated data, no private keys.",
   },
   inputs: [
     {

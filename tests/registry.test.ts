@@ -35,7 +35,7 @@ describe("tool registry invariants", () => {
 
   // BUG: several configs ship seo.description > 160 chars (Bing/Google SERP truncates ~155–160).
   // Listed in docs/test-findings.md. Do not "fix" here — product code is out of scope.
-  it.fails("seo.description is ≤ 160 chars when set", () => {
+  it("seo.description is ≤ 160 chars when set", () => {
     const offenders = tools
       .filter((t) => (t.seo?.description?.length ?? 0) > 160)
       .map((t) => `${t.slug}:${t.seo.description.length}`);
@@ -54,7 +54,7 @@ describe("tool registry invariants", () => {
 
   // BUG: dca-calculator.relatedSlugs includes "dca-vs-lumpsum-calculator" but the real
   // slug is "dca-vs-lump-sum-calculator". See docs/test-findings.md.
-  it.fails("every relatedSlugs entry resolves to an existing tool", () => {
+  it("every relatedSlugs entry resolves to an existing tool", () => {
     const broken: string[] = [];
     for (const t of tools) {
       for (const slug of t.relatedSlugs ?? []) {

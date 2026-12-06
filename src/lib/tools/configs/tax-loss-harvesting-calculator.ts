@@ -20,7 +20,7 @@ const tool: ToolConfig = {
       "crypto tax savings calculator",
     ],
     description:
-      "Free crypto tax loss harvesting calculator. Enter your realised gains, an unrealised loss and your tax rate to see the tax saved, your net position and any loss carried forward.",
+      "Free crypto tax loss harvesting calculator. Enter realised gains, an unrealised loss and your tax rate to see tax saved and loss carried forward.",
   },
   inputs: [
     { name: "gains", label: "Realised gains this year", type: "number", suffix: "USD", default: 12000, min: 0, step: 100, help: "Profit you have already locked in and will be taxed on." },

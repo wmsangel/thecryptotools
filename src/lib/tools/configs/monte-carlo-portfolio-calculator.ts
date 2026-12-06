@@ -12,14 +12,17 @@ function randn(): number {
 
 const tool: ToolConfig = {
   slug: "monte-carlo-portfolio-calculator",
-  updatedAt: "2026-07-15",
+  updatedAt: "2026-12-06",
   title: "Monte Carlo Portfolio Simulator",
   description:
     "Project a range of possible portfolio outcomes with a Monte Carlo simulation of 1,000 paths, from expected return, volatility and contributions.",
   category: "portfolio",
   source: "builtin",
   seo: {
+    title: "Monte Carlo Portfolio Simulation Calculator — Crypto & Stocks",
     keywords: [
+      "monte carlo portfolio simulation",
+      "cryptocurrency monte carlo portfolio simulation",
       "monte carlo simulation calculator",
       "portfolio projection calculator",
       "monte carlo portfolio",
@@ -76,9 +79,45 @@ const tool: ToolConfig = {
       ],
     };
   },
+  article: [
+    { type: "h2", text: "What a Monte Carlo portfolio simulation shows" },
+    {
+      type: "p",
+      text: "A single projection assumes one steady growth rate, which real portfolios never follow. A Monte Carlo portfolio simulation instead runs 1,000 random futures, each with a different sequence of good and bad months drawn from the expected return and volatility you enter, and shows how the results spread out. You see a median outcome, a poor case and a strong case instead of one number that looks more certain than it is.",
+    },
+    { type: "h2", text: "How to read the result" },
+    {
+      type: "ul",
+      items: [
+        "The median is the middle of the 1,000 paths: half ended higher, half lower. It is not a forecast of what you will get.",
+        "The low and high percentiles mark the range most paths fell into; the width of that range is driven mostly by volatility.",
+        "Higher volatility widens the spread and, for the same average return, lowers the median — a gap that is easy to miss in a single-rate projection.",
+        "Add monthly contributions to see how regular buying changes the range.",
+      ],
+    },
+    { type: "h2", text: "Worked example" },
+    {
+      type: "p",
+      text: "Start with $10,000 and add $200 a month for five years at a 20% expected return and 60% volatility, the defaults for a crypto-like portfolio. A flat 20% projection gives one tidy figure; the simulation instead shows a wide band, from a result well below what you put in to one several times larger. Change the volatility to 15% (closer to a stock index) and the band narrows sharply while the median moves up.",
+    },
+    { type: "h2", text: "Limits" },
+    {
+      type: "ul",
+      items: [
+        "Returns are modelled as random with a constant mean and volatility; real markets have crashes, regimes and correlations the model ignores.",
+        "Past crypto returns and volatility are poor guides to the next five years — treat the inputs as assumptions.",
+        "Fees and taxes are not included.",
+      ],
+    },
+    {
+      type: "p",
+      text: "For the chance of a large loss on individual trades, use the risk of ruin calculator; for a deterministic plan, the compound interest calculator.",
+    },
+  ],
   faq: [
     { q: "What is a Monte Carlo simulation?", a: "It runs thousands of randomized future scenarios using your expected return and volatility, then shows the spread of outcomes instead of a single guess." },
     { q: "Why do the numbers change each time?", a: "Each run draws fresh random paths, so results wobble a little. The percentiles stay in a stable range — that range is the point." },
+    { q: "How do I run a Monte Carlo simulation for a crypto portfolio?", a: "Enter your starting amount, any monthly contribution, an expected annual return, an annual volatility (crypto has often been 60% or more) and the number of years. The tool simulates 1,000 paths and shows the median and the range of outcomes." },
     { q: "What return and volatility should I use?", a: "Use realistic long-run estimates. Crypto historically has very high volatility (60%+ annually), which widens the range of outcomes dramatically." },
   ],
 };

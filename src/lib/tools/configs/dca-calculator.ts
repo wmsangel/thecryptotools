@@ -55,7 +55,7 @@ const tool: ToolConfig = {
       ],
     };
   },
-  relatedSlugs: ["dca-bot-calculator", "dca-vs-lumpsum-calculator", "average-entry-calculator"],
+  relatedSlugs: ["dca-bot-calculator", "dca-vs-lump-sum-calculator", "average-entry-calculator"],
   faq: [
     { q: "What is dollar-cost averaging?", a: "DCA means investing a fixed amount at regular intervals regardless of price, smoothing out volatility over time." },
     { q: "How is the average entry calculated?", a: "Average entry = total invested ÷ total coins accumulated. This calculator uses your provided average buy price." },

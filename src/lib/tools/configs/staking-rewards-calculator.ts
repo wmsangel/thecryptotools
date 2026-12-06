@@ -24,7 +24,7 @@ const tool: ToolConfig = {
       "staking income calculator",
     ],
     description:
-      "Free crypto staking rewards calculator. Enter your amount, reward rate and period to see what you'd earn — in coins and dollars — for ETH, SOL, ADA, BNB and more. Uses the live coin price.",
+      "Free crypto staking rewards calculator. Enter amount, reward rate and period to see earnings in coins and dollars for ETH, SOL, ADA, BNB and more.",
   },
   inputs: [
     { name: "amount", label: "Amount staked", type: "number", suffix: "coins", default: 100, min: 0, step: 0.0001 },

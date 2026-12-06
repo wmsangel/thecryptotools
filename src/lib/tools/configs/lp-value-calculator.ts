@@ -38,7 +38,7 @@ const tool: ToolConfig = {
       "amm position calculator",
     ],
     description:
-      "Free LP value calculator: enter your deposit and the entry and current prices of both tokens to see your liquidity pool position's value today, the HODL value and your impermanent loss.",
+      "Free LP value calculator: enter your deposit and entry and current token prices to see your pool position's value, HODL value and impermanent loss.",
   },
   inputs: [
     { name: "deposit", label: "Total deposit (split 50/50)", type: "number", suffix: "USD", default: 10000, min: 0, step: 100 },

@@ -38,7 +38,7 @@ const tool: ToolConfig = {
       .filter((v) => Number.isFinite(v));
 
     if (vals.length < 2) {
-      throw new Error("Enter at least two values, e.g. 100, 120, 90");
+      return { value: "—", note: "Enter at least two values, e.g. 100, 120, 90." };
     }
 
     let peak = vals[0];

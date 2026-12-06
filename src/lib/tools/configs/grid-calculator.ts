@@ -33,7 +33,7 @@ const tool: ToolConfig = {
       "grid bot profit",
     ],
     description:
-      "Free grid trading calculator. Enter your range, grid count and fee to see profit per grid, total profit per full cycle, and whether the spacing clears your trading fee.",
+      "Free grid trading calculator. Enter your range, grid count and fee to see profit per grid, profit per full cycle and whether spacing clears your fee.",
   },
   inputs: [
     { name: "upper", label: "Upper price", type: "number", suffix: "USD", default: 35000, min: 0, step: 0.01 },

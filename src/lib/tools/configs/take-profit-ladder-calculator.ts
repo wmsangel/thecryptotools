@@ -21,7 +21,7 @@ const tool: ToolConfig = {
       "crypto exit plan calculator",
     ],
     description:
-      "Free crypto take profit ladder calculator. Split a position across up to five exit levels and see proceeds per rung, blended exit price and when your capital is back.",
+      "Free crypto take profit ladder calculator. Split a position across up to five exits and see proceeds per rung, blended exit price and payback.",
   },
   inputs: [
     { name: "entry", label: "Average entry price", type: "number", suffix: "USD", default: 100, min: 0, step: 0.00000001, livePrice: true },

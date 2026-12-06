@@ -29,7 +29,7 @@ const tool: ToolConfig = {
       "token launch valuation calculator",
     ],
     description:
-      "Free crypto tokenomics calculator. Enter total supply, circulating supply, price and yearly emissions to see market cap, FDV, locked supply and annual inflation.",
+      "Free crypto tokenomics calculator. Enter total and circulating supply, price and yearly emissions for market cap, FDV, locked supply and inflation.",
   },
   inputs: [
     { name: "totalSupply", label: "Total supply", type: "number", suffix: "tokens", default: 1000000000, min: 1, step: 1, help: "Every token that will ever exist." },

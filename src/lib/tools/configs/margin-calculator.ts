@@ -21,7 +21,7 @@ const tool: ToolConfig = {
       "margin ratio calculator crypto",
     ],
     description:
-      "Free crypto margin calculator. Enter position size, leverage and maintenance margin rate to get initial margin, maintenance margin, margin ratio and the margin call price.",
+      "Free crypto margin calculator. Enter position size, leverage and maintenance margin rate for initial margin, margin ratio and margin call price.",
   },
   inputs: [
     { name: "price", label: "Entry price", type: "number", suffix: "USD", default: 60000, min: 0, step: 0.00000001, livePrice: true },

@@ -19,7 +19,7 @@ const tool: ToolConfig = {
       "circulating supply dilution",
     ],
     description:
-      "Free token unlock & vesting dilution calculator. Enter circulating supply, tokens unlocking and price to estimate dilution, sell pressure and theoretical price impact.",
+      "Free token unlock and vesting dilution calculator. Enter circulating supply, unlocking tokens and price to estimate dilution and sell pressure.",
   },
   inputs: [
     { name: "circulating", label: "Circulating supply", type: "number", suffix: "tokens", default: 100000000, min: 1, step: 1 },

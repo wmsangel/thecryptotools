@@ -18,3 +18,6 @@ Branch: `cursor/lib-tests`. Product code was **not** changed; defects are marked
   assert that shape.
 - Manual `/go` offers outside `platforms.ts`: `2ndnumber`, `ishosting`,
   `protonvpn`, `expressvpn`, plus `amazon`.
+
+## Resolved 2026-12-06
+All three findings fixed on main (descriptions trimmed to <=160, dca-calculator related slug, max-drawdown returns a note); the it.fails markers were switched to regular tests.

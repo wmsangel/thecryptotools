@@ -23,7 +23,7 @@ const tool: ToolConfig = {
       "break even win rate calculator",
     ],
     description:
-      "Free crypto win rate calculator. Enter your wins and losses to get win rate, profit factor and net P&L — then see the break-even win rate your risk/reward actually needs. No signup, runs in your browser.",
+      "Free crypto win rate calculator. Enter wins and losses for win rate, profit factor and net P&L, plus the break-even win rate your risk/reward needs.",
   },
   inputs: [
     { name: "wins", label: "Winning trades", type: "number", suffix: "trades", default: 42, min: 0, step: 1 },

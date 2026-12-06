@@ -52,7 +52,7 @@ describe("compute(defaults) for every tool with compute", () => {
 
     // BUG: max-drawdown-calculator throws on empty/zero text input instead of
     // returning a StructuredResult note. See docs/test-findings.md.
-    const zeroTest = tool.slug === "max-drawdown-calculator" ? it.fails : it;
+    const zeroTest = it;
     zeroTest(`${tool.slug}: all-zero inputs do not throw`, () => {
       expect(() => tool.compute!(zerosOf(tool))).not.toThrow();
     });
