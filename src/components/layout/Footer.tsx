@@ -59,6 +59,7 @@ export function Footer() {
               <li><Link href="/portfolio" className="muted hover:text-brand-ink">Portfolio analyzer</Link></li>
               <li><Link href="/portfolio/correlation" className="muted hover:text-brand-ink">Correlation matrix</Link></li>
               <li><Link href="/investment-calculator" className="muted hover:text-brand-ink">Investment calculator</Link></li>
+              <li><Link href="/ethereum-staking-comparison" className="muted hover:text-brand-ink">ETH staking comparison</Link></li>
               <li><Link href="/unlocks" className="muted hover:text-brand-ink">Token unlock calendar</Link></li>
               <li><Link href="/calendar" className="muted hover:text-brand-ink">Crypto calendar</Link></li>
               <li><Link href="/guides" className="muted hover:text-brand-ink">Guides</Link></li>

@@ -1,3 +1,4 @@
+import { clampDescription } from "@/lib/meta-description";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -39,7 +40,7 @@ export function generateMetadata({ params }: { params: { coin: string } }): Meta
   // Repeating the asset in the tail pushed 47 of these past 62 characters, so
   // Google cut the interesting half. The coin name is already the first word.
   const title = `${coin.name} Investment Calculator — What If You'd Invested?`;
-  const description = `See what buying ${coin.symbol} would be worth today. Backtest a lump sum or a monthly buy against real ${coin.name} daily prices, including the drawdowns along the way.`;
+  const description = clampDescription(`See what buying ${coin.symbol} would be worth today. Backtest a lump sum or a monthly buy against real ${coin.name} daily prices, including the drawdowns along the way.`);
   return {
     title,
     description,

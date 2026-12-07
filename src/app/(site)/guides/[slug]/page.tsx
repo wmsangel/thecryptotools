@@ -1,3 +1,4 @@
+import { clampDescription } from "@/lib/meta-description";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -31,9 +32,10 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
   const guide = getGuide(params.slug);
   if (!guide) return {};
+  const description = clampDescription(guide.seo.description);
   return {
     title: guide.seo.title ?? guide.title,
-    description: guide.seo.description,
+    description,
     keywords: guide.seo.keywords,
     alternates: {
       canonical: absoluteUrl(`/guides/${guide.slug}`),
@@ -46,7 +48,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
     openGraph: {
       type: "article",
       title: guide.title,
-      description: guide.seo.description,
+      description,
       url: absoluteUrl(`/guides/${guide.slug}`),
       images: [ogImage(`guides/${guide.slug}`, guide.title)],
     },

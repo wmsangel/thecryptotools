@@ -1,9 +1,9 @@
+import { clampDescription } from "@/lib/meta-description";
 import type { Metadata } from "next";
 import { absoluteUrl } from "@/lib/site";
 import { ogImage, breadcrumbJsonLd, datasetJsonLd } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
 import { getStrategyGroups } from "@/lib/dca/build-snapshot";
-import { strategyTypeFor } from "@/lib/dca/strategy-types";
 import { StrategyClient } from "./StrategyClient";
 
 export const dynamicParams = false;
@@ -20,10 +20,21 @@ export function generateMetadata({ params }: { params: { strategy: string } }): 
   const g = find(params.strategy);
   const name = g?.name ?? "DCA strategy";
   const coins = g?.coins ?? 0;
-  const tagline = g ? strategyTypeFor(g.name)?.tagline : undefined;
-  const title = `${name} — live results across ${coins} coins`;
+  // Strategy families share a name and a coin count, so the title carries the parameters
+  // that actually differ. Configs identical even in those get a "variant" letter.
+  const rep = g?.variants[0];
+  const knobs = rep ? `TP ${Number((rep.take_profit_pct ?? 0).toFixed(2))}%, ${rep.safety_orders ?? 0} SO` : "";
+  const twins = g
+    ? getStrategyGroups()
+        .filter((x) => x.name === g.name && x.subtitle === g.subtitle)
+        .map((x) => x.slug)
+        .sort()
+    : [];
+  const variant = g && twins.length > 1 ? ` (variant ${String.fromCharCode(65 + twins.indexOf(g.slug))})` : "";
+  const grid = g && /even-step/.test(g.subtitle) ? ", even grid" : "";
+  const title = g ? `${name}: ${knobs}${grid}${variant} — live results` : "DCA strategy — live results";
   const description = g
-    ? `${name}: ${g.subtitle}.${tagline ? ` ${tagline}` : ""} Live real-market test results across ${coins} coins — ROI, drawdown, the safety-order grid and closed-deal history, updated continuously. Not financial advice.`
+    ? clampDescription(`${name}${variant}: ${g.subtitle}. Live results across ${coins} ${coins === 1 ? "coin" : "coins"}: ROI, drawdown and closed deals. Not financial advice.`)
     : "Live DCA strategy — real-market test results.";
   return {
     title,

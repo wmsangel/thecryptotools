@@ -1,3 +1,4 @@
+import { clampDescription } from "@/lib/meta-description";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -24,7 +25,9 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   if (!t) return {};
   const path = `/glossary/${t.slug}`;
   const title = `${t.term} — Crypto Glossary`;
-  const description = t.short.length > 155 ? t.short.slice(0, 152) + "…" : t.short;
+  const description = clampDescription(
+    t.short.length < 70 ? `${t.short} What it means in crypto and why it matters.` : t.short,
+  );
   return {
     title,
     description,

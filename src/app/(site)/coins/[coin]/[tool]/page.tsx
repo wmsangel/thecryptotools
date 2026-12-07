@@ -1,3 +1,4 @@
+import { clampDescription } from "@/lib/meta-description";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -33,7 +34,7 @@ export function generateMetadata({
   const { coin, spec, tool } = page;
   const url = absoluteUrl(`/coins/${coin.slug}/${spec.slug}`);
   const title = spec.title(coin);
-  const description = spec.description(coin);
+  const description = clampDescription(spec.description(coin));
   return {
     title,
     description,

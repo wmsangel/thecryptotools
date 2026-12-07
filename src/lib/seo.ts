@@ -1,3 +1,4 @@
+import { clampDescription } from "@/lib/meta-description";
 import type { Metadata } from "next";
 import { site, absoluteUrl } from "./site";
 import type { ToolConfig } from "./tools/types";
@@ -96,10 +97,11 @@ export function buildToolMetadata(tool: ToolConfig): Metadata {
   // Bing flags very short meta descriptions. Pad the short ones with a true,
   // useful tail rather than shipping a 90-character snippet.
   const rawDescription = tool.seo.description || tool.description;
-  const description =
+  const description = clampDescription(
     rawDescription.length >= 120
       ? rawDescription
-      : `${rawDescription.replace(/\s+$/, "")} Free, no sign-up — it runs entirely in your browser.`;
+      : `${rawDescription.replace(/\s+$/, "")} Free, no sign-up — it runs entirely in your browser.`,
+  );
   return {
     title,
     description,

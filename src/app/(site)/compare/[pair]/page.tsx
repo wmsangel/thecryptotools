@@ -1,3 +1,4 @@
+import { clampDescription } from "@/lib/meta-description";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -29,7 +30,7 @@ export function generateMetadata({ params }: { params: { pair: string } }): Meta
   if (!pair || !a || !b) return {};
 
   const title = `${a.name} vs ${b.name} — Which Should You Use?`;
-  const description = `${a.name} vs ${b.name} compared on the things that do not change every month: who can open an account, who holds the keys, what each actually does, and the history worth knowing.`;
+  const description = clampDescription(`${a.name} vs ${b.name} compared on what does not change every month: who can open an account, who holds the keys, what each does and its history.`);
   return {
     title,
     description,
