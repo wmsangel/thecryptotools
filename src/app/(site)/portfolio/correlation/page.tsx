@@ -32,9 +32,9 @@ const HEADLINE_ASSETS = [
   "polkadot",
 ];
 
-const TITLE = "Crypto Correlation Matrix — Which Coins Actually Move Apart";
+const TITLE = "Crypto Correlation Matrix for Portfolio Risk Management";
 const DESCRIPTION =
-  "Live-updated correlation matrix for the major crypto assets over 1, 3 and 5 years, computed from real daily closes. Find out whether your portfolio is diversified or one bet written six times.";
+  "Correlation matrix of the major crypto assets over 1, 3 and 5 years from real daily closes, plus how many independent positions your portfolio really holds. Diversified or one bet?";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -46,6 +46,9 @@ export const metadata: Metadata = {
     "crypto correlation chart",
     "altcoin correlation to bitcoin",
     "least correlated cryptocurrencies",
+    "portfolio risk management correlation crypto assets",
+    "crypto portfolio diversification",
+    "crypto correlation",
   ],
   alternates: { canonical: absoluteUrl("/portfolio/correlation") },
   openGraph: {
@@ -164,6 +167,36 @@ export default function Page() {
           </div>
         </section>
       )}
+
+      {headline && (() => {
+        const n = headline.matrix.symbols.length;
+        const rho = Math.max(headline.matrix.average, 0);
+        // Equal-weight portfolio of n assets with average pairwise correlation rho:
+        // variance ratio vs. one asset = (1 + (n-1)rho)/n, so the "effective number
+        // of independent positions" is n / (1 + (n-1)rho). Standard result.
+        const nEff = n / (1 + (n - 1) * rho);
+        const volCut = Math.sqrt((1 + (n - 1) * rho) / n);
+        return (
+          <section className="mt-8 max-w-3xl">
+            <h2 className="text-2xl font-extrabold tracking-tight">Correlation and portfolio risk management</h2>
+            <p className="muted mt-3 leading-relaxed">
+              Risk management starts with how many independent bets you hold. For an equal-weight
+              portfolio of {n} assets with an average pairwise correlation of {rho.toFixed(2)} (the
+              last-year figure above), the effective number of independent positions is{" "}
+              <strong className="text-[var(--text)]">{nEff.toFixed(1)}</strong>, and the portfolio swings
+              about <strong className="text-[var(--text)]">{(volCut * 100).toFixed(0)}%</strong> as much as
+              a single one of those assets would — assuming similar volatility for each. That is
+              the whole benefit of holding {n} tickers instead of one, and it is smaller than most people expect.
+            </p>
+            <p className="muted mt-3 leading-relaxed">
+              The formula is n ÷ (1 + (n − 1) × ρ), where ρ is the average correlation. It is a
+              rough guide, not a forecast: it ignores differing volatilities and weights, and
+              correlations rise in a sell-off. For the real numbers on your own holdings, use the{" "}
+              <Link href="/portfolio" className="font-semibold text-brand-ink hover:underline">portfolio analyzer</Link>.
+            </p>
+          </section>
+        );
+      })()}
 
       {tables.map(({ window, matrix, excluded }) => (
         <section key={window.id} className="mt-10">
