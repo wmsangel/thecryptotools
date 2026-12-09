@@ -15,6 +15,7 @@ const APPS: Record<string, string> = {
   "tax-loss-harvesting": "Tax loss harvesting",
   "cost-basis-method-calculator": "Cost basis method (FIFO/LIFO/HIFO)",
   "crypto-tax-report": "Crypto tax report",
+  "economic-calendar": "Economic calendar (FOMC, CPI, jobs)",
 };
 
 export function GET() {

@@ -1,3 +1,4 @@
+import { CHECKED_ON as MACRO_CHECKED_ON } from "@/lib/macro/releases";
 import type { MetadataRoute } from "next";
 import { absoluteUrl } from "@/lib/site";
 import { getActiveCategories, tools, getTool } from "@/lib/tools/registry";
@@ -106,6 +107,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: absoluteUrl("/calendar"),
       lastModified: latest([halvingsComputedAt, newestGuide?.toISOString()]),
       changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    // Dated by when the publishers' schedules were last checked.
+    {
+      url: absoluteUrl("/economic-calendar"),
+      lastModified: new Date(MACRO_CHECKED_ON),
+      changeFrequency: "weekly",
       priority: 0.8,
     },
     // Dated from the block heights it was computed from, like /calendar.
