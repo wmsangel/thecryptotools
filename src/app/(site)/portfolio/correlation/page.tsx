@@ -34,7 +34,7 @@ const HEADLINE_ASSETS = [
 
 const TITLE = "Crypto Correlation Matrix for Portfolio Risk Management";
 const DESCRIPTION =
-  "Correlation matrix of the major crypto assets over 1, 3 and 5 years from real daily closes, plus how many independent positions your portfolio really holds. Diversified or one bet?";
+  "Correlation matrix of major crypto assets over 1, 3 and 5 years from real daily closes, and how many independent positions a portfolio really holds.";
 
 export const metadata: Metadata = {
   title: TITLE,
