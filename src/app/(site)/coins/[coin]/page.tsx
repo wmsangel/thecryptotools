@@ -25,7 +25,9 @@ export function generateMetadata({ params }: { params: { coin: string } }): Meta
   const url = absoluteUrl(`/coins/${coin.slug}`);
   // XRP's name and ticker are identical — don't print "XRP (XRP)".
   const label = coin.name === coin.symbol ? coin.name : `${coin.name} (${coin.symbol})`;
-  const title = `${label} Calculators`;
+  // Singular "calculator" + ticker: that is how people search ("sol calculator",
+  // "solana calculator"); Bing showed these hubs at positions 7-9 with no clicks.
+  const title = `${label} Calculator — Profit, DCA${coin.staking ? ", Staking" : ""} & More`;
   const description = `Free ${coin.name} calculators: profit, DCA, average buy price${
     coin.staking ? ", staking rewards" : ""
   } and liquidation price — each prefilled with the live ${coin.symbol} price.`;
@@ -111,11 +113,15 @@ export default function CoinHubPage({ params }: { params: { coin: string } }) {
             <div>
               <span className="eyebrow">{coin.symbol}</span>
               <h1 className="mt-2 text-4xl font-extrabold tracking-tight sm:text-5xl">
-                {coin.name} Calculators
+                {coin.name} ({coin.symbol}) Calculator
               </h1>
             </div>
           </div>
           <p className="muted mt-4 max-w-2xl text-lg">{coin.tagline}</p>
+          <p className="muted mt-3 max-w-2xl">
+            {pages.length} free {coin.symbol} calculators in one place — {pages.map(({ spec }) => spec.title(coin)).slice(0, 4).join(", ")}
+            {pages.length > 4 ? " and more" : ""}. Each one opens with the live {coin.symbol} price filled in; nothing you enter leaves your browser.
+          </p>
         </div>
       </div>
 
