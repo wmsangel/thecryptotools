@@ -27,7 +27,9 @@ export function generateMetadata({ params }: { params: { coin: string } }): Meta
   const label = coin.name === coin.symbol ? coin.name : `${coin.name} (${coin.symbol})`;
   // Singular "calculator" + ticker: that is how people search ("sol calculator",
   // "solana calculator"); Bing showed these hubs at positions 7-9 with no clicks.
-  const title = `${label} Calculator — Profit, DCA${coin.staking ? ", Staking" : ""} & More`;
+  const base = `${label} Calculator`;
+  const full = `${base} — Profit, DCA${coin.staking ? ", Staking" : ""} & More`;
+  const title = full.length <= 62 ? full : base;
   const description = `Free ${coin.name} calculators: profit, DCA, average buy price${
     coin.staking ? ", staking rewards" : ""
   } and liquidation price — each prefilled with the live ${coin.symbol} price.`;
