@@ -144,5 +144,5 @@
 - ✅ **06.12 приёмка Cursor:** lib-tests (197 тестов) и audit влиты в main, баги тестов исправлены; average-down влит и выложен (owner OK 06.12).
 
 **Ревизия спроса 07.12 (пн).** GSC: только главная, позиции ~70 («crypto calculator»-кластер) — новых страниц не строим. Bing (55 кликов/750 показов за 7 дн): живой спрос у SOL-калькулятора и correlation → две задачи на улучшение существующего. IDEAS.md пуст.
-- **Bing «sol calculator» 22 показа/поз 9 + «solana calculator» 8/поз 7** — усилить SOL-страницу. `seo` **→сам** <!-- due:2026-12-11 --> <!-- crm:0mxcvclrk0 -->
+- **Bing «sol calculator» 22 показа/поз 9 + «solana calculator» 8/поз 7** — усилить SOL-страницу. `seo` **→сам** ✅ 09.12: хабы /coins/<coin>/ — title/H1 «Calculator» + тикер, лид-строка; проверить Bing через 7–14 дн.
 - **Bing «crypto correlation» 4/поз 5 + «portfolio risk management correlation crypto assets» 5/поз 6** — усилить /portfolio/correlation/. `seo` **→сам** <!-- due:2026-12-11 --> <!-- crm:0mxcvcmp24 -->
