@@ -1,3 +1,4 @@
+import { TaxSources } from "@/components/TaxSources";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { site, absoluteUrl } from "@/lib/site";
@@ -108,6 +109,8 @@ export default function CryptoTaxCalculatorHubPage() {
           <Link href="/guides/crypto-tax-by-country" className="underline">crypto tax by country</Link>.
         </p>
       </section>
+
+      <TaxSources guideSlugs={countryCalculators.map((c) => ({ slug: c.jurisdiction.guideSlug, name: c.jurisdiction.name }))} />
 
       <div className="max-w-3xl">
         <FaqSection faq={FAQ} />

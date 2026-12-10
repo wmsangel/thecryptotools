@@ -3,12 +3,12 @@ import type { Guide } from "../types";
 const guide: Guide = {
   slug: "crypto-taxes-ireland",
   affiliate: "tax",
-  title: "Crypto Tax in Ireland: 33% CGT, the €1,270 Exemption and the 15 December Trap",
+  title: "Crypto Tax in Ireland: 31% CGT, the €1,270 Exemption and the 15 December Trap",
   description:
-    "Ireland charges 33% Capital Gains Tax on crypto disposals after a €1,270 annual exemption — but the payment deadline comes almost a year before the return is due. Here is how the Irish system actually works.",
+    "Ireland charges 31% Capital Gains Tax on crypto disposals after a €1,270 annual exemption — but the payment deadline comes almost a year before the return is due. Here is how the Irish system actually works.",
   readingMinutes: 8,
-  updatedAt: "2026-08-02",
-  reviewedAt: "2026-08-02",
+  updatedAt: "2026-12-10",
+  reviewedAt: "2026-12-10",
   sources: [
     {
       label:
@@ -27,7 +27,7 @@ const guide: Guide = {
       "bitcoin tax ireland",
     ],
     description:
-      "Ireland crypto tax guide: 33% CGT, the €1,270 annual personal exemption, the 15 December payment deadline versus the 31 October return, when crypto is trading income instead, and the non-dom remittance trap.",
+      "Ireland crypto tax guide: 31% CGT, the €1,270 annual personal exemption, the 15 December payment deadline versus the 31 October return, when crypto is trading income instead, and the non-dom remittance trap.",
   },
   relatedTools: ["crypto-tax-calculator", "tax-loss-harvesting-calculator", "profit-calculator", "average-entry-calculator"],
   partOf: "crypto-tax-by-country",
@@ -35,10 +35,10 @@ const guide: Guide = {
     { type: "cta", title: "Do this with your own numbers", text: "Drop an exchange CSV into the free tax report generator and it applies this country's cost-basis method, holding-period rules and allowance automatically. It runs in your browser — nothing is uploaded.", href: "/crypto-tax-report", label: "Open the tax report generator" },
     { type: "callout", text: "General information, not tax advice. Figures reflect Revenue guidance and rates current for 2026. Your circumstances matter — check revenue.ie or a Chartered Tax Adviser before you file." },
 
-    { type: "p", text: "Ireland has no bespoke crypto tax law, and Revenue says so explicitly: the existing rules simply apply. Its Tax and Duty Manual on crypto-assets states that 'the tax treatment of transactions involving crypto-assets depends on the nature of the transaction and the circumstances of the person carrying it out.' In practice that means most Irish holders land in Capital Gains Tax at a flat 33% — a comparatively high headline rate, softened only by a small annual exemption. The part that catches people out is not the rate. It is the calendar." },
+    { type: "p", text: "Ireland has no bespoke crypto tax law, and Revenue says so explicitly: the existing rules simply apply. Its Tax and Duty Manual on crypto-assets states that 'the tax treatment of transactions involving crypto-assets depends on the nature of the transaction and the circumstances of the person carrying it out.' In practice that means most Irish holders land in Capital Gains Tax at a flat 31% — a comparatively high headline rate, softened only by a small annual exemption. The part that catches people out is not the rate. It is the calendar." },
 
-    { type: "h2", text: "The default: 33% Capital Gains Tax" },
-    { type: "p", text: "For an ordinary investor, buying crypto and later disposing of it produces a chargeable gain taxed at 33%. Ireland does not distinguish between short-term and long-term holding — a coin held three weeks and a coin held nine years face the same rate. The gain is sales proceeds minus the cost of acquisition, calculated separately on each asset, disposal by disposal." },
+    { type: "h2", text: "The default: 31% Capital Gains Tax" },
+    { type: "p", text: "For an ordinary investor, buying crypto and later disposing of it produces a chargeable gain taxed at 31% (33% for disposals before 7 October 2026). Ireland does not distinguish between short-term and long-term holding — a coin held three weeks and a coin held nine years face the same rate. The gain is sales proceeds minus the cost of acquisition, calculated separately on each asset, disposal by disposal." },
     { type: "p", text: "A disposal is broader than a cash-out. Revenue's own worked example covers a taxpayer who 'used crypto-assets to purchase goods in a local café' and notes this 'is a disposal for CGT purposes upon which Dave must calculate the gain arising, declare the gain to Revenue by filing a tax return and pay any CGT arising.' Swapping one crypto for another is likewise a disposal — you do not need to touch euro for the tax to bite." },
     { type: "tool", slug: "crypto-tax-calculator" },
 
@@ -85,10 +85,10 @@ const guide: Guide = {
     { type: "p", text: "The OECD's Crypto-Asset Reporting Framework came into force across the EU from 1 January 2026, obliging crypto service providers to report user transaction data to tax authorities, with automatic cross-border exchange to follow. Undeclared Irish gains from 2026 onwards should be assumed visible to Revenue." },
 
     { type: "h2", text: "The bottom line" },
-    { type: "p", text: "Ireland is straightforward on rate and unforgiving on timing: 33% flat, a €1,270 exemption that expires each year if unused, and CGT payable on 15 December for anything sold between January and November — nearly a year before the return. Crypto-to-crypto swaps and spending crypto both count as disposals, records must survive six years including what sits in your own wallet, and non-doms should not count on the remittance basis for assets that live on the cloud." },
+    { type: "p", text: "Ireland is straightforward on rate and unforgiving on timing: 31% flat, a €1,270 exemption that expires each year if unused, and CGT payable on 15 December for anything sold between January and November — nearly a year before the return. Crypto-to-crypto swaps and spending crypto both count as disposals, records must survive six years including what sits in your own wallet, and non-doms should not count on the remittance basis for assets that live on the cloud." },
   ],
   faq: [
-    { q: "What is the crypto tax rate in Ireland?", a: "Disposals are normally subject to Capital Gains Tax at a flat 33%, with no distinction between short-term and long-term holdings. If your activity amounts to a trade, profits are income instead — taxed at 20% or 40% plus USC and PRSI." },
+    { q: "What is the crypto tax rate in Ireland?", a: "Disposals are normally subject to Capital Gains Tax at a flat 31%, with no distinction between short-term and long-term holdings. If your activity amounts to a trade, profits are income instead — taxed at 20% or 40% plus USC and PRSI." },
     { q: "How much crypto profit is tax-free in Ireland?", a: "The first €1,270 of total chargeable gains each year, after losses, is exempt. It covers all assets combined, applies per person, and cannot be carried forward — if your gains are smaller than €1,270, the unused part is simply lost." },
     { q: "When do I pay CGT on crypto in Ireland?", a: "For disposals between 1 January and 30 November, tax is due by 15 December of the same year. For disposals in December, it is due by 31 January following. The return itself is only due by 31 October of the following year — so payment comes first." },
     { q: "Is swapping one crypto for another taxable in Ireland?", a: "Yes. A crypto-to-crypto swap is a disposal for CGT purposes, as is spending crypto on goods or services. Revenue's own guidance uses the example of paying for goods in a café, which triggers a chargeable gain calculation." },

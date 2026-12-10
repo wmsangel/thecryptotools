@@ -21,6 +21,11 @@ export interface CoinStaking {
   defaultApr: number;
   /** Honest range shown next to the field, e.g. "roughly 6–8%". */
   range: string;
+  /**
+   * Where `range` comes from, with the date it was read. Without it the page
+   * must not present the range as a fact — see `rateWording` in ./staking-source.
+   */
+  source?: { label: string; url: string; checkedOn: string };
   /** How the coin is staked — one sentence, coin-specific. */
   how: string;
   /** Unbonding / lockup reality. */

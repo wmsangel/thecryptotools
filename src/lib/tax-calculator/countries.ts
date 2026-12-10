@@ -53,8 +53,8 @@ const META: CountryMeta[] = [
   },
   {
     id: "ie", slug: "ireland",
-    headline: "Flat 33% above a €1,270 exemption",
-    hook: "Ireland charges a flat 33% CGT on gains above a €1,270 annual exemption, with no distinction between short and long-term holding.",
+    headline: "Flat 31% above a €1,270 exemption",
+    hook: "Ireland charges a flat 31% CGT on gains above a €1,270 annual exemption, with no distinction between short and long-term holding.",
   },
   {
     id: "za", slug: "south-africa",
@@ -78,8 +78,8 @@ const META: CountryMeta[] = [
   },
   {
     id: "es", slug: "spain",
-    headline: "Savings scale: 19% to 28%",
-    hook: "Spain taxes crypto gains on its savings-income scale — 19% up to €6,000, then 21%, 23% and 27% in bands, reaching 28% above €300,000.",
+    headline: "Savings scale: 19% to 30%",
+    hook: "Spain taxes crypto gains on its savings-income scale — 19% up to €6,000, then 21%, 23% and 27% in bands, reaching 30% above €300,000.",
   },
   {
     id: "in", slug: "india",

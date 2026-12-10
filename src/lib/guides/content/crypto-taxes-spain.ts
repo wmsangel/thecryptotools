@@ -5,10 +5,10 @@ const guide: Guide = {
   affiliate: "tax",
   title: "Crypto Tax in Spain: Savings-Income Rates, Swaps and Modelo 721",
   description:
-    "Spain taxes crypto gains as savings income on a 19%–28% sliding scale, treats every swap as a disposal, and makes you declare foreign holdings on Modelo 721. Here is how the whole system fits together.",
+    "Spain taxes crypto gains as savings income on a 19%–30% sliding scale, treats every swap as a disposal, and makes you declare foreign holdings on Modelo 721. Here is how the whole system fits together.",
   readingMinutes: 9,
-  updatedAt: "2026-07-27",
-  reviewedAt: "2026-07-27",
+  updatedAt: "2026-12-10",
+  reviewedAt: "2026-12-10",
   sources: [
     {
       label:
@@ -27,7 +27,7 @@ const guide: Guide = {
       "hacienda crypto",
     ],
     description:
-      "Spain crypto tax guide: the 19%–28% savings-income rates on gains, why crypto-to-crypto swaps are taxable, staking income, the Modelo 721 foreign-holdings declaration and IRPF filing.",
+      "Spain crypto tax guide: the 19%–30% savings-income rates on gains, why crypto-to-crypto swaps are taxable, staking income, the Modelo 721 foreign-holdings declaration and IRPF filing.",
   },
   relatedTools: ["crypto-tax-calculator", "average-entry-calculator", "profit-calculator"],
   partOf: "crypto-tax-by-country",
@@ -37,14 +37,14 @@ const guide: Guide = {
 
     { type: "p", text: "Spain treats crypto as a taxable asset and has, over the last few years, built one of Europe's more thorough reporting regimes around it. For an investor, two things define the experience: gains are taxed as savings income on a progressive scale, and Spain expects to know what you hold — including on foreign platforms. Get both the tax and the disclosure right and it is manageable; miss the disclosure and the penalties bite." },
 
-    { type: "h2", text: "Gains are savings income (19%–28%)" },
+    { type: "h2", text: "Gains are savings income (19%–30%)" },
     { type: "p", text: "Capital gains on crypto go into the savings tax base (base del ahorro) and are taxed on a sliding scale, not at your general income rate. For 2025 (filed in 2026) the bands are:" },
     { type: "ul", items: [
       "19% on the first €6,000 of savings income.",
       "21% on €6,000 to €50,000.",
       "23% on €50,000 to €200,000.",
       "27% on €200,000 to €300,000.",
-      "28% on anything above €300,000.",
+      "30% on anything above €300,000.",
     ] },
     { type: "p", text: "The gain is calculated per disposal as proceeds minus acquisition cost, and Spain applies FIFO (first-in, first-out) to decide which coins you sold when you hold several bought at different prices. Crypto gains are pooled with your other savings income (interest, dividends, other capital gains) to find which band applies." },
     { type: "tool", slug: "crypto-tax-calculator" },
@@ -73,10 +73,10 @@ const guide: Guide = {
     ] },
 
     { type: "h2", text: "The bottom line" },
-    { type: "p", text: "Spain's tax rates on crypto gains are moderate — 19% to 28% — and losses get reasonable relief. The real work is the record-keeping: every swap is a taxable disposal under FIFO, so active trading generates a long list of events, and if your foreign-held crypto exceeds €50,000 you have a Modelo 721 disclosure to file whether or not you owe tax. Track euro values at every transaction, watch the €50,000 threshold, and the filing is routine." },
+    { type: "p", text: "Spain's tax rates on crypto gains are moderate — 19% to 30% — and losses get reasonable relief. The real work is the record-keeping: every swap is a taxable disposal under FIFO, so active trading generates a long list of events, and if your foreign-held crypto exceeds €50,000 you have a Modelo 721 disclosure to file whether or not you owe tax. Track euro values at every transaction, watch the €50,000 threshold, and the filing is routine." },
   ],
   faq: [
-    { q: "What is the crypto tax rate in Spain?", a: "Crypto gains are savings income taxed on a sliding scale for 2025: 19% up to €6,000, 21% to €50,000, 23% to €200,000, 27% to €300,000 and 28% above €300,000." },
+    { q: "What is the crypto tax rate in Spain?", a: "Crypto gains are savings income taxed on a sliding scale for 2025: 19% up to €6,000, 21% to €50,000, 23% to €200,000, 27% to €300,000 and 30% above €300,000." },
     { q: "Are crypto-to-crypto swaps taxable in Spain?", a: "Yes. Spain treats a crypto-to-crypto exchange as a disposal (permuta), so you realise a gain or loss on the coin you traded away at its euro value at the time — even though no euros were involved." },
     { q: "What is Modelo 721?", a: "A separate informational declaration of crypto held on non-Spanish platforms. If your foreign-held crypto exceeds €50,000 in aggregate, you must file it (generally by 31 March), even if you owe no tax. Modelo 720 does not apply to crypto." },
     { q: "Can I offset crypto losses in Spain?", a: "Yes. Capital losses offset capital gains in the savings base, a limited share can offset other savings income within annual limits, and unused losses carry forward for four years." },

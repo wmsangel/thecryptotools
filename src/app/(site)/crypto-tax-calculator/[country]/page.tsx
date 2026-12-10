@@ -14,6 +14,7 @@ import {
   TAX_YEAR,
   type CountryMeta,
 } from "@/lib/tax-calculator/countries";
+import { TaxSources } from "@/components/TaxSources";
 import { CountryTaxCalculator } from "./CountryTaxCalculator";
 
 export const dynamicParams = false;
@@ -225,6 +226,8 @@ export default function CountryTaxCalculatorPage({ params }: { params: { country
           </li>
         </ul>
       </section>
+
+      <TaxSources guideSlugs={[{ slug: j.guideSlug, name: j.name }]} country={j.name} />
 
       <div className="max-w-3xl">
         <FaqSection faq={faq} />

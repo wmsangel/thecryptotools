@@ -162,8 +162,8 @@ export const jurisdictions: Jurisdiction[] = [
     relief: { kind: "none" },
     allowance: 1270, allowanceKind: "allowance", allowanceLabel: "€1,270 annual personal exemption",
     inclusionRate: 1, lossesDeductible: true,
-    defaultRate: 33,
-    rateNote: "A flat 33% on chargeable gains, with no distinction between short and long holding.",
+    defaultRate: 31,
+    rateNote: "A flat 31% (33% before 7 October 2026) on chargeable gains, with no distinction between short and long holding.",
     caveats: ["Ireland's four-week rule, which restricts loss relief when you rebuy quickly, is not applied."],
   },
   {
@@ -232,7 +232,7 @@ export const jurisdictions: Jurisdiction[] = [
     allowance: 0, allowanceKind: "allowance", allowanceLabel: "No annual allowance",
     inclusionRate: 1, lossesDeductible: true,
     defaultRate: 21,
-    rateNote: "Savings-income scale: 19% to €6,000, 21% to €50,000, 23% to €200,000, 27% to €300,000 and 28% above. Pick the band your gain lands in.",
+    rateNote: "Savings-income scale: 19% to €6,000, 21% to €50,000, 23% to €200,000, 27% to €300,000 and 30% above. Pick the band your gain lands in.",
     caveats: ["The progressive savings scale is not applied automatically — the report uses the single rate you choose."],
   },
   {

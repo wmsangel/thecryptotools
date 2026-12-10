@@ -7,8 +7,8 @@ const guide: Guide = {
   description:
     "HMRC has no separate crypto tax — it uses Capital Gains Tax, an income tax charge on rewards, and share-pooling rules that decide which coins you actually sold. Here is how all three work.",
   readingMinutes: 9,
-  updatedAt: "2026-07-21",
-  reviewedAt: "2026-07-21",
+  updatedAt: "2026-12-10",
+  reviewedAt: "2026-12-10",
   sources: [
     {
       label:

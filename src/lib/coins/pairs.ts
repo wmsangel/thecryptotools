@@ -1,3 +1,4 @@
+import { rateWording } from "@/lib/coins/staking-source";
 import type { Coin } from "./types";
 import { getCoin, sortedCoins } from "./registry";
 import { getTool } from "@/lib/tools/registry";
@@ -197,14 +198,14 @@ const specs: CoinToolSpec[] = [
     }),
     priceFields: { price: 1 },
     body: (c) => [
-      `This calculator estimates what staking ${c.symbol} pays over a period you choose, in both coins and dollars. The reward rate is prefilled at ${c.staking?.defaultApr}% — ${c.staking?.range} — but treat that as a starting point, not a quote: staking rates move with participation and with validator commission, so put in the rate your own validator advertises.`,
+      `This calculator estimates what staking ${c.symbol} pays over a period you choose, in both coins and dollars. The reward rate is prefilled at ${c.staking?.defaultApr}% — ${c.staking ? rateWording(c.staking) : ""} — but treat that as a starting point, not a quote: staking rates move with participation and with validator commission, so put in the rate your own validator advertises.`,
       `How you stake ${c.symbol}: ${c.staking?.how} Liquidity matters as much as the rate. ${c.staking?.lockup} A high advertised rate on a coin you cannot exit quickly is a different product from the same rate on a liquid position, and that difference shows up exactly when you need it — during a sharp drawdown.`,
       `Two things the dollar figure cannot tell you. First, rewards are usually taxable as income when you receive them in most jurisdictions, at the value on the day — see the tax guide for your country. Second, ${c.volatilityNote} A ${c.staking?.defaultApr}% yield does not protect you from a price move several times that size, so judge staking on total return, not on the APR alone.`,
     ],
     faq: (c) => [
       {
         q: `How much can I earn staking ${c.name}?`,
-        a: `At roughly ${c.staking?.defaultApr}% a year, staking ${c.typicalAmount.toLocaleString("en-US")} ${c.symbol} earns about ${((c.typicalAmount * (c.staking?.defaultApr ?? 0)) / 100).toLocaleString("en-US", { maximumFractionDigits: 4 })} ${c.symbol} over twelve months before commission. Enter your own amount and rate above for the exact figure, in coins and at the live ${c.symbol} price.`,
+        a: `At an example rate of ${c.staking?.defaultApr}% a year (an editable value, not a quoted yield), staking ${c.typicalAmount.toLocaleString("en-US")} ${c.symbol} earns about ${((c.typicalAmount * (c.staking?.defaultApr ?? 0)) / 100).toLocaleString("en-US", { maximumFractionDigits: 4 })} ${c.symbol} over twelve months before commission. Enter your own amount and rate above for the exact figure, in coins and at the live ${c.symbol} price.`,
       },
       {
         q: `Is my ${c.symbol} locked while staking?`,

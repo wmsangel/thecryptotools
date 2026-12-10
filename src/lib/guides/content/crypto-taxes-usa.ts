@@ -7,8 +7,8 @@ const guide: Guide = {
   description:
     "The IRS treats crypto as property, which makes almost every trade a taxable event. Here are the current rates, the forms you file, and the two rule changes that caught people out this year.",
   readingMinutes: 9,
-  updatedAt: "2026-07-21",
-  reviewedAt: "2026-07-21",
+  updatedAt: "2026-12-10",
+  reviewedAt: "2026-12-10",
   sources: [
     {
       label:

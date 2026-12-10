@@ -1,3 +1,4 @@
+import { rateWording } from "@/lib/coins/staking-source";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { PriceHistory } from "@/lib/backtest/types";
@@ -267,11 +268,11 @@ export function toolInsight(coin: Coin, toolSlug: string): ToolInsight | null {
       return {
         heading: `What ${apr}% actually compounds to on ${sym}`,
         paragraphs: [
-          `At ${apr}% (${st.range}), staking ${coins(amt)} ${sym} pays about ${coins(simple1y)} ${sym} in the first year simple. Compounded monthly that becomes ${coins(monthly1y)} ${sym}, and left to compound for five years, ${coins(comp5y)} ${sym} — the gap widens the longer your ${sym} stays put, which is where the lockup matters: ${st.lockup}`,
+          `At ${apr}% (${rateWording(st)}), staking ${coins(amt)} ${sym} pays about ${coins(simple1y)} ${sym} in the first year simple. Compounded monthly that becomes ${coins(monthly1y)} ${sym}, and left to compound for five years, ${coins(comp5y)} ${sym} — the gap widens the longer your ${sym} stays put, which is where the lockup matters: ${st.lockup}`,
           `${custody}. Rewards arrive in ${sym}, so their dollar value rides the price — a ${apr}% yield is no defence against a price move several times that size, so judge the position on total return rather than the headline rate.`,
         ],
         stats: [
-          { label: "Reward rate", value: `${apr}% (${st.range})` },
+          { label: "Reward rate", value: `${apr}% (${rateWording(st)})` },
           { label: `First year on ${coins(amt)} ${sym}`, value: `${coins(simple1y)} ${sym}` },
           { label: "Monthly-compounded 1y", value: `${coins(monthly1y)} ${sym}` },
           { label: "Compounded 5y", value: `${coins(comp5y)} ${sym}` },

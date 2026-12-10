@@ -1,3 +1,4 @@
+import { rateWording } from "@/lib/coins/staking-source";
 import type { Coin } from "./types";
 
 /**
@@ -70,7 +71,7 @@ export function coinHubFaq(coin: Coin, toolCount: number): { q: string; a: strin
     const s = coin.staking;
     out.push({
       q: `Can I stake ${symbol}, and what does it pay?`,
-      a: `Yes. ${s.how} Rewards run at ${s.range}, and the calculator on this page is prefilled with ${s.defaultApr}% so you can change it to whatever your validator or platform actually quotes. ${s.lockup} ${s.native ? `Staking is native to the protocol here, so you are not relying on a third party's wrapper.` : `Note this is not native protocol staking, so the yield comes with a counterparty rather than only from the network.`}`,
+      a: `Yes. ${s.how} Rewards: ${rateWording(s)}. The calculator on this page is prefilled with ${s.defaultApr}% so you can change it to whatever your validator or platform actually quotes. ${s.lockup} ${s.native ? `Staking is native to the protocol here, so you are not relying on a third party's wrapper.` : `Note this is not native protocol staking, so the yield comes with a counterparty rather than only from the network.`}`,
     });
   } else {
     // The 30 coins without a staking block are NOT all the same case, and an

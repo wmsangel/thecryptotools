@@ -156,8 +156,9 @@ export const coins: Coin[] = [
       { label: "Native staking", value: "Yes — delegate to a validator from your wallet" },
     ],
     staking: {
-      defaultApr: 7,
-      range: "roughly 6–8% before validator commission",
+      defaultApr: 5.5,
+      range: "about 5–6% before validator commission",
+      source: { label: "Solana Compass staking statistics (native staking APY, before commission)", url: "https://solanacompass.com/staking", checkedOn: "2026-12-10" },
       how: "Delegate SOL to a validator directly from a Solana wallet, or hold a liquid staking token such as mSOL or jitoSOL.",
       lockup:
         "Stake activates and deactivates on epoch boundaries — expect to wait a couple of days at each end, though liquid staking tokens sidestep this.",
