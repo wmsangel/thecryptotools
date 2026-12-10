@@ -9,6 +9,7 @@ import {
   writeConsent,
 } from "@/lib/consent";
 import { track } from "@/lib/analytics";
+import { gpcOn, useRegulated } from "@/lib/region";
 
 /**
  * GDPR/ePrivacy cookie banner. Renders nothing until we know the stored state,
@@ -20,6 +21,11 @@ export function CookieConsent() {
   const [details, setDetails] = useState(false);
   const [analytics, setAnalytics] = useState(false);
   const [ads, setAds] = useState(false);
+  // undefined until /region answers. Outside the EEA, UK and Switzerland the
+  // defaults are "allowed" (Global Privacy Control still counts as a refusal), so
+  // the panel shows what is actually in force rather than all-off.
+  const regulated = useRegulated();
+  const openByDefault = regulated === false && !gpcOn();
 
   useEffect(() => {
     const stored = readConsent();
@@ -34,14 +40,14 @@ export function CookieConsent() {
   useEffect(() => {
     const reopen = () => {
       const stored = readConsent();
-      setAnalytics(stored?.analytics ?? false);
-      setAds(stored?.ads ?? false);
+      setAnalytics(stored?.analytics ?? openByDefault);
+      setAds(stored?.ads ?? openByDefault);
       setDetails(true);
       setOpen(true);
     };
     window.addEventListener(OPEN_CONSENT_EVENT, reopen);
     return () => window.removeEventListener(OPEN_CONSENT_EVENT, reopen);
-  }, []);
+  }, [openByDefault]);
 
   const decide = useCallback((choice: { analytics: boolean; ads: boolean }) => {
     writeConsent(choice);
@@ -78,9 +84,19 @@ export function CookieConsent() {
               🍪 We keep cookies to a minimum
             </h2>
             <p className="muted mt-1.5 text-sm leading-relaxed">
-              Only strictly necessary storage (your theme and this choice) is used by
-              default — your calculations never leave your browser. Analytics and
-              advertising cookies load only if you allow them.{" "}
+              {regulated === false ? (
+                <>
+                  Your calculations never leave your browser. Outside the EU, UK and
+                  Switzerland, anonymous analytics and ads run from the start;
+                  {gpcOn() ? " your browser sends a Global Privacy Control signal, so we treat that as a refusal." : " you can switch either off here at any time, and a Global Privacy Control signal is treated as a refusal."}
+                </>
+              ) : (
+                <>
+                  Only strictly necessary storage (your theme and this choice) is used by
+                  default — your calculations never leave your browser. Analytics and
+                  advertising cookies load only if you allow them.
+                </>
+              )}{" "}
               <Link href="/cookies" className="font-medium text-brand-ink hover:underline">
                 Cookie policy
               </Link>

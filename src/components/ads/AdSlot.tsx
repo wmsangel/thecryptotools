@@ -18,6 +18,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+import { gpcOn, useRegulated } from "@/lib/region";
 import { CONSENT_CHANGED_EVENT, readConsent, type Consent } from "@/lib/consent";
 import { site } from "@/lib/site";
 import { defaultHouseAd, houseAdFor, type HouseAd as HouseAdData } from "@/lib/house-ads";
@@ -58,9 +59,16 @@ export function AdSlot({
   className?: string;
 }) {
   const consent = useConsent();
+  const regulated = useRegulated();
+  // Outside the EEA/UK/Switzerland the slot does not wait for the banner: ads load
+  // as soon as the region is known, personalised unless the visitor said no or sent
+  // Global Privacy Control. Inside those regions (and when the region is unknown)
+  // nothing is requested until the visitor decides.
+  const openRegion = consent === undefined && regulated === false;
+  const adsOk = consent ? consent.ads : openRegion && !gpcOn();
   const unitId = adUnitId ?? DEFAULT_AD_UNIT_ID;
   // Undecided (or SSR): show the neutral placeholder, never an ad request.
-  const live = adsEnabled && consent !== undefined && Boolean(unitId) && Boolean(site.adsenseClient);
+  const live = adsEnabled && (consent !== undefined || openRegion) && Boolean(unitId) && Boolean(site.adsenseClient);
   const pushed = useRef(false);
 
   useEffect(() => {
@@ -76,7 +84,7 @@ export function AdSlot({
 
   if (live) {
     return (
-      <div data-ad-slot={slot} data-npa={consent?.ads ? undefined : "1"} className={className}>
+      <div data-ad-slot={slot} data-npa={adsOk ? undefined : "1"} className={className}>
         <ins
           className="adsbygoogle"
           style={{ display: "block" }}
@@ -84,7 +92,7 @@ export function AdSlot({
           data-ad-slot={unitId}
           data-ad-format="auto"
           data-full-width-responsive="true"
-          {...(consent?.ads ? {} : { "data-npa-on-unfilled-ad": "true", "data-npa": "1" })}
+          {...(adsOk ? {} : { "data-npa-on-unfilled-ad": "true", "data-npa": "1" })}
         />
       </div>
     );

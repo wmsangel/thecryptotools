@@ -11,13 +11,13 @@ export const cookies: StaticPage = {
   seo: {
     title: "Cookie Policy",
     description:
-      "Cookie policy for TheCryptoTools: strictly necessary storage only by default, with optional analytics and advertising cookies that require your consent.",
+      "Cookie policy for TheCryptoTools: strictly necessary storage only by default in the EU, UK and Switzerland, opt-out elsewhere, and a refusal is always respected.",
     keywords: ["cookie policy", "cookies", "gdpr cookies", "thecryptotools cookies"],
   },
   body: [
     {
       type: "callout",
-      text: "By default this site sets no tracking cookies at all. Analytics and advertising cookies only load if you opt in, and you can change your mind at any moment.",
+      text: "In the European Economic Area, the United Kingdom and Switzerland this site sets no tracking cookies by default: analytics and advertising cookies load only if you opt in. In all other countries anonymous analytics and ads run from the first page, and you can switch either off in the banner or in Cookie settings. In every country a Global Privacy Control signal from your browser is treated as a refusal, and you can change your mind at any moment.",
     },
     { type: "h2", text: "What cookies are" },
     {
@@ -41,7 +41,7 @@ export const cookies: StaticPage = {
     { type: "h2", text: "Analytics (optional)" },
     {
       type: "p",
-      text: "We use Google Analytics 4 to count page views and see which tools people actually use, so we know what to build next. Until you accept analytics in the banner it runs in Google's cookieless mode: no analytics cookie is written and no identifier is stored on your device. Accepting lets it set the cookies below so repeat visits can be recognised.",
+      text: "We use Google Analytics 4 to count page views and see which tools people actually use, so we know what to build next. Where consent is required (EEA, UK, Switzerland), and for anyone who has refused or sends Global Privacy Control, it runs in Google's cookieless mode until you accept analytics in the banner: no analytics cookie is written and no identifier is stored on your device. Accepting lets it set the cookies below so repeat visits can be recognised.",
     },
     {
       type: "ul",
@@ -62,7 +62,7 @@ export const cookies: StaticPage = {
     },
     {
       type: "p",
-      text: "Google's use of advertising cookies is described in Google's own Advertising & Privacy notice at policies.google.com/technologies/ads. EU, UK and Swiss visitors are handled through Google Consent Mode, which receives your choice from the banner before any ad request is made.",
+      text: "Google's use of advertising cookies is described in Google's own Advertising & Privacy notice at policies.google.com/technologies/ads. EU, UK and Swiss visitors are handled through Google Consent Mode's region setting: advertising storage is denied there until the banner records your choice, and no ad request is made before it. Visitors elsewhere start with advertising allowed and can refuse at any time.",
     },
     {
       type: "p",
