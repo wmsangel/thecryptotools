@@ -149,7 +149,7 @@ const tool: ToolConfig = {
       type: "ul",
       items: [
         "Download the portfolio as a polished iPhone or Android screenshot — pick a style, with a donut chart and real coin logos — and drop it straight into a mockup, pitch deck or tutorial.",
-        "Fill a portfolio dashboard mockup or screenshot with believable data instead of placeholders.",
+        "Fill a portfolio dashboard mockup or screenshot with believable data instead of empty boxes.",
         "Seed a test database, mock API or Storybook stories — copy the JSON straight in.",
         "QA how your UI handles many assets, tiny allocations, big numbers and negative 24h moves.",
         "Illustrate a tutorial or design comp without exposing a real portfolio.",

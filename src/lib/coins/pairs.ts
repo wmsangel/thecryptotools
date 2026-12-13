@@ -86,7 +86,7 @@ const specs: CoinToolSpec[] = [
     overrides: (c) => ({ amount: c.typicalAmount, feePct: 0.1 }),
     priceFields: { buyPrice: 0.8, sellPrice: 1 },
     body: (c) => [
-      `This calculator works out what a ${c.symbol} trade actually made after fees. Enter the price you bought ${c.symbol} at, the price you sold (or would sell) at, and how many coins you hold — the profit, ROI percentage and total fee cost update as you type. The price fields load the live ${c.symbol} market price when the page opens, so you can start from a realistic number instead of a placeholder.`,
+      `This calculator works out what a ${c.symbol} trade actually made after fees. Enter the price you bought ${c.symbol} at, the price you sold (or would sell) at, and how many coins you hold — the profit, ROI percentage and total fee cost update as you type. The price fields load the live ${c.symbol} market price when the page opens, so you can start from a realistic number instead of a made-up figure.`,
       `Fees matter more than most people expect on ${c.symbol}. ${c.feeNote} The fee field applies your percentage to both the entry and the exit, which is how exchanges actually charge you — a 0.1% maker fee each way is 0.2% of the round trip, and that is before spread.`,
       `${c.volatilityNote} That is worth keeping in mind when reading the ROI figure: an unrealised gain on ${c.symbol} is only a gain once you have exited, and the exit price you can actually get depends on order-book depth at the moment you sell.`,
     ],

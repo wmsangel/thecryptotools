@@ -156,14 +156,14 @@ const tool: ToolConfig = {
     },
     {
       type: "p",
-      text: "These match the length and character set of real addresses so they display convincingly in an interface, but they are not checksum-valid spendable accounts. Treat them as placeholder text, not as wallets.",
+      text: "These match the length and character set of real addresses so they display convincingly in an interface, but they are not checksum-valid spendable accounts. Treat them as dummy text, not as wallets.",
     },
     { type: "h2", text: "Good ways to use it" },
     {
       type: "ul",
       items: [
         "Download the wallet as a polished iPhone or Android screenshot — pick a style, with the real network logo — and drop it straight into a mockup, pitch deck or tutorial.",
-        "Fill a UI mockup or Figma-to-code screen with address-shaped data instead of lorem ipsum.",
+        "Fill a UI mockup or Figma-to-code screen with address-shaped data instead of generic filler text.",
         "Seed a test database, fixtures or Storybook stories — copy the JSON straight in.",
         "QA how your app truncates, copies and validates addresses across networks.",
         "Illustrate a tutorial, doc or screenshot without exposing a real wallet.",
@@ -193,7 +193,7 @@ const tool: ToolConfig = {
       items: [
         "Ask for an on-chain link, not an image — a real balance can be verified on a block explorer from its address, while a screenshot proves nothing.",
         "Look for a watermark or suspiciously round, too-good numbers; many fakes (this one included, by design) are visibly marked.",
-        "Check the address actually resolves and holds what the image claims — a format-valid address with no matching on-chain history is a placeholder, not an account.",
+        "Check the address actually resolves and holds what the image claims — a format-valid address with no matching on-chain history is a dummy value, not an account.",
         "Be wary of anyone showing 'profit' screenshots to get you to send money, join a paid signal group, or pay a 'withdrawal fee' — that is the classic investment-scam script.",
         "A reverse-image search or a look at the file's edit history can expose a reused or doctored screenshot.",
       ],
@@ -206,7 +206,7 @@ const tool: ToolConfig = {
     },
     {
       q: "Is it safe to send crypto to a generated address?",
-      a: "Never. A generated address has no private key behind it, so any real crypto sent to it is permanently lost. These are placeholders for testing, not accounts.",
+      a: "Never. A generated address has no private key behind it, so any real crypto sent to it is permanently lost. These are dummy values for testing, not accounts.",
     },
     {
       q: "Does it generate a private key or seed phrase?",
@@ -226,7 +226,7 @@ const tool: ToolConfig = {
     },
     {
       q: "What are these fake wallets actually for?",
-      a: "UI mockups, product screenshots, tutorials, demos and QA — anywhere you need address-shaped, wallet-shaped placeholder data without using a real wallet.",
+      a: "UI mockups, product screenshots, tutorials, demos and QA — anywhere you need address-shaped, wallet-shaped dummy data without using a real wallet.",
     },
   ],
 };

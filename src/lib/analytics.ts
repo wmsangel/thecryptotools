@@ -87,6 +87,8 @@ function beaconPayload(
     }
     case "affiliate_click":
       return ["affiliate_click", out({ network: s(p.platform), placement: s(p.placement) })];
+    case "cta_click":
+      return ["cta_click", out({ placement: s(p.placement) })];
     case "cta_view":
       return ["cta_view", out({ network: s(p.platform), placement: s(p.placement) })];
     case "outbound_click":
