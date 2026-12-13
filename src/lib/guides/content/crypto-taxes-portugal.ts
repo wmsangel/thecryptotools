@@ -7,8 +7,8 @@ const guide: Guide = {
   description:
     "Portugal is no longer fully tax-free, but it still rewards patience: hold for more than a year and your gain is exempt. Here is how the 28% short-term rate, the 365-day rule and category classification work.",
   readingMinutes: 8,
-  updatedAt: "2026-07-27",
-  reviewedAt: "2026-07-27",
+  updatedAt: "2026-12-13",
+  reviewedAt: "2026-12-13",
   sources: [
     {
       label:

@@ -7,8 +7,8 @@ const guide: Guide = {
   description:
     "India runs one of the world's harshest crypto tax regimes: a flat 30% on every gain, a 1% TDS on each transfer, and no way to offset losses. Here is exactly how Sections 115BBH and 194S work.",
   readingMinutes: 8,
-  updatedAt: "2026-07-27",
-  reviewedAt: "2026-07-27",
+  updatedAt: "2026-12-13",
+  reviewedAt: "2026-12-13",
   sources: [
     {
       label:

@@ -7,8 +7,8 @@ const guide: Guide = {
   description:
     "The ATO taxes crypto as a CGT asset, but a 12-month hold halves your taxable gain. Here is how the 50% discount works, when the personal-use exemption applies, and how staking is taxed.",
   readingMinutes: 9,
-  updatedAt: "2026-07-27",
-  reviewedAt: "2026-07-27",
+  updatedAt: "2026-12-13",
+  reviewedAt: "2026-12-13",
   sources: [
     {
       label:

@@ -7,12 +7,18 @@ import { longDate } from "@/lib/events/format";
  * country guide (`sources`, `reviewedAt`), so the guide and the calculator can
  * never show different dates.
  */
+/** Guides whose headline rules could not be re-read on the authority's own site at the last check. */
+const NOT_REVERIFIED: Record<string, string> = {
+  "crypto-taxes-germany": "the Federal Ministry of Finance site blocked our automated check",
+  "crypto-taxes-poland": "the tax administration site blocked our automated check",
+};
+
 export function TaxSources({ guideSlugs, country }: { guideSlugs: { slug: string; name: string }[]; country?: string }) {
   const rows = guideSlugs
     .map(({ slug, name }) => {
       const g = getGuide(slug);
       if (!g || !g.sources?.length) return null;
-      return { name, sources: g.sources, checked: g.reviewedAt ?? g.updatedAt };
+      return { name, sources: g.sources, checked: g.reviewedAt ?? g.updatedAt, note: NOT_REVERIFIED[slug] };
     })
     .filter((r): r is NonNullable<typeof r> => r !== null);
   if (rows.length === 0) return null;
@@ -37,7 +43,11 @@ export function TaxSources({ guideSlugs, country }: { guideSlugs: { slug: string
                 </li>
               ))}
             </ul>
-            <div className="muted mt-1 text-xs">Rules last checked {longDate(r.checked)}.</div>
+            <div className="muted mt-1 text-xs">
+              {r.note
+                ? `Rules last confirmed ${longDate(r.checked)}. Not re-verified on the official page since: ${r.note}. Check the source before you file.`
+                : `Rules last checked ${longDate(r.checked)}.`}
+            </div>
           </div>
         ))}
       </div>

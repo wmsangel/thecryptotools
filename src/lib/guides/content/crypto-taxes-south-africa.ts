@@ -7,8 +7,8 @@ const guide: Guide = {
   description:
     "SARS taxes crypto either as capital gains (40% inclusion, 18% maximum effective rate) or as ordinary income at up to 45%. Which one applies is a question of intention — and the annual exclusion just rose to R50,000.",
   readingMinutes: 8,
-  updatedAt: "2026-08-02",
-  reviewedAt: "2026-08-02",
+  updatedAt: "2026-12-13",
+  reviewedAt: "2026-12-13",
   sources: [
     {
       label:

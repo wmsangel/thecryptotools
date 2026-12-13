@@ -7,8 +7,8 @@ const guide: Guide = {
   description:
     "New Zealand has no capital gains tax — and that is exactly why crypto is taxed so heavily. IRD treats most crypto profit as ordinary income at up to 39%, and it already holds data on 355,000 NZ crypto users.",
   readingMinutes: 8,
-  updatedAt: "2026-08-02",
-  reviewedAt: "2026-08-02",
+  updatedAt: "2026-12-13",
+  reviewedAt: "2026-12-13",
   sources: [
     {
       label:

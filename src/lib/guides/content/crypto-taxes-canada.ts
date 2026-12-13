@@ -7,8 +7,8 @@ const guide: Guide = {
   description:
     "The CRA taxes crypto as a commodity, with only half your capital gain taxable — the feared increase to two-thirds was cancelled. Here is how the ACB method, the superficial loss rule and CARF work.",
   readingMinutes: 9,
-  updatedAt: "2026-07-27",
-  reviewedAt: "2026-07-27",
+  updatedAt: "2026-12-13",
+  reviewedAt: "2026-12-13",
   sources: [
     {
       label:
