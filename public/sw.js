@@ -62,6 +62,7 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return; // live prices: always the network
   if (url.search) return; // shared tool inputs — never written to disk
+  if (url.pathname.startsWith("/go/")) return; // the affiliate gate reads the browser's own navigation headers
 
   // Hashed build output: immutable, so cache-first with no revalidation.
   if (url.pathname.startsWith("/_next/static/")) {

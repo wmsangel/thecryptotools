@@ -14,9 +14,9 @@
  * Gates, in order (models: costtrek 5e142b5 / 86c22e0, network notice 2026-11-27):
  *  1. bot UA, prefetch/prerender purpose, Sec-Fetch-Mode other than navigate;
  *  2. a Chromium UA that sends no Sec-Fetch-* at all (spoofed UA);
- *  3. Sec-Fetch-User: ?1 from every browser new enough to send it (Chrome 76+,
- *     Firefox 90+, Safari 16.4+ incl. iOS engines); older ones may take the soft
- *     path — a same-origin Referer or Sec-Fetch-Site;
+ *  3. Sec-Fetch-User: ?1 from every browser that sends it (Chrome 76+, Firefox
+ *     90+). WebKit (Safari, all iOS browsers) never sends it, and neither do old
+ *     browsers: they need a same-origin Referer or Sec-Fetch-Site instead;
  *  4. a fresh signed token minted by our script on a trusted press (see
  *     src/lib/go-token.ts) — a stored list of /go URLs is useless.
  *
@@ -44,19 +44,19 @@ const SUB_PREFIX = "thecryptotools-";
 
 const BOT_UA = /\b(bot|crawler|spider|scrape|preview|headless|monitor)\b/i;
 
-/** true when this browser version is known to send Sec-Fetch-User on navigations. */
+/**
+ * true when this browser version is known to send Sec-Fetch-User on navigations.
+ * WebKit (Safari, and every browser on iOS) sends Sec-Fetch-Site/Mode/Dest but
+ * never Sec-Fetch-User, so demanding it there refuses every real iPhone and Mac
+ * Safari click (found on izntools, 14.12.2026).
+ */
 function sendsUserHeader(ua) {
-  // iOS: every iOS browser runs Safari's engine, so the iOS version decides
-  // (Safari 16.4 = iOS 16.4; CriOS/FxiOS follow the OS, not their own version).
-  const ios = /\b(?:iPhone|iPad|iPod)\b.*?\bOS (\d+)_(\d+)/.exec(ua);
-  if (ios) return +ios[1] > 16 || (+ios[1] === 16 && +ios[2] >= 4);
+  if (/\b(?:iPhone|iPad|iPod)\b/.test(ua)) return false; // iOS: all browsers are WebKit
   const ff = /\bFirefox\/(\d+)/.exec(ua);
   if (ff) return +ff[1] >= 90;
   const ch = /\bChrome\/(\d+)/.exec(ua); // Chrome, Edge, Opera, Samsung, Brave…
   if (ch) return +ch[1] >= 76;
-  const sf = /\bVersion\/(\d+)\.(\d+).*\bSafari\//.exec(ua);
-  if (sf) return +sf[1] > 16 || (+sf[1] === 16 && +sf[2] >= 4);
-  return false;
+  return false; // Safari on macOS, and anything unrecognised
 }
 
 /**
@@ -134,7 +134,7 @@ export async function onRequest({ request, params, waitUntil }) {
     if (user !== "?1") return refuse(id, "no-user-gesture");
     if (!fromUs) return refuse(id, "not-from-us");
   } else if (!fromUs) {
-    return refuse(id, "legacy-no-origin"); // old browser: soft path needs a same-origin hint
+    return refuse(id, "legacy-no-origin"); // WebKit or old browser: needs a same-origin hint
   }
 
   // 4) click-time token
