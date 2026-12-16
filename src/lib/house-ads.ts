@@ -139,7 +139,7 @@ export const houseAds: HouseAd[] = [
   },
   {
     id: "prodom-expert",
-    href: "https://prodom-expert.ru/",
+    href: "https://prodom-expert.com/",
     lang: "ru",
     eyebrow: "Ремонт и стройка",
     title: "Ремонт по нормам, а не на глаз",

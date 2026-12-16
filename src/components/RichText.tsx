@@ -24,7 +24,7 @@ const TOKEN = /(\[[^\]]+\]\([^)]+\))|(\*\*[^*]+\*\*)/g;
  */
 const NETWORK_HOSTS = [
   "calclumen.com", "costtrek.com", "almanackit.com", "izntools.com", "pawdget.com",
-  "prodom-expert.ru", "24zdorovie.com", "izagorodnyi.dev", "ocrsnip.com", "testsweep.com",
+  "prodom-expert.ru", "prodom-expert.com", "24zdorovie.com", "izagorodnyi.dev", "ocrsnip.com", "testsweep.com",
   "bilimjol.com", "foundaday.com", "foldoutkit.com", "iznkit.com", "izngames.com",
   "gamerscalc.com", "rightweekend.com", "printmathsheets.com", "dasha-motion.com",
 ];

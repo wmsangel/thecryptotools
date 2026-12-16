@@ -16,6 +16,7 @@ const APPS: Record<string, string> = {
   "cost-basis-method-calculator": "Cost basis method (FIFO/LIFO/HIFO)",
   "crypto-tax-report": "Crypto tax report",
   "economic-calendar": "Economic calendar (FOMC, CPI, jobs)",
+  "bitcoin-address-balance-checker": "Bitcoin address balance checker",
 };
 
 export function GET() {

@@ -42,7 +42,7 @@ export function MainNav({ categories }: { categories: Cat[] }) {
     },
     {
       label: "Markets",
-      match: ["/economic-calendar", "/calendar", "/unlocks", "/investment-calculator", "/grid-trading-backtest", "/dca", "/fear-and-greed-index", "/bitcoin-rainbow-chart", "/pi-cycle-top-indicator", "/bitcoin-stock-to-flow"],
+      match: ["/bitcoin-address-balance-checker", "/economic-calendar", "/calendar", "/unlocks", "/investment-calculator", "/grid-trading-backtest", "/dca", "/fear-and-greed-index", "/bitcoin-rainbow-chart", "/pi-cycle-top-indicator", "/bitcoin-stock-to-flow"],
       items: [
         { href: "/fear-and-greed-index", label: "Fear & Greed Index", icon: "😱" },
         { href: "/bitcoin-rainbow-chart", label: "Bitcoin Rainbow Chart", icon: "🌈" },
@@ -52,6 +52,7 @@ export function MainNav({ categories }: { categories: Cat[] }) {
         { href: "/investment-calculator", label: "What if? (backtest)", icon: "⏳" },
         { href: "/grid-trading-backtest", label: "Grid bot backtest", icon: "🤖" },
         { href: "/economic-calendar", label: "Economic calendar", icon: "🏦" },
+        { href: "/bitcoin-address-balance-checker", label: "Bitcoin address checker", icon: "🔎" },
         { href: "/calendar", label: "Crypto calendar", icon: "🗓️" },
         { href: "/unlocks", label: "Token unlocks", icon: "🔓" },
       ],

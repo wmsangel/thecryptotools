@@ -364,6 +364,7 @@ async function main() {
     ["bitcoin-rainbow-chart", "Bitcoin indicator"],
     ["pi-cycle-top-indicator", "Bitcoin indicator"],
     ["bitcoin-stock-to-flow", "Bitcoin indicator"],
+    ["bitcoin-address-balance-checker", "Wallet tools"],
     ["grid-trading-backtest", "Backtest"],
     ["ethereum-staking-comparison", "Staking compared"],
     ["widgets", "Embeddable widgets"],

@@ -58,7 +58,7 @@ export const privacy: StaticPage = {
     {
       type: "ul",
       items: [
-        "CoinGecko and Binance — public market-data APIs called from your browser to show live prices and the ticker. They receive your IP address as part of that request. No personal data is sent.",
+        "mempool.space — the public Bitcoin data API called from your browser only when you press Check balance on the Bitcoin address balance checker; it receives your IP address and the address you typed, we never see either. CoinGecko and Binance — public market-data APIs called from your browser to show live prices and the ticker. They receive your IP address as part of that request. No personal data is sent.",
         "Google AdSense — the ads on this site are served by Google AdSense; Google and its ad partners may set cookies to serve and measure ads. In the EEA, UK and Switzerland ad personalisation is only enabled if you consent; elsewhere it is on until you refuse, and a Global Privacy Control signal counts as a refusal everywhere (see the cookie policy).",
         "Google Analytics — measures aggregate site usage. Google receives your IP address and standard request data, and stores an analytics cookie only after you accept analytics (see the cookie policy).",
         "Cloudflare — our DNS and CDN provider, which terminates TLS and may process request metadata for security and performance.",
