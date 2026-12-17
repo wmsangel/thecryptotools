@@ -110,6 +110,8 @@ function beaconPayload(
       return ["tool_used", { tool: "crypto-tax-report", action: "run" }];
     case "economic_calendar_ics":
       return ["download", { tool: "economic-calendar", format: "ics" }];
+    case "sim_csv_export":
+      return ["download", { tool: "crypto-trading-simulator", format: "csv" }];
     case "tax_report_export":
       return ["download", { tool: "crypto-tax-report", format: "csv" }];
     default:

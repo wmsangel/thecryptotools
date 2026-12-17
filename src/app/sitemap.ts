@@ -116,6 +116,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly",
       priority: 0.8,
     },
+    {
+      url: absoluteUrl("/crypto-trading-simulator"),
+      lastModified: new Date("2026-12-17"),
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
     // Live on-chain lookup in the visitor's browser; the page itself is static.
     {
       url: absoluteUrl("/bitcoin-address-balance-checker"),

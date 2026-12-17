@@ -12,6 +12,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { AdSlot } from "@/components/ads/AdSlot";
 import { FaqSection } from "@/components/FaqSection";
 import { coinHubFaq } from "@/lib/coins/hub-faq";
+import { ToolEngine } from "@/components/ToolEngine";
 
 export const dynamicParams = false;
 
@@ -53,6 +54,7 @@ export default function CoinHubPage({ params }: { params: { coin: string } }) {
 
   const pages = pagesForCoin(coin);
   const faq = coinHubFaq(coin, pages.length);
+  const profitSpec = pages.find((p) => p.spec.slug === "profit-calculator")?.spec;
   const url = absoluteUrl(`/coins/${coin.slug}`);
   const others = sortedCoins().filter((c) => c.slug !== coin.slug);
 
@@ -130,7 +132,44 @@ export default function CoinHubPage({ params }: { params: { coin: string } }) {
       <div className="mx-auto max-w-content px-4 py-10">
         <div className="grid gap-10 lg:grid-cols-[1fr_320px]">
           <div>
-            <section>
+            <section aria-labelledby="hub-convert">
+              <h2 id="hub-convert" className="text-2xl font-extrabold tracking-tight">
+                {coin.name} to USD converter
+              </h2>
+              <p className="muted mt-2 text-sm">
+                Type an amount of {coin.symbol} or dollars. The price field starts at the live{" "}
+                {coin.symbol} price (CoinGecko, read in your browser) and you can overwrite it.
+              </p>
+              <div className="mt-4">
+                <ToolEngine
+                  slug="crypto-price-converter"
+                  overrides={{ amount: 1 }}
+                  prefill={{ coingeckoId: coin.coingeckoId, binance: coin.binance, symbol: coin.symbol, fields: { price: 1 } }}
+                />
+              </div>
+            </section>
+
+            {profitSpec && (
+              <section aria-labelledby="hub-profit" className="mt-12">
+                <h2 id="hub-profit" className="text-2xl font-extrabold tracking-tight">
+                  {coin.name} profit calculator
+                </h2>
+                <p className="muted mt-2 text-sm">
+                  Enter your buy price, sell price and amount. The sell price starts at the live{" "}
+                  {coin.symbol} price; the buy price and amount are editable example values, not a
+                  quote — replace them with your own trade.
+                </p>
+                <div className="mt-4">
+                  <ToolEngine
+                    slug="profit-calculator"
+                    overrides={profitSpec.overrides(coin)}
+                    prefill={{ coingeckoId: coin.coingeckoId, binance: coin.binance, symbol: coin.symbol, fields: profitSpec.priceFields }}
+                  />
+                </div>
+              </section>
+            )}
+
+            <section className="mt-12">
               <h2 className="text-xl font-bold">
                 {pages.length} free {coin.symbol} calculators
               </h2>

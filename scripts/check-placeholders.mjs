@@ -10,7 +10,7 @@ import { join } from "node:path";
 const OUT = process.argv[2] || "out";
 const WORDS = /\b(lorem ipsum|todo|fixme|tbd|coming soon|replace before launch|before launch|placeholder)\b/i;
 // Pages that state figures from an authority and must carry a visible source line.
-const NEEDS_SOURCE = [/^\/crypto-tax-calculator\/[^/]+\/$/, /^\/economic-calendar\/$/, /^\/bitcoin-address-balance-checker\/$/, /^\/coins\/[^/]+\/staking-calculator\/$/];
+const NEEDS_SOURCE = [/^\/crypto-tax-calculator\/[^/]+\/$/, /^\/economic-calendar\/$/, /^\/bitcoin-address-balance-checker\/$/, /^\/crypto-trading-simulator\/$/, /^\/coins\/[^/]+\/staking-calculator\/$/];
 
 function walk(dir, out = []) {
   for (const n of readdirSync(dir)) {

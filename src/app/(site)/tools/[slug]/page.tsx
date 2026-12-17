@@ -20,6 +20,7 @@ import { tradeContextForTool } from "@/lib/affiliate";
 import { GuideAffiliateCTA } from "@/components/guides/GuideAffiliateCTA";
 import { WunderTradingCTA } from "@/components/WunderTradingCTA";
 import { SafetyGuideLink } from "@/components/SafetyGuideLink";
+import { SimulatorLink } from "@/components/SimulatorLink";
 
 /**
  * DCA calculators that don't already declare `affiliate: "bot"` (which shows the
@@ -127,7 +128,10 @@ export default function ToolPage({ params }: { params: { slug: string } }) {
                 affiliate clicks). It has no natural partner category, so it gets a
                 dedicated, geo-aware "real wallet / where to buy" block. */}
             {tool.slug === "fake-wallet-generator" ? (
-              <SafetyGuideLink placement="tool-fake-wallet-generator-safety" className="mt-10" />
+              <>
+                <SimulatorLink placement="tool-fake-wallet-generator-simulator" className="mt-10" />
+                <SafetyGuideLink placement="tool-fake-wallet-generator-safety" className="mt-6" />
+              </>
             ) : null}
 
             {WUNDER_TOOL_SLUGS.has(tool.slug) && <WunderTradingCTA placement={`tool-${tool.slug}`} />}
@@ -185,7 +189,10 @@ export default function ToolPage({ params }: { params: { slug: string } }) {
               landmark-structure error, and this is a sidebar of ads/links. */}
           <div className="space-y-4">
             {tool.slug === "fake-portfolio-generator" ? (
-              <SafetyGuideLink placement="tool-fake-portfolio-generator-safety" />
+              <>
+                <SimulatorLink placement="tool-fake-portfolio-generator-simulator" className="mb-6" />
+                <SafetyGuideLink placement="tool-fake-portfolio-generator-safety" />
+              </>
             ) : tool.slug === "fake-wallet-generator" ? null : (
               <AffiliateBanner context={tradeContextForTool(tool.slug)} placement={`tool-${tool.slug}`} />
             )}
