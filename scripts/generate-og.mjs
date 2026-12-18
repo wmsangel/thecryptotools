@@ -372,6 +372,7 @@ async function main() {
     ["exchanges", "Platforms"],
     ["dca", "DCA strategy lab"],
     ["prices", "Live prices"],
+    ["crypto-heatmap", "Live market map"],
     ["crypto-calculator", "Crypto calculators"],
     ["donate", "Donate"],
     // Section indexes. `og/coins.png` sits happily alongside the `og/coins/`

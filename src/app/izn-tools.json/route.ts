@@ -18,6 +18,7 @@ const APPS: Record<string, string> = {
   "economic-calendar": "Economic calendar (FOMC, CPI, jobs)",
   "bitcoin-address-balance-checker": "Bitcoin address balance checker",
   "crypto-trading-simulator": "Crypto trading simulator",
+  "crypto-heatmap": "Crypto heatmap",
 };
 
 export function GET() {

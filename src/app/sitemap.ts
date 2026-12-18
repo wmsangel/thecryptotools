@@ -122,6 +122,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly",
       priority: 0.7,
     },
+    // Live market map; data is fetched in the visitor's browser.
+    {
+      url: absoluteUrl("/crypto-heatmap"),
+      lastModified: new Date("2026-12-18"),
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
     // Live on-chain lookup in the visitor's browser; the page itself is static.
     {
       url: absoluteUrl("/bitcoin-address-balance-checker"),
