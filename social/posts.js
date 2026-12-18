@@ -125,7 +125,7 @@ export const POSTS = [
 
   // ── Sat 19.12 · Reel (1080×1920, built by scripts/make-reel.sh) ──
   {
-    id: "balance-checker-reel", date: "2026-12-19", format: "reel", rubric: "Tool promo",
+    id: "balance-checker-reel", plannedDate: "2026-12-26" /* moved 18.12: daily calendar post starts 19.12; Saturday = reel slot */, format: "reel", rubric: "Tool promo",
     page: "/bitcoin-address-balance-checker",
     slides: [
       { type: "cover", eyebrow: "New · free tool", title: "Paste a Bitcoin address. See its balance." },
@@ -139,7 +139,7 @@ export const POSTS = [
 
   // ── Sun 20.12 · Tool promo (post) ──
   {
-    id: "simulator-10k", date: "2026-12-20", format: "post", rubric: "Tool promo",
+    id: "simulator-10k", plannedDate: "2026-12-20" /* shelved 18.12: daily calendar post takes the slot; reuse as Saturday reel/carousel */, format: "post", rubric: "Tool promo",
     page: "/crypto-trading-simulator",
     slides: [
       { type: "cta", title: "Practice with $10,000 of fake money", sub: "Buy and sell 7 coins at live prices with a 0.1% fee on every trade. Your account stays in your browser. Export it to CSV when you are done.", action: "thecryptotools.com/crypto-trading-simulator" },
@@ -150,7 +150,7 @@ export const POSTS = [
 
   // ── Tue 22.12 · Breakdown (carousel) ──
   {
-    id: "break-even", date: "2026-12-22", format: "carousel", rubric: "Breakdown",
+    id: "break-even", plannedDate: "2026-12-22" /* shelved 18.12: daily calendar post takes the slot; reuse as Saturday reel/carousel */, format: "carousel", rubric: "Breakdown",
     page: "/tools/profit-calculator",
     slides: [
       { type: "cover", eyebrow: "Breakdown · Fees", title: "Your break-even price is not your buy price" },
@@ -166,7 +166,7 @@ export const POSTS = [
 
   // ── Thu 24.12 · Myth vs fact (post) ──
   {
-    id: "dca-average", date: "2026-12-24", format: "post", rubric: "Myth vs fact",
+    id: "dca-average", plannedDate: "2026-12-24" /* shelved 18.12: daily calendar post takes the slot; reuse as Saturday reel/carousel */, format: "post", rubric: "Myth vs fact",
     page: "/tools/dca-calculator",
     slides: [
       { type: "mythfact", tag: "Myth vs fact", claim: "Your average entry is the average of your buy prices.", answer: "Equal dollar buys get you more coins when the price is low. $100 at $50,000 and $100 at $25,000 gives an average entry of $33,333, not $37,500.", cta: "Work out yours → link in bio" },

@@ -1,0 +1,44 @@
+{
+  "id": "cal-2026-12-19",
+  "date": "2026-12-19",
+  "format": "carousel",
+  "rubric": "Calendar",
+  "page": "/economic-calendar",
+  "slides": [
+    {
+      "type": "cover",
+      "eyebrow": "Sat Dec 19 · US macro",
+      "title": "No major US release today. Next up:"
+    },
+    {
+      "type": "text",
+      "n": 1,
+      "title": "Fri Jan 8 · Jobs",
+      "body": "December 2026. 08:30 EST = 13:30 UTC (in 20 days). Source: U.S. Bureau of Labor Statistics."
+    },
+    {
+      "type": "text",
+      "n": 2,
+      "title": "Wed Jan 13 · CPI",
+      "body": "December 2026. 08:30 EST = 13:30 UTC (in 25 days). Source: U.S. Bureau of Labor Statistics."
+    },
+    {
+      "type": "text",
+      "n": 3,
+      "title": "Thu Jan 14 · PPI",
+      "body": "December 2026. 08:30 EST = 13:30 UTC (in 26 days). Source: U.S. Bureau of Labor Statistics."
+    },
+    {
+      "type": "cta",
+      "title": "Full US macro calendar",
+      "sub": "Dates from the publishers' schedules, last checked 2026-12-09. Add any date to your calendar (.ics).",
+      "action": "thecryptotools.com/economic-calendar"
+    }
+  ],
+  "caption": {
+    "en": "No FOMC, CPI, PPI or jobs release today. Next: Fri Jan 8 Jobs (December 2026) · 08:30 EST / 13:30 UTC; Wed Jan 13 CPI (December 2026) · 08:30 EST / 13:30 UTC; Thu Jan 14 PPI (December 2026) · 08:30 EST / 13:30 UTC. Source: U.S. Bureau of Labor Statistics. Dates from the publishers' schedules, last checked 2026-12-09. Full calendar with .ics download: thecryptotools.com/economic-calendar/?utm_source=instagram&utm_medium=social&utm_campaign=cal-daily (link in bio)."
+  },
+  "hashtags": {
+    "en": "#crypto #bitcoin #macro #fomc #cpi #economiccalendar #cryptotrading #cryptotools"
+  }
+}

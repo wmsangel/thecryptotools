@@ -6,24 +6,13 @@
 `thecryptotools.com/?utm_source=instagram&utm_medium=social`; дедуп по `social/ig-posted.json`. Контент лежит в
 `social/posts.js` (поле `date`); готовы недели 1, остальные дописываются за 2 дня до начала недели (задачи в CRM).
 
-| Дата | День | Формат | id | Тема → страница | Готово |
-|---|---|---|---|---|---|
-| 19.12 | сб | рилс | balance-checker-reel | Баланс любого BTC-адреса → /bitcoin-address-balance-checker/ | ✅ файл |
-| 20.12 | вс | пост | simulator-10k | $10 000 игровых денег → /crypto-trading-simulator/ | ✅ |
-| 22.12 | вт | карусель | break-even | Безубыточность с комиссией → /tools/profit-calculator/ | ✅ |
-| 24.12 | чт | пост | dca-average | Средняя цена входа при DCA → /tools/dca-calculator/ | ✅ |
-| 26.12 | сб | рилс | fee-compare-reel | Комиссии бирж на одной сделке → /exchanges/ | неделя 2 |
-| 27.12 | вс | пост | liquidation-myth | Плечо двигает цену ликвидации → /tools/liquidation-calculator/ | неделя 2 |
-| 29.12 | вт | карусель | tax-year-end | 4 вещи перед концом налогового года → /crypto-tax-report/ | неделя 2 |
-| 31.12 | чт | пост | recap-tools | Что нового на сайте за декабрь → / | неделя 2 |
-| 02.01 | сб | рилс | simulator-reel | Как торговать на симуляторе за 30 секунд → /crypto-trading-simulator/ | неделя 3 |
-| 03.01 | вс | пост | staking-apy-vs-apr | APR и APY: разница → /tools/staking-rewards-calculator/ | неделя 3 |
-| 05.01 | вт | карусель | wallet-safety | Как не попасть на фейковый кошелёк → /guides/ (безопасность) | неделя 3 |
-| 07.01 | чт | пост | impermanent-loss | Импермантная потеря на примере → /tools/impermanent-loss-calculator/ | неделя 3 |
-| 09.01 | сб | рилс | dca-reel | DCA в 3 слайда → /tools/dca-calculator/ | неделя 4 |
-| 10.01 | вс | пост | position-size | Размер позиции от риска → /tools/position-size-calculator/ | неделя 4 |
-| 12.01 | вт | карусель | grid-vs-hold | Сетка против холда → /grid-trading-backtest/ | неделя 4 |
-| 15.01 | чт | пост | glossary-term | Термин недели → /glossary/ | неделя 4 |
+**Обновление 18.12 (решение владельца «Да, с 19.12»):** публикация ЕЖЕДНЕВНО в 11:40, одна в день. Основа — пост «события дня» из
+экономического календаря (`src/lib/macro/releases.ts`: FOMC/CPI/PPI/jobs, ET+UTC, источник на слайде, дата проверки календаря
+`CHECKED_ON`; без релиза дня — «следующие три релиза»). Генератор: `npx --yes tsx social/scripts/calendar-daily.ts [дата]` →
+`social/daily/<дата>.json`; календарь старше 30 дней — публикация останавливается (exit 3). Рилсы идут по субботам внутри ритма
+(в этот день рилс вместо календарного поста). Запланированные ранее посты simulator-10k, break-even, dca-average, balance-checker-reel
+отложены (`plannedDate` в `posts.js`) и пойдут субботними рилсами/каруселями (первый — 26.12). Приоритет в день: пост с `date` в
+`posts.js` → иначе календарный пост.
 
 Если новая функция на сайте выходит в эти дни — она идёт вне очереди (правило «Новости проекта»), остальное сдвигается.
 

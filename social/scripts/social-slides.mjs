@@ -12,7 +12,7 @@
  *   node social/scripts/social-slides.mjs --scale 2  # 2160px (retina)
  */
 import { ImageResponse } from "next/dist/compiled/@vercel/og/index.node.js";
-import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { readFile, writeFile, mkdir, readdir } from "node:fs/promises";
 import { homedir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -170,7 +170,11 @@ async function main() {
   const manifest = [];
   let total = 0;
 
-  for (const post of POSTS) {
+  const daily = [];
+  try {
+    for (const f of (await readdir(path.join(ROOT, "daily"))).filter((x) => x.endsWith(".json"))) daily.push(JSON.parse(await readFile(path.join(ROOT, "daily", f), "utf8")));
+  } catch {}
+  for (const post of [...POSTS, ...daily]) {
     const story = post.format === "story" || post.format === "reel";
     const w = 1080;
     const h = story ? 1920 : 1080;
