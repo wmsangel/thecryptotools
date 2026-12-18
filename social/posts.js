@@ -118,4 +118,60 @@ export const POSTS = [
     caption: { en: "No fiat left your account, but the taxman may still see a disposal. Crypto-to-crypto swaps are taxable in most countries — a few (France, Poland, Portugal) are the exception.\n\nCheck your country and your numbers with our free tax report. Link in bio. (Not tax advice.)" },
     hashtags: { en: "#cryptotax #crypto #bitcoin #ethereum #taxes #capitalgains #cryptotips #defi" },
   },
+
+  // ══ Cycle 2 (from 19.12.2026): dated posts, 4 per week — Tue/Thu/Sat/Sun ══
+  // Picked by `date` (YYYY-MM-DD), not weekday. Every number below is arithmetic
+  // that can be reproduced in the linked tool; no market data, no price claims.
+
+  // ── Sat 19.12 · Reel (1080×1920, built by scripts/make-reel.sh) ──
+  {
+    id: "balance-checker-reel", date: "2026-12-19", format: "reel", rubric: "Tool promo",
+    page: "/bitcoin-address-balance-checker",
+    slides: [
+      { type: "cover", eyebrow: "New · free tool", title: "Paste a Bitcoin address. See its balance." },
+      { type: "text", n: 1, title: "Bitcoin addresses are public", body: "Anyone can look up the balance of any address on the blockchain. No wallet, no login." },
+      { type: "text", n: 2, title: "BTC and USD, side by side", body: "The checker shows the confirmed balance, the transaction count and the value at the current price." },
+      { type: "cta", title: "Check an address", sub: "Free, BTC only, nothing is stored.", action: "thecryptotools.com/bitcoin-address-balance-checker" },
+    ],
+    caption: { en: "Bitcoin addresses are public, so anyone can look up a balance without a wallet. Our new checker shows BTC, transaction count and USD value for any address. Free, no login. Link in bio." },
+    hashtags: { en: "#bitcoin #crypto #blockchain #btc #cryptotools #onchain #cryptotips #hodl" },
+  },
+
+  // ── Sun 20.12 · Tool promo (post) ──
+  {
+    id: "simulator-10k", date: "2026-12-20", format: "post", rubric: "Tool promo",
+    page: "/crypto-trading-simulator",
+    slides: [
+      { type: "cta", title: "Practice with $10,000 of fake money", sub: "Buy and sell 7 coins at live prices with a 0.1% fee on every trade. Your account stays in your browser. Export it to CSV when you are done.", action: "thecryptotools.com/crypto-trading-simulator" },
+    ],
+    caption: { en: "Want to try trading without risking a cent? The simulator gives you $10,000 of fake money, live prices and a realistic 0.1% fee on every trade. It runs in your browser and nothing is uploaded. Link in bio." },
+    hashtags: { en: "#crypto #cryptotrading #papertrading #bitcoin #tradingsimulator #learncrypto #cryptotools #beginners" },
+  },
+
+  // ── Tue 22.12 · Breakdown (carousel) ──
+  {
+    id: "break-even", date: "2026-12-22", format: "carousel", rubric: "Breakdown",
+    page: "/tools/profit-calculator",
+    slides: [
+      { type: "cover", eyebrow: "Breakdown · Fees", title: "Your break-even price is not your buy price" },
+      { type: "text", n: 1, title: "Fees hit twice", body: "You pay a fee when you buy and again when you sell. Both come out of the same trade." },
+      { type: "text", n: 2, title: "The formula", body: "Break-even sell price = buy price × (1 + fee) ÷ (1 − fee), with the fee as a decimal." },
+      { type: "text", n: 3, title: "A worked example", body: "Buy at $100 with a 0.1% fee on both sides. 100 × 1.001 ÷ 0.999 = $100.20 to break even." },
+      { type: "text", n: 4, title: "Bigger fees, bigger gap", body: "At 0.5% per side the same buy needs $101.01. Compare it before you pick an exchange." },
+      { type: "cta", title: "Calculate your own break-even", sub: "Enter your buy price and fees. Free, in your browser.", action: "thecryptotools.com/tools/profit-calculator" },
+    ],
+    caption: { en: "A trade that sells at exactly your buy price still loses money, because the fee is charged on both sides. Break-even = buy × (1 + fee) / (1 − fee). With 0.1% fees that is +0.2%, with 0.5% it is +1.01%. Run your own numbers, link in bio." },
+    hashtags: { en: "#crypto #cryptofees #bitcoin #cryptotrading #profitcalculator #breakeven #cryptotips #cryptotools" },
+  },
+
+  // ── Thu 24.12 · Myth vs fact (post) ──
+  {
+    id: "dca-average", date: "2026-12-24", format: "post", rubric: "Myth vs fact",
+    page: "/tools/dca-calculator",
+    slides: [
+      { type: "mythfact", tag: "Myth vs fact", claim: "Your average entry is the average of your buy prices.", answer: "Equal dollar buys get you more coins when the price is low. $100 at $50,000 and $100 at $25,000 gives an average entry of $33,333, not $37,500.", cta: "Work out yours → link in bio" },
+    ],
+    caption: { en: "If you buy the same dollar amount each time, your average entry is lower than the plain average of the prices: $200 buys 0.006 BTC here, so the average is $33,333. Try your own buys in the DCA calculator. Link in bio." },
+    hashtags: { en: "#dca #crypto #bitcoin #dollarcostaveraging #cryptoinvesting #cryptotips #hodl #cryptotools" },
+  },
 ];

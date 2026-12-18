@@ -83,7 +83,7 @@ const coverTitleSize = (t) => (t.length > 46 ? 76 : t.length > 32 ? 88 : 100);
 
 // --- slide templates (1080×1080 square, 1080×1920 story) --------------------
 function slideNode(slide, format) {
-  const story = format === "story";
+  const story = format === "story" || format === "reel";
   const pad = story ? 96 : 84;
   const base = { width: "100%", height: "100%", flexDirection: "column", backgroundColor: BG, padding: pad, justifyContent: "space-between" };
 
@@ -171,7 +171,7 @@ async function main() {
   let total = 0;
 
   for (const post of POSTS) {
-    const story = post.format === "story";
+    const story = post.format === "story" || post.format === "reel";
     const w = 1080;
     const h = story ? 1920 : 1080;
     const shape = story ? "story" : "square";

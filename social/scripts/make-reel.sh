@@ -1,0 +1,9 @@
+#!/bin/bash
+# Build a 1080x1920 reel (mp4, 3.5 s per slide) from social/out/<id>-en-NN-story.png.
+# Usage: bash social/scripts/make-reel.sh balance-checker-reel   (run from project root)
+set -e
+ID="$1"; OUT=social/out
+ls $OUT/$ID-en-*-story.png > /tmp/reel-$ID.txt
+ffmpeg -y -loglevel error -framerate 1/3.5 -pattern_type glob -i "$OUT/$ID-en-*-story.png" \
+  -vf "scale=1080:1920,format=yuv420p" -r 30 -c:v libx264 -pix_fmt yuv420p "$OUT/$ID.mp4"
+echo "$OUT/$ID.mp4"
