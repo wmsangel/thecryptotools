@@ -1,3 +1,4 @@
+import { clampDescription } from "@/lib/meta-description";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { absoluteUrl, site } from "@/lib/site";
@@ -18,7 +19,7 @@ const DESCRIPTION = study
 
 export const metadata: Metadata = {
   title: study ? `${TITLE} — ${study.firing ? "Signal firing" : `${Math.round(study.ratioPct)}% to signal`}` : TITLE,
-  description: DESCRIPTION,
+  description: clampDescription(DESCRIPTION),
   keywords: [
     "pi cycle top",
     "pi cycle top indicator",

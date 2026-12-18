@@ -24,7 +24,7 @@ const tool: ToolConfig = {
   category: "defi",
   source: "builtin",
   seo: {
-    title: "Crypto Mortgage Calculator — Payments and Collateral Liquidation Price",
+    title: "Crypto Mortgage Calculator — Payments and Liquidation Price",
     keywords: [
       "crypto mortgage calculator",
       "bitcoin mortgage calculator",

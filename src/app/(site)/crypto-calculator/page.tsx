@@ -1,3 +1,4 @@
+import { clampDescription } from "@/lib/meta-description";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { site, absoluteUrl } from "@/lib/site";
@@ -11,8 +12,8 @@ const path = "/crypto-calculator";
 
 export const metadata: Metadata = {
   title: "Crypto Calculator — Free Profit, DCA & Interest Tools",
-  description:
-    "Free crypto calculators in one place — profit & ROI, compound interest, DCA, position size, staking yield and more. No signup, nothing uploaded, runs in your browser.",
+  description: clampDescription(
+    "Free crypto calculators in one place — profit & ROI, compound interest, DCA, position size, staking yield and more. No signup, nothing uploaded, runs in your browser."),
   keywords: [
     "crypto calculator",
     "crypto profit calculator",

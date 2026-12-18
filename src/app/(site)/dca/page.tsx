@@ -1,3 +1,4 @@
+import { clampDescription } from "@/lib/meta-description";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { absoluteUrl } from "@/lib/site";
@@ -16,7 +17,7 @@ const DESC =
 
 export const metadata: Metadata = {
   title: TITLE,
-  description: DESC,
+  description: clampDescription(DESC),
   keywords: [
     "dca strategy",
     "dca bot results",

@@ -1,3 +1,4 @@
+import { clampDescription } from "@/lib/meta-description";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { absoluteUrl } from "@/lib/site";
@@ -17,7 +18,7 @@ const DESCRIPTION =
 
 export const metadata: Metadata = {
   title: TITLE,
-  description: DESCRIPTION,
+  description: clampDescription(DESCRIPTION),
   keywords: [
     "crypto tax loss harvesting",
     "crypto tax loss harvesting tool",

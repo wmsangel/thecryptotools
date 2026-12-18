@@ -13,7 +13,7 @@ const path = "/crypto-halving-countdown";
 const coinList = halvingData.map((h) => h.name).join(", ").replace(/, ([^,]*)$/, " and $1");
 
 export const metadata: Metadata = {
-  title: "Crypto Halving Countdown — Bitcoin, Litecoin, Bitcoin Cash & Zcash",
+  title: "Crypto Halving Countdown — Bitcoin, Litecoin, BCH & Zcash",
   description:
     "Live halving countdowns for Bitcoin, Litecoin, Bitcoin Cash and Zcash — each estimated from the chain's current block height, with the block and source shown.",
   keywords: [

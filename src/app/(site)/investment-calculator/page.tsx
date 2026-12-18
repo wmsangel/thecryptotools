@@ -1,3 +1,4 @@
+import { clampDescription } from "@/lib/meta-description";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { site, absoluteUrl } from "@/lib/site";
@@ -12,8 +13,8 @@ import { coinOptions } from "./options";
 
 export const metadata: Metadata = {
   title: "Crypto Investment Calculator — What If You Had Invested?",
-  description:
-    "Backtest any crypto investment against real daily prices. See what a lump sum or a monthly buy would be worth today, with the drawdowns you would have sat through.",
+  description: clampDescription(
+    "Backtest any crypto investment against real daily prices. See what a lump sum or a monthly buy would be worth today, with the drawdowns you would have sat through."),
   keywords: [
     "crypto investment calculator",
     "what if i invested in bitcoin",

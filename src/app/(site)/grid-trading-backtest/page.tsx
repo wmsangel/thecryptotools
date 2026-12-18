@@ -1,3 +1,4 @@
+import { clampDescription } from "@/lib/meta-description";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { site, absoluteUrl } from "@/lib/site";
@@ -37,8 +38,8 @@ const FAQ = [
 
 export const metadata: Metadata = {
   title: "Grid Trading Bot Backtest — Test a Grid on Real History",
-  description:
-    "Backtest a crypto grid bot against real daily prices. See the profit it would have banked, the open position it would hold, and whether it beat simply buying and holding — free, in your browser.",
+  description: clampDescription(
+    "Backtest a crypto grid bot against real daily prices. See the profit it would have banked, the open position it would hold, and whether it beat simply buying and holding — free, in your browser."),
   keywords: [
     "grid trading backtest",
     "grid bot backtest",

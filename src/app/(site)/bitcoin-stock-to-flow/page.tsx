@@ -1,3 +1,4 @@
+import { clampDescription } from "@/lib/meta-description";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { absoluteUrl, site } from "@/lib/site";
@@ -20,7 +21,7 @@ function fmt(n: number): string { return n >= 1000 ? `$${Math.round(n).toLocaleS
 
 export const metadata: Metadata = {
   title: study ? `${TITLE} — Price ${Math.round(study.ratioPct)}% of model` : TITLE,
-  description: DESCRIPTION,
+  description: clampDescription(DESCRIPTION),
   keywords: [
     "bitcoin stock to flow",
     "stock to flow model",

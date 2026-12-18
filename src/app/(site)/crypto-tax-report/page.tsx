@@ -1,3 +1,4 @@
+import { clampDescription } from "@/lib/meta-description";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { site, absoluteUrl } from "@/lib/site";
@@ -40,9 +41,9 @@ const FAQ = [
 ];
 
 export const metadata: Metadata = {
-  title: "Free Crypto Tax Report Generator — 12 Countries, Runs In Your Browser",
-  description:
-    "Turn an exchange CSV into a capital gains report for 12 countries. FIFO, ACB and UK Section 104 pooling, with relief and allowances applied. Free, and your data never leaves your browser.",
+  title: "Free Crypto Tax Report Generator — 12 Countries, In Your Browser",
+  description: clampDescription(
+    "Turn an exchange CSV into a capital gains report for 12 countries. FIFO, ACB and UK Section 104 pooling, with relief and allowances applied. Free, and your data never leaves your browser."),
   keywords: [
     "crypto tax report generator",
     "free crypto tax calculator csv",

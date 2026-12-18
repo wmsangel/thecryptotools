@@ -1,3 +1,4 @@
+import { clampDescription } from "@/lib/meta-description";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { absoluteUrl, site } from "@/lib/site";
@@ -11,8 +12,8 @@ import { EconomicCalendarView } from "./EconomicCalendarView";
 
 export const metadata: Metadata = {
   title: "Economic Calendar: FOMC, CPI, PPI and Jobs Dates (ET + UTC)",
-  description:
-    "Official FOMC meeting dates and BLS CPI, PPI and jobs report release dates through 2027, with Eastern and UTC times and a downloadable .ics calendar. Every date sourced and dated.",
+  description: clampDescription(
+    "Official FOMC meeting dates and BLS CPI, PPI and jobs report release dates through 2027, with Eastern and UTC times and a downloadable .ics calendar. Every date sourced and dated."),
   keywords: [
     "economic calendar",
     "FOMC schedule",

@@ -1,3 +1,4 @@
+import { clampDescription } from "@/lib/meta-description";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { absoluteUrl } from "@/lib/site";
@@ -14,7 +15,7 @@ const DESCRIPTION =
 
 export const metadata: Metadata = {
   title: TITLE,
-  description: DESCRIPTION,
+  description: clampDescription(DESCRIPTION),
   keywords: ["crypto research", "crypto data study", "crypto market data", "crypto correlation research"],
   alternates: { canonical: absoluteUrl("/research") },
   openGraph: {

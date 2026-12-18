@@ -1,3 +1,4 @@
+import { clampDescription } from "@/lib/meta-description";
 import type { Metadata } from "next";
 import { site, absoluteUrl } from "@/lib/site";
 import { ogImage, breadcrumbJsonLd } from "@/lib/seo";
@@ -16,8 +17,8 @@ import { FeeCompare } from "@/components/FeeCompare";
 
 export const metadata: Metadata = {
   title: "Best Crypto Exchanges 2026 (+ Wallets & Tax Tools)",
-  description:
-    "The best crypto exchanges of 2026, compared on what actually matters — custody, availability and track record — plus the hardware wallets, tax software and trading tools worth using. Every entry carries a plain 'watch out' note.",
+  description: clampDescription(
+    "The best crypto exchanges of 2026, compared on what actually matters — custody, availability and track record — plus the hardware wallets, tax software and trading tools worth using. Every entry carries a plain 'watch out' note."),
   keywords: [
     "best crypto exchange 2026",
     "best crypto exchanges",

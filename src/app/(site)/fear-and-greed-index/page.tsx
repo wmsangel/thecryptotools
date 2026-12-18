@@ -1,3 +1,4 @@
+import { clampDescription } from "@/lib/meta-description";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { absoluteUrl, site } from "@/lib/site";
@@ -19,7 +20,7 @@ const DESCRIPTION = `The crypto Fear & Greed Index is ${V}/100 — ${LABEL} (as 
 
 export const metadata: Metadata = {
   title: `${TITLE} — Today: ${V} (${LABEL})`,
-  description: DESCRIPTION,
+  description: clampDescription(DESCRIPTION),
   keywords: [
     "crypto fear and greed index",
     "fear and greed index",

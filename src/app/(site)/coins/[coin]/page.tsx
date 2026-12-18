@@ -12,6 +12,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { AdSlot } from "@/components/ads/AdSlot";
 import { FaqSection } from "@/components/FaqSection";
 import { coinHubFaq } from "@/lib/coins/hub-faq";
+import { clampDescription } from "@/lib/meta-description";
 import { ToolEngine } from "@/components/ToolEngine";
 
 export const dynamicParams = false;
@@ -36,7 +37,7 @@ export function generateMetadata({ params }: { params: { coin: string } }): Meta
   } and liquidation price — each prefilled with the live ${coin.symbol} price.`;
   return {
     title,
-    description,
+    description: clampDescription(description),
     keywords: [
       `${coin.name.toLowerCase()} calculator`,
       `${coin.symbol.toLowerCase()} calculator`,

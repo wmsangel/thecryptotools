@@ -1,3 +1,4 @@
+import { GUIDE_SEO_TITLES } from "@/lib/guides/seo-titles";
 import { clampDescription } from "@/lib/meta-description";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -34,7 +35,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   if (!guide) return {};
   const description = clampDescription(guide.seo.description);
   return {
-    title: guide.seo.title ?? guide.title,
+    title: GUIDE_SEO_TITLES[guide.slug] ?? guide.seo.title ?? guide.title,
     description,
     keywords: guide.seo.keywords,
     alternates: {

@@ -56,7 +56,7 @@ const tool: ToolConfig = {
   category: "dev",
   source: "builtin",
   seo: {
-    title: "Fake Crypto Wallet Generator & Simulator — Realistic Test Addresses",
+    title: "Fake Crypto Wallet Generator & Simulator — Test Addresses",
     keywords: [
       "fake crypto wallet simulator",
       "fake wallet generator",

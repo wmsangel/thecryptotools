@@ -21,7 +21,7 @@ const tool: ToolConfig = {
   category: "defi",
   source: "builtin",
   seo: {
-    title: "Crypto Lending Calculator — Interest, Fees and the Risk Behind the Rate",
+    title: "Crypto Lending Calculator — Interest, Fees and Rate Risk",
     keywords: [
       "crypto lending calculator",
       "crypto interest calculator",

@@ -1,3 +1,4 @@
+import { clampDescription } from "@/lib/meta-description";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { site, absoluteUrl } from "@/lib/site";
@@ -13,7 +14,7 @@ const description =
 
 export const metadata: Metadata = {
   title: "Crypto Calculators by Coin",
-  description,
+  description: clampDescription(description),
   keywords: [
     "bitcoin calculator",
     "ethereum calculator",

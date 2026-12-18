@@ -1,3 +1,4 @@
+import { clampDescription } from "@/lib/meta-description";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { site, absoluteUrl } from "@/lib/site";
@@ -10,8 +11,8 @@ import { CalendarView } from "./CalendarView";
 
 export const metadata: Metadata = {
   title: "Crypto Calendar — Tax Deadlines, Halvings and Regulation Dates",
-  description:
-    "Every crypto date worth knowing in advance: tax deadlines and tax year ends in 14 countries, halvings estimated from live block heights, and regulatory milestones already written into law.",
+  description: clampDescription(
+    "Every crypto date worth knowing in advance: tax deadlines and tax year ends in 14 countries, halvings estimated from live block heights, and regulatory milestones already written into law."),
   keywords: [
     "crypto calendar",
     "crypto tax deadline",

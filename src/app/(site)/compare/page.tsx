@@ -1,3 +1,4 @@
+import { clampDescription } from "@/lib/meta-description";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { absoluteUrl } from "@/lib/site";
@@ -11,8 +12,8 @@ import { PlatformLogo } from "@/components/PlatformLogo";
 
 export const metadata: Metadata = {
   title: "Crypto Platform Comparisons — Exchanges, Wallets and Tax Tools",
-  description:
-    "Head-to-head comparisons of crypto exchanges, hardware wallets and tax software, built on facts that do not go stale — availability, custody, and the history worth knowing.",
+  description: clampDescription(
+    "Head-to-head comparisons of crypto exchanges, hardware wallets and tax software, built on facts that do not go stale — availability, custody, and the history worth knowing."),
   keywords: [
     "crypto exchange comparison",
     "binance vs bybit",
