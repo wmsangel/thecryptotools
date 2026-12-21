@@ -191,3 +191,4 @@
 - **Bing «grid bot» 7 показов/поз 8 + «grid bots» 3/6 + «gridbot crypto trading bot» 3/5** — усилить гайд grid-trading-explained и калькулятор сетки. `seo` **→сам** <!-- due:2026-12-23 --> <!-- crm:0mxx2xtno286b28af06df96f5 -->
 - **Новогодний баннер-поздравление** (NETWORK-NOTICES 21.12): свой дизайн, обе темы и 375px, показ 24.12–10.01 с автоотключением. `сеть` **→сам** <!-- due:2026-12-24 --> <!-- crm:0mxwsa91o0 -->
 - **Admitad Commodity-Radar WW** (20% с подписки, 12 мес, cookie 30 дн): проверить программу. `партнёрка` **→сам** <!-- due:2026-12-25 --> <!-- crm:0mxwuqfn94 -->
+- **MailerLite: домены 24zdorovie.com и rightweekend.com** — добавлены в аккаунт, DNS не менялся (нужно прямое «да» владельца); их письма-подтверждения пока идут с info@thecryptotools.com. `инфра` **→владелец** <!-- due:2026-12-23 --> <!-- crm:0mxxdyeajffcf7aa84ce57ee1 -->
