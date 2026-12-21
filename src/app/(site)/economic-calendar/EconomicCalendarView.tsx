@@ -81,7 +81,7 @@ export function EconomicCalendarView({ releases, buildDate }: { releases: MacroR
           <>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-2xl font-extrabold tracking-tight">{week.length ? "This week" : "Next releases"}</h2>
-              <button type="button" aria-pressed={local} onClick={() => { setLocal((v) => !v); track("tool_used", { tool_slug: "economic-calendar", action: "local-time", tool_category: "market" }); }} className={`rounded-full border px-3 py-1 text-sm font-semibold ${local ? "border-brand bg-brand/10 text-brand-ink" : "border-[var(--border)] muted"}`}>
+              <button type="button" aria-pressed={local} onClick={() => { setLocal((v) => !v); track("tool_used", { tool_slug: "economic-calendar", action: "local-time", tool_category: "market" }); }} className={`rounded-full border px-3 py-1 text-sm font-semibold ${local ? "border-brand-500 bg-brand-500/10 text-brand-ink" : "border-[var(--border)] muted"}`}>
                 Show my local time
               </button>
             </div>

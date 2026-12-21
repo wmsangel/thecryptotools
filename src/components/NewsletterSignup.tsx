@@ -38,13 +38,13 @@ export function NewsletterSignup() {
         .
       </p>
       {open ? (
-        <div className="mt-4 max-w-md" onSubmitCapture={() => track("cta_click", { placement: "newsletter-subscribe" })}>
+        <div className="newsletter-embed mt-4 max-w-md" onSubmitCapture={() => track("cta_click", { placement: "newsletter-subscribe" })}>
           <div className="ml-embedded" data-form={NEWSLETTER.form} />
         </div>
       ) : (
         <button
           type="button"
-          className="mt-4 rounded-full bg-brand px-4 py-2 text-sm font-semibold text-white"
+          className="btn-primary mt-4"
           onClick={() => {
             track("cta_click", { placement: "newsletter-open" });
             loadMailerLite();

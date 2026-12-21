@@ -227,3 +227,36 @@ html.theme-switching *::after {
 .ny-flake-5 { left: 91%; animation-delay: 6.5s; font-size: 10px; }
 @keyframes ny-fall { to { transform: translateY(80px) rotate(180deg); } }
 @media (prefers-reduced-motion: reduce) { .ny-flake { display: none; } }
+
+/* MailerLite embed (newsletter in the footer): their markup, our theme. Their
+   inline styles use an ID and !important, hence !important and the :not(#_) weight. */
+.newsletter-embed:not(#_):not(#__) .ml-form-embedContainer,
+.newsletter-embed:not(#_):not(#__) .ml-form-align-center { margin: 0 !important; padding: 0 !important; text-align: left !important; }
+.newsletter-embed:not(#_):not(#__) .ml-form-embedWrapper {
+  width: 100% !important; max-width: 26rem !important; margin: 0 !important;
+  background: transparent !important; border: 0 !important; box-shadow: none !important; display: block !important;
+}
+.newsletter-embed:not(#_):not(#__) .ml-form-embedBody,
+.newsletter-embed:not(#_):not(#__) .ml-form-successBody { padding: 0 !important; text-align: left !important; }
+.newsletter-embed:not(#_):not(#__) * { font-family: inherit !important; }
+/* The section already has a heading and intro of its own. */
+.newsletter-embed:not(#_):not(#__) .ml-form-embedBody .ml-form-embedContent { display: none !important; }
+.newsletter-embed:not(#_):not(#__) h4 { color: var(--text) !important; font-size: 1rem !important; line-height: 1.5rem !important; font-weight: 700 !important; margin: 0 0 0.25rem !important; }
+.newsletter-embed:not(#_):not(#__) p { color: var(--text-muted) !important; font-size: 0.875rem !important; line-height: 1.25rem !important; margin: 0 !important; }
+.newsletter-embed:not(#_):not(#__) .ml-form-formContent,
+.newsletter-embed:not(#_):not(#__) .ml-form-fieldRow { margin: 0 0 0.75rem !important; }
+.newsletter-embed:not(#_):not(#__) input[type="email"] {
+  width: 100% !important; box-sizing: border-box !important; background: var(--bg) !important; color: var(--text) !important;
+  border: 1px solid var(--border) !important; border-radius: 0.75rem !important; padding: 0.75rem 1rem !important;
+  font-size: 1rem !important; line-height: 1.5rem !important; height: auto !important;
+}
+.newsletter-embed:not(#_):not(#__) input[type="email"]:focus { border-color: #16b378 !important; outline: 2px solid rgb(22 179 120 / 0.3) !important; }
+.newsletter-embed:not(#_):not(#__) .ml-form-recaptcha { float: none !important; margin: 0 0 0.75rem !important; }
+.newsletter-embed:not(#_):not(#__) .ml-form-embedSubmit { margin: 0 !important; float: none !important; }
+.newsletter-embed:not(#_):not(#__) .ml-form-embedSubmit button {
+  width: auto !important; background-color: var(--btn-bg) !important; color: var(--btn-fg) !important;
+  border: 0 !important; border-radius: 0.75rem !important; padding: 0.625rem 1.25rem !important;
+  font-size: 1rem !important; line-height: 1.5rem !important; font-weight: 600 !important; height: auto !important;
+}
+.newsletter-embed:not(#_):not(#__) .ml-form-embedSubmit button:hover { background-color: var(--btn-bg-hover) !important; }
+.newsletter-embed:not(#_):not(#__) .ml-form-embedSubmit button.loading { display: none; }
