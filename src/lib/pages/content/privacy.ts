@@ -8,7 +8,7 @@ export const privacy: StaticPage = {
   description:
     "What data TheCryptoTools does and does not collect, who processes it, and how you can control it.",
   eyebrow: "Legal",
-  updatedAt: "2026-11-01",
+  updatedAt: "2026-12-21",
   seo: {
     title: "Privacy Policy",
     description:
