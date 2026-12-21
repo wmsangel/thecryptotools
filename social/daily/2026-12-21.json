@@ -1,0 +1,44 @@
+{
+  "id": "cal-2026-12-21",
+  "date": "2026-12-21",
+  "format": "reel",
+  "rubric": "Calendar",
+  "page": "/economic-calendar",
+  "slides": [
+    {
+      "type": "cover",
+      "eyebrow": "Mon Dec 21 · US macro",
+      "title": "Next big US macro date: Jobs report, Jan 8"
+    },
+    {
+      "type": "text",
+      "n": 1,
+      "title": "Fri Jan 8 · Jobs",
+      "body": "December 2026. 08:30 EST = 13:30 UTC (in 18 days). Source: U.S. Bureau of Labor Statistics."
+    },
+    {
+      "type": "text",
+      "n": 2,
+      "title": "Wed Jan 13 · CPI",
+      "body": "December 2026. 08:30 EST = 13:30 UTC (in 23 days). Source: U.S. Bureau of Labor Statistics."
+    },
+    {
+      "type": "text",
+      "n": 3,
+      "title": "Thu Jan 14 · PPI",
+      "body": "December 2026. 08:30 EST = 13:30 UTC (in 24 days). Source: U.S. Bureau of Labor Statistics."
+    },
+    {
+      "type": "cta",
+      "title": "Full US macro calendar",
+      "sub": "Dates from the publishers' schedules, last checked 2026-12-09. Add any date to your calendar (.ics).",
+      "action": "thecryptotools.com/economic-calendar"
+    }
+  ],
+  "caption": {
+    "en": "A quiet stretch for US macro: the next jobs report lands Fri Jan 8, then CPI on Wed Jan 13 and PPI on Thu Jan 14, all at 08:30 EST (13:30 UTC) and all covering December 2026. Which one do you watch most for BTC? Schedule from the U.S. Bureau of Labor Statistics, last checked 2026-12-09. Save the dates as .ics: thecryptotools.com/economic-calendar/?utm_source=instagram&utm_medium=social&utm_campaign=cal-daily (link in bio)."
+  },
+  "hashtags": {
+    "en": "#jobsreport #cpi #bitcoin #macrocalendar #cryptotools"
+  }
+}
