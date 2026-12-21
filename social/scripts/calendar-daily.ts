@@ -8,10 +8,12 @@
  */
 import { writeFileSync, mkdirSync } from "node:fs";
 import path from "node:path";
-import { releases, SOURCES, KIND_META, CHECKED_ON, utcLabel, etZone, weekday } from "../../src/lib/macro/releases";
+import { releases as allReleases, SOURCES, KIND_META, CHECKED_ON, utcLabel, etZone, weekday } from "../../src/lib/macro/releases";
 
 const bishkek = new Date(Date.now() + 6 * 3600e3).toISOString().slice(0, 10);
 const day = process.argv[2] || bishkek;
+// This older slide format is US-only.
+const releases = allReleases.filter((r) => r.kind !== "ecb" && r.kind !== "boj");
 const UTM = "utm_source=instagram&utm_medium=social";
 const days = (a: string, b: string) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
 

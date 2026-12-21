@@ -2,10 +2,10 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { track } from "@/lib/analytics";
-import { KIND_META, buildIcs, etZone, utcLabel, weekday, type MacroRelease, type ReleaseKind } from "@/lib/macro/releases";
+import { KIND_META, buildIcs, etLabel, utcLabel, weekday, type MacroRelease, type ReleaseKind } from "@/lib/macro/releases";
 import { daysUntil, longDate } from "@/lib/events/format";
 
-const KINDS: ReleaseKind[] = ["fomc", "cpi", "ppi", "jobs"];
+const KINDS: ReleaseKind[] = ["fomc", "cpi", "ppi", "jobs", "pce", "gdp", "ecb", "boj"];
 
 /**
  * Same hydration rule as /calendar: the first render uses the build date so it
@@ -52,7 +52,7 @@ export function EconomicCalendarView({ releases, buildDate }: { releases: MacroR
   };
 
   return (
-    <section aria-label="Upcoming US macro releases" className="mt-8">
+    <section aria-label="Upcoming macro releases" className="mt-8">
       {next && (
         <div className="rounded-xl border border-[var(--border)] bg-[var(--bg-subtle)] p-4">
           <div className="text-xs font-semibold uppercase tracking-wide text-brand-ink">Next up</div>
@@ -60,8 +60,8 @@ export function EconomicCalendarView({ releases, buildDate }: { releases: MacroR
             {KIND_META[next.kind].name} — {next.covers}
           </div>
           <div className="muted mt-0.5 text-sm">
-            {weekday(next.date)}, {longDate(next.date)} · {next.timeEt} {etZone(next.date, next.timeEt)} ·{" "}
-            {utcLabel(next.date, next.timeEt)} UTC
+            {weekday(next.date)}, {longDate(next.date)} ·{" "}
+            {next.timeEt ? `${etLabel(next)} · ${utcLabel(next.date, next.timeEt)} UTC` : "time not fixed"}
             {(() => {
               const d = daysUntil(next.date, today);
               return d === 0 ? " · today" : d === 1 ? " · tomorrow" : ` · in ${d} days`;
@@ -107,7 +107,7 @@ export function EconomicCalendarView({ releases, buildDate }: { releases: MacroR
                   {weekday(r.date)}, {longDate(r.date)}
                 </td>
                 <td className="whitespace-nowrap py-2 pr-3">
-                  {r.timeEt} {etZone(r.date, r.timeEt)}
+                  {etLabel(r)}
                 </td>
                 <td className="whitespace-nowrap py-2 pr-3">{utcLabel(r.date, r.timeEt)}</td>
                 <td className="py-2 pr-3 font-semibold">{KIND_META[r.kind].short}</td>

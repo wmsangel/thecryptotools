@@ -15,7 +15,7 @@ const APPS: Record<string, string> = {
   "tax-loss-harvesting": "Tax loss harvesting",
   "cost-basis-method-calculator": "Cost basis method (FIFO/LIFO/HIFO)",
   "crypto-tax-report": "Crypto tax report",
-  "economic-calendar": "Economic calendar (FOMC, CPI, jobs)",
+  "economic-calendar": "Economic calendar (FOMC, CPI, PCE, GDP, ECB, BoJ)",
   "bitcoin-address-balance-checker": "Bitcoin address balance checker",
   "crypto-trading-simulator": "Crypto trading simulator",
   "crypto-heatmap": "Crypto heatmap",

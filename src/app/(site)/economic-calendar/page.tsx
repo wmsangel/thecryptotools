@@ -6,14 +6,14 @@ import { ogImage } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { AdSlot } from "@/components/ads/AdSlot";
-import { CHECKED_ON, KIND_META, SOURCES, releases } from "@/lib/macro/releases";
+import { KIND_META, SOURCES, releases } from "@/lib/macro/releases";
 import { longDate } from "@/lib/events/format";
 import { EconomicCalendarView } from "./EconomicCalendarView";
 
 export const metadata: Metadata = {
-  title: "Economic Calendar: FOMC, CPI, PPI and Jobs Dates (ET + UTC)",
+  title: "Economic Calendar: FOMC, CPI, PCE, GDP, ECB and BoJ Dates",
   description: clampDescription(
-    "Official FOMC meeting dates and BLS CPI, PPI and jobs report release dates through 2027, with Eastern and UTC times and a downloadable .ics calendar. Every date sourced and dated."),
+    "Official FOMC, ECB and Bank of Japan decision dates plus US CPI, PCE, GDP, PPI and jobs report releases through 2027, in ET and UTC, with .ics download."),
   keywords: [
     "economic calendar",
     "FOMC schedule",
@@ -22,14 +22,18 @@ export const metadata: Metadata = {
     "CPI release date 2027",
     "jobs report release date",
     "PPI release dates",
+    "PCE release date",
+    "GDP release date",
+    "ECB meeting dates 2027",
+    "Bank of Japan meeting dates 2027",
     "fed meeting dates",
     "economic calendar crypto",
   ],
   alternates: { canonical: absoluteUrl("/economic-calendar") },
   openGraph: {
     type: "website",
-    title: "Economic Calendar — FOMC, CPI, PPI, Jobs",
-    description: "Official US macro release dates with ET and UTC times and an .ics download.",
+    title: "Economic Calendar — FOMC, CPI, PCE, GDP, ECB, BoJ",
+    description: "Official macro release and rate decision dates with ET and UTC times and an .ics download.",
     url: absoluteUrl("/economic-calendar"),
     images: [ogImage("calendar", "Economic calendar")],
   },
@@ -49,8 +53,16 @@ const FAQ = [
     a: "The policy statement is published at 2:00 p.m. Eastern on the second day of the meeting, which is 19:00 UTC in winter and 18:00 UTC in summer. The press conference follows at 2:30 p.m. Eastern.",
   },
   {
+    q: "When are the next PCE and GDP releases?",
+    a: "The Bureau of Economic Analysis publishes GDP and Personal Income and Outlays at 8:30 a.m. Eastern. The next pair in the table is 23 December 2026 (third quarter GDP, third estimate, and November income and outlays), then 28 January 2027.",
+  },
+  {
+    q: "What time do the ECB and the Bank of Japan announce decisions?",
+    a: "The European Central Bank publishes at 14:15 Frankfurt time, which is usually 8:15 a.m. Eastern and shifts by an hour in the weeks when US and European clock changes differ. The Bank of Japan does not fix a time in advance, so the table shows none.",
+  },
+  {
     q: "Where do these dates come from?",
-    a: "Straight from the publishers: the Federal Reserve Board for FOMC meetings and the U.S. Bureau of Labor Statistics release schedules for CPI, PPI and the Employment Situation. The sources section lists each page and the date we last checked it. Nothing is estimated.",
+    a: "Straight from the publishers: the Federal Reserve Board for FOMC meetings, the U.S. Bureau of Labor Statistics for CPI, PPI and the Employment Situation, the Bureau of Economic Analysis for GDP and PCE, and the European Central Bank and Bank of Japan meeting calendars. The sources section lists each page and the date we last checked it. Nothing is estimated.",
   },
   {
     q: "Can dates change?",
@@ -80,7 +92,7 @@ export default function Page() {
             applicationCategory: "FinanceApplication",
             operatingSystem: "Any",
             url: absoluteUrl("/economic-calendar"),
-            description: "US macro release dates: FOMC, CPI, PPI and jobs report, with ET and UTC times.",
+            description: "Macro release dates: FOMC, ECB, Bank of Japan, CPI, PCE, GDP, PPI and jobs report, with ET and UTC times.",
             offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
           },
           {
@@ -100,18 +112,19 @@ export default function Page() {
       <header>
         <div className="eyebrow">Macro dates</div>
         <h1 className="mt-3 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">
-          Economic calendar: FOMC, CPI, PPI and jobs report
+          Economic calendar: FOMC, CPI, PCE, GDP, ECB and BoJ
         </h1>
         <p className="muted mt-3 text-lg leading-relaxed">
-          {releases.length} scheduled US releases from {longDate(first.date)} to {longDate(last.date)}, copied from the
-          Federal Reserve and the Bureau of Labor Statistics, with the time in New York and in UTC. Filter by type and
-          download the list as an .ics file for your calendar.
+          {releases.length} scheduled releases and rate decisions from {longDate(first.date)} to {longDate(last.date)},
+          copied from the Federal Reserve, the Bureau of Labor Statistics, the Bureau of Economic Analysis, the European
+          Central Bank and the Bank of Japan, with the time in New York and in UTC. Filter by type and download the list
+          as an .ics file for your calendar.
         </p>
         <div className="mt-6 rounded-xl border border-[var(--border)] bg-[var(--bg-subtle)] px-4 py-3 text-sm">
           <span className="font-semibold">{site.editorial.author}</span>
           <p className="muted mt-1.5 text-xs leading-relaxed">
-            Dates checked against the publishers&rsquo; own schedule pages on {longDate(CHECKED_ON)}. No forecasts and no
-            consensus numbers: only when each release is scheduled.
+            Dates checked against the publishers&rsquo; own schedule pages; the date of each check is listed under Sources.
+            No forecasts and no consensus numbers: only when each release is scheduled.
           </p>
         </div>
       </header>
@@ -162,14 +175,15 @@ export default function Page() {
 
       <section className="mt-10">
         <h2 className="text-2xl font-extrabold tracking-tight">Sources</h2>
-        <p className="muted mt-3 text-sm leading-relaxed">All dates last checked {longDate(CHECKED_ON)}.</p>
+        <p className="muted mt-3 text-sm leading-relaxed">Each list shows the day it was last compared with the publisher.</p>
         <ul className="mt-3 space-y-2 text-sm">
           {Object.values(SOURCES).map((s) => (
-            <li key={s.url}>
+            <li key={s.label}>
               {s.publisher}:{" "}
               <a href={s.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-brand-ink hover:underline">
                 {s.label}
-              </a>
+              </a>{" "}
+              <span className="muted">(checked {longDate(s.checkedOn)})</span>
             </li>
           ))}
         </ul>
