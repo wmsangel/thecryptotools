@@ -3,6 +3,7 @@ import { site } from "@/lib/site";
 import { getActiveCategories } from "@/lib/tools/registry";
 import { Logo } from "@/components/Logo";
 import { getStaticPage, legalSlugs } from "@/lib/pages/registry";
+import { NewsletterSignup } from "@/components/NewsletterSignup";
 import { CookieSettingsButton } from "@/components/CookieConsent";
 
 export function Footer() {
@@ -10,6 +11,7 @@ export function Footer() {
   return (
     <footer className="mt-16 border-t border-[var(--border)] bg-[var(--bg-elevated)]">
       <div className="mx-auto max-w-content px-4 py-10">
+        <NewsletterSignup />
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-5">
           <div>
             <div className="flex items-center gap-2 font-bold">

@@ -1,3 +1,4 @@
+import { NEWSLETTER } from "@/lib/newsletter";
 import type { StaticPage } from "../types";
 import { site } from "@/lib/site";
 
@@ -75,6 +76,16 @@ export const privacy: StaticPage = {
       type: "p",
       text: "We use Google Analytics 4 to understand which pages and tools are used, in aggregate. It loads under Google Consent Mode v2: in the EEA, UK and Switzerland, and for anyone who refuses or sends Global Privacy Control, it runs cookieless — no identifier is stored on your device — and sets analytics cookies only once you accept; elsewhere analytics cookies are allowed from the start until you refuse. We never send it anything you type into a calculator; those values stay in your browser. Google's own handling of this data is covered by their privacy policy at policies.google.com/privacy, and you can opt out browser-wide with their add-on at tools.google.com/dlpage/gaoptout.",
     },
+
+    ...(NEWSLETTER.live
+      ? [
+          { type: "h2" as const, text: "Email newsletter" },
+          {
+            type: "p" as const,
+            text: "If you subscribe, your email address is stored and processed by MailerLite, our email provider, only to send the newsletter. You are added after you click the confirmation link. Every email has an unsubscribe link, and you can ask us to delete your address. The sign-up form loads MailerLite's script (protected by Google reCAPTCHA) only after you press the subscribe button.",
+          },
+        ]
+      : []),
 
     { type: "h2", text: "Advertising" },
     {
