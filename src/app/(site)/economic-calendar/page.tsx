@@ -9,6 +9,7 @@ import { AdSlot } from "@/components/ads/AdSlot";
 import { KIND_META, SOURCES, releases } from "@/lib/macro/releases";
 import { longDate } from "@/lib/events/format";
 import { EconomicCalendarView } from "./EconomicCalendarView";
+import { WeekEvents } from "./WeekEvents";
 import { MarketNow } from "./MarketNow";
 import snapshot from "@/lib/macro/snapshot.json";
 import type { ReleaseKind } from "@/lib/macro/releases";
@@ -187,6 +188,8 @@ export default function Page() {
       <MarketNow />
 
       <CentralBanks />
+
+      <WeekEvents buildDate={new Date().toISOString().slice(0, 10)} />
 
       <AdSlot slot="calendar-below" className="my-10" />
 

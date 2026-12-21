@@ -10,7 +10,7 @@
 Есть ключ: эту публикацию не повторять.
 
 ## 2. События (перед генерацией)
-- `social/events-extra.json`: убрать прошедшее, добавить официальные события на
+- `src/lib/macro/week-events.json` (его же показывает сайт): убрать прошедшее, добавить официальные события на
   сегодня и неделю вперёд (только со страницы самого издателя, с URL), обновить
   `checkedOn`. Не проверил: не добавляй.
 - Если `CHECKED_ON` в `src/lib/macro/releases.ts` старше 25 дней: напиши
@@ -51,7 +51,7 @@
 ## 6. Журнал и отчёт
 Только после подтверждения: дописать ключ в `social/ig-posted.json`
 (`"<date> (autopost)"`), затем
-`git add social/ig-posted.json social/news social/events-extra.json`, коммит
+`git add social/ig-posted.json social/news src/lib/macro/week-events.json`, коммит
 `Social: ig-posted brief <date> <ed> (autopost)`, `git push origin main`.
 Закрыть свою вкладку. Диспетчеру (`local_8d0f53ce-ddea-4fd3-a2b5-45a4263c8461`)
 одна строка: URL рилса и картинки или причина пропуска, каких блоков не было.

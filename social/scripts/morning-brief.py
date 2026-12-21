@@ -4,7 +4,7 @@ a motion reel (1080x1920) and a caption text.
 
 Usage (project root): python3 social/scripts/morning-brief.py [evening]
 Writes social/out/brief-<day>[-evening].{json,png,mp4,txt}.
-Agenda: releases.ts, NYSE table and social/events-extra.json (dates copied from the
+Agenda: releases.ts, NYSE table and src/lib/macro/week-events.json (dates copied from the
 publisher, with URL). News: social/news/<day>.json, hand-checked items in our own
 words with a primary source URL, at most 3 days old; no file means no news block. Morning shows 7-day
 crypto changes, evening shows 1-day changes. A block whose source does not
@@ -111,9 +111,9 @@ def c_calendar():
 
 
 def c_extra():
-    j = json.loads((ROOT / "social/events-extra.json").read_text())
+    j = json.loads((ROOT / "src/lib/macro/week-events.json").read_text())
     if not 0 <= (DAY - date.fromisoformat(j["checkedOn"])).days <= 30:
-        raise ValueError("events-extra.json needs re-checking")
+        raise ValueError("week-events.json needs re-checking")
     return [e for e in j["events"] if e["url"].startswith("https://") and e["date"] >= DAY.isoformat()]
 
 
@@ -212,12 +212,13 @@ def b_fng(f, progress=1.0):
     return img
 
 
-def agenda(data):
+def agenda(data, full=False):
     """Today's rows and the rows ahead: (date, time, name, source)."""
     rows = [(e["date"], e["time"], e["name"], e["source"]) for e in data.get("extra", [])]
-    rows += [(d, "", "NYSE " + w.split(",")[0], "NYSE") for d, w in data.get("nyse", [])]
+    covered = {e["date"] for e in data.get("extra", []) if e.get("markets")}
+    rows += [(d, "", "NYSE " + w.split(",")[0], "NYSE") for d, w in data.get("nyse", []) if d not in covered]
     release_names = {"jobs": "US jobs report", "cpi": "US CPI inflation", "ppi": "US PPI inflation", "fomc": "Fed rate decision",
-                     "pce": "US PCE inflation and income", "gdp": "US GDP estimate", "ecb": "ECB rate decision", "boj": "BoJ rate decision"}
+                     "pce": "US PCE and core PCE, income, spending", "gdp": "US GDP estimate", "ecb": "ECB rate decision", "boj": "BoJ rate decision"}
     if cal := data.get("calendar"):
         for e in cal["events"]:
             src = {"fomc": "Federal Reserve", "pce": "BEA", "gdp": "BEA", "ecb": "ECB", "boj": "Bank of Japan"}.get(e["kind"], "BLS")
@@ -225,9 +226,14 @@ def agenda(data):
     rows.sort(key=lambda r: (r[0], r[1]))
     today = [r for r in rows if r[0] == DAY.isoformat()]
     ahead = [r for r in rows if r[0] > DAY.isoformat()]
-    near = [r for r in ahead if (date.fromisoformat(r[0]) - DAY).days <= 7][:5]
+    near = [r for r in ahead if (date.fromisoformat(r[0]) - DAY).days <= 7]
+    if not full:  # the picture keeps at most 8 rows; minor surveys and minutes go first
+        minor = {(e["date"], e["name"]) for e in data.get("extra", []) if e.get("minor")}
+        if len(near) > 8:
+            near = [r for r in near if (r[0], r[2]) not in minor]
+        near = near[:8]
     later = [r for r in ahead if r[3] == "BLS" or r[3] == "Federal Reserve"]
-    if later and later[0] not in near:
+    if later and later[0] not in near and (full or len(near) < 8):
         near.append(later[0])
     return today, near
 
@@ -241,7 +247,7 @@ def fit(d, s, weight, size, width):
 
 def b_agenda(data):
     today, ahead = agenda(data)
-    rows = 52 * (max(1, len(today)) + len(ahead))
+    rows = 46 * (max(1, len(today)) + len(ahead))
     img, d = box(rows + 138)
     t(d, (30, 14), "Today", "Bold", 34, m.TEAL)
     y = 62
@@ -253,17 +259,17 @@ def b_agenda(data):
 
     if not today:
         t(d, (30, y), "No scheduled releases today", "Medium", 28, m.MUTED)
-        y += 52
+        y += 46
     for r in today:
         row(y, r[1] or "All day", (r[0], "", r[2], r[3]), AMBER)
-        y += 52
+        y += 46
     t(d, (30, y), "Ahead", "Bold", 30, m.TEAL)
     y += 48
     for r in ahead:
         row(y, nice(date.fromisoformat(r[0])), r, AMBER if r[3] in ("BEA", "BLS", "Federal Reserve") else m.TEXT)
-        y += 52
+        y += 46
     sources = ", ".join(dict.fromkeys(r[3] for r in today + ahead))
-    t(d, (BW - 30, 20), f"Sources: {sources}", "Regular", 18, m.MUTED, right=True)
+    t(d, (30, rows + 104), fit(d, f"Sources: {sources}", "Regular", 17, BW - 60), "Regular", 17, m.MUTED)
     return img
 
 
@@ -416,7 +422,7 @@ def reel(data, blocks, path):
 def caption(data):
     head = f"{'Evening wrap' if EVENING else 'Good morning'}. {nice(DAY)}, snapshot {NOW:%H:%M} UTC."
     ag, mk, news, src = [], [], [], []
-    today, ahead = agenda(data)
+    today, ahead = agenda(data, full=True)
     line = lambda r: f"• {nice(date.fromisoformat(r[0]))}{', ' + r[1] if r[1] else ''}: {r[2]}"
     ag = ["Today:"] + ([line(r) for r in today] or ["• no scheduled releases"]) + ["Ahead:"] + [line(r) for r in ahead]
     src += [r[3] for r in today + ahead]
