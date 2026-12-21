@@ -9,6 +9,10 @@ import { AdSlot } from "@/components/ads/AdSlot";
 import { KIND_META, SOURCES, releases } from "@/lib/macro/releases";
 import { longDate } from "@/lib/events/format";
 import { EconomicCalendarView } from "./EconomicCalendarView";
+import { MarketNow } from "./MarketNow";
+import snapshot from "@/lib/macro/snapshot.json";
+import type { ReleaseKind } from "@/lib/macro/releases";
+import type { SnapshotValue } from "@/lib/macro/meta";
 
 export const metadata: Metadata = {
   title: "Economic Calendar: FOMC, CPI, PCE, GDP, ECB and BoJ Dates",
@@ -39,10 +43,58 @@ export const metadata: Metadata = {
   },
 };
 
+const VALUES = snapshot.values as Partial<Record<ReleaseKind | "boe", SnapshotValue>>;
+
+function CentralBanks() {
+  const today = new Date().toISOString().slice(0, 10);
+  const nextOf = (k: ReleaseKind) => releases.find((r) => r.kind === k && r.date >= today);
+  const banks: { name: string; rate?: SnapshotValue; next?: string }[] = [
+    { name: "🇺🇸 Federal Reserve (FOMC)", rate: VALUES.fomc, next: nextOf("fomc") && longDate(nextOf("fomc")!.date) },
+    { name: "🇪🇺 European Central Bank", rate: VALUES.ecb, next: nextOf("ecb") && longDate(nextOf("ecb")!.date) },
+    { name: "🇬🇧 Bank of England", rate: VALUES.boe },
+    { name: "🇯🇵 Bank of Japan", next: nextOf("boj") && longDate(nextOf("boj")!.date) },
+  ];
+  return (
+    <section aria-label="Central bank rates" className="mt-10">
+      <h2 className="text-2xl font-extrabold tracking-tight">Central banks</h2>
+      <div className="mt-3 overflow-x-auto">
+        <table className="w-full min-w-[32rem] text-sm">
+          <thead>
+            <tr className="border-b border-[var(--border)] text-left">
+              <th className="py-2 pr-3 font-semibold">Bank</th>
+              <th className="py-2 pr-3 font-semibold">Current rate</th>
+              <th className="py-2 font-semibold">Next decision</th>
+            </tr>
+          </thead>
+          <tbody>
+            {banks.map((b) => (
+              <tr key={b.name} className="border-b border-[var(--border)] align-top">
+                <td className="py-2 pr-3 font-semibold">{b.name}</td>
+                <td className="py-2 pr-3">
+                  {b.rate ? (
+                    <>
+                      <strong>{b.rate.value}</strong>{" "}
+                      <span className="muted">{b.rate.unit}{b.rate.asOf ? `, ${b.rate.asOf}` : ""} · <a href={b.rate.url} target="_blank" rel="noopener noreferrer" className="underline">{b.rate.source}</a></span>
+                    </>
+                  ) : (
+                    <span className="muted">not shown: no machine-readable official source</span>
+                  )}
+                </td>
+                <td className="py-2">{b.next ?? <span className="muted">see the Bank of England&apos;s schedule</span>}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="muted mt-2 text-xs">Rates read from the publishers on {longDate(snapshot.updated.slice(0, 10))}.</p>
+    </section>
+  );
+}
+
 const FAQ = [
   {
     q: "When is the next FOMC meeting?",
-    a: "The Federal Reserve's published calendar has the December 2026 meeting on 8–9 December, with the decision at 2:00 p.m. Eastern on 9 December. The 2027 meetings are listed in the table above. The Fed marks each date tentative until it is confirmed at the previous meeting.",
+    a: "The Federal Reserve's published calendar has the next meeting of the table above on 26–27 January 2027, with the decision at 2:00 p.m. Eastern on 27 January. The December 2026 meeting ended on 9 December. The Fed marks each date tentative until it is confirmed at the previous meeting.",
   },
   {
     q: "What time are CPI, PPI and the jobs report released?",
@@ -124,13 +176,17 @@ export default function Page() {
           <span className="font-semibold">{site.editorial.author}</span>
           <p className="muted mt-1.5 text-xs leading-relaxed">
             Dates checked against the publishers&rsquo; own schedule pages; the date of each check is listed under Sources.
-            No forecasts and no consensus numbers: only when each release is scheduled.
+            No forecasts and no consensus numbers: schedule dates, the last published values and central bank rates, each with its source.
           </p>
         </div>
       </header>
 
       {/* Rendered from the build date first so hydration matches the exported HTML; see the view. */}
       <EconomicCalendarView releases={releases} buildDate={new Date().toISOString().slice(0, 10)} />
+
+      <MarketNow />
+
+      <CentralBanks />
 
       <AdSlot slot="calendar-below" className="my-10" />
 

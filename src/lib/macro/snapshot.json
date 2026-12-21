@@ -1,0 +1,56 @@
+{
+  "updated": "2026-12-21T09:22:48.992Z",
+  "values": {
+    "cpi": {
+      "period": "November 2026",
+      "value": "3.7% y/y",
+      "prior": null,
+      "unit": "CPI-U, all items",
+      "source": "U.S. Bureau of Labor Statistics",
+      "url": "https://data.bls.gov/timeseries/CUUR0000SA0",
+      "fetchedAt": "2026-12-21T09:22:48.992Z"
+    },
+    "ppi": {
+      "period": "November 2026",
+      "value": "5.7% y/y",
+      "prior": "6.3% y/y",
+      "unit": "PPI final demand",
+      "source": "U.S. Bureau of Labor Statistics",
+      "url": "https://data.bls.gov/timeseries/WPUFD4",
+      "fetchedAt": "2026-12-21T09:22:48.992Z"
+    },
+    "jobs": {
+      "period": "November 2026",
+      "value": "-6k jobs, 4.0% unemployment",
+      "prior": "+144k jobs, 4.1% unemployment",
+      "unit": "Nonfarm payrolls change and unemployment rate",
+      "source": "U.S. Bureau of Labor Statistics",
+      "url": "https://data.bls.gov/timeseries/CES0000000001",
+      "fetchedAt": "2026-12-21T09:22:48.992Z"
+    },
+    "fomc": {
+      "value": "4.00–4.25%",
+      "asOf": "2026-12-17",
+      "unit": "Federal funds target range",
+      "source": "Federal Reserve Bank of New York",
+      "url": "https://www.newyorkfed.org/markets/reference-rates/effr",
+      "fetchedAt": "2026-12-21T09:22:48.992Z"
+    },
+    "ecb": {
+      "value": "2.75%",
+      "asOf": "effective 23 Dec",
+      "unit": "Deposit facility rate (latest decision)",
+      "source": "European Central Bank",
+      "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html",
+      "fetchedAt": "2026-12-21T09:22:48.992Z"
+    },
+    "boe": {
+      "value": "4.00%",
+      "asOf": "17 Dec 2026",
+      "unit": "Bank Rate",
+      "source": "Bank of England",
+      "url": "https://www.bankofengland.co.uk/monetary-policy/the-interest-rate-bank-rate",
+      "fetchedAt": "2026-12-21T09:22:48.992Z"
+    }
+  }
+}
