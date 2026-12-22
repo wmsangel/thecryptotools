@@ -75,7 +75,7 @@ _Единый реестр: партнёрки (где размещены, ку�
 | Бренд | /go | Реф-ссылка |
 |---|---|---|
 | Koinly | /go/koinly | `…?via=5733C88D` |
-| CoinLedger | /go/coinledger | `…?fpr=eb2ref` |
+| CoinLedger | /go/coinledger | `…?fpr=q9537i` |
 
 ### Трейдинг / боты
 | Бренд | /go | Реф-ссылка |

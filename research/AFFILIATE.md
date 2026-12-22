@@ -68,7 +68,7 @@
 
 > **ПРОВЕРЕНО через Chrome владельца 17.11 — ОБА только PayPal (в КГ нет), застопорено:**
 > - **Koinly affiliate:** terms «payments will generally be made via PayPal», min $100, 3 клиента. НЕ вступал (вступление сожгло бы refer-a-friend кредиты). Наш `via=5733C88D` = refer-a-friend (кредиты $25 на счёт), НЕ кэш-партнёрка.
-> - **CoinLedger affiliate:** terms «Payments to affiliates are done via PayPal», min $30. Уже подключён ранее (`fpr=eb2ref` на сайте), но выплата PayPal-only.
+> - **CoinLedger affiliate:** terms «Payments to affiliates are done via PayPal», min $30. Подключён (на сайте с 22.12.2026 код владельца `fpr=q9537i`, ранее стоял `eb2ref`), но выплата PayPal-only.
 > - Платёжные данные/формы/пароли не вводил. Дальше — решение владельца (email в поддержку про wire/Payoneer, либо парковка).
 
 | Программа | Регистрация (владелец) | Выплата (гейт) | Ожидаемая ставка | Примечания |

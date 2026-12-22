@@ -371,7 +371,7 @@ export const platforms: Platform[] = [
       "CoinLedger imports your transactions and produces tax forms that plug into popular filing software like TurboTax.",
     highlights: ["TurboTax export", "Portfolio tracking", "DeFi & NFT support"],
     bonus: "Crypto tax reports that export straight to TurboTax",
-    url: "https://coinledger.io?fpr=eb2ref",
+    url: "https://coinledger.io?fpr=q9537i",
   },
   {
     slug: "coinpanda",
