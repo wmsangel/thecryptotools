@@ -1,20 +1,20 @@
 [
   {
+    "date": "2026-12-22",
+    "source": "CFTC",
+    "text": "CFTC sues California to stop the state from banning event contracts on Kalshi, a CFTC-regulated exchange",
+    "url": "https://www.cftc.gov/PressRoom/PressReleases/9339-26"
+  },
+  {
+    "date": "2026-12-21",
+    "source": "ECB",
+    "text": "ECB updates its bank stability strategy, backing an early build-up of capital buffers that can be released in a shock",
+    "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr261221_1~3342f1c4a1.en.html"
+  },
+  {
     "date": "2026-12-21",
     "source": "SEC",
     "text": "SEC sues Broad Street Capital and SRN Advisors, alleging over $68M in hidden costs to three ETFs",
     "url": "https://www.sec.gov/newsroom/press-releases/2026-137-sec-charges-broad-street-capital-markets-its-ceo-head-trader-srn-advisors-its-co-founders-68-million"
-  },
-  {
-    "date": "2026-12-21",
-    "source": "Federal Reserve",
-    "text": "Fed keeps the extra capital requirement for the largest banks at 2026 levels through 2027",
-    "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261221a.htm"
-  },
-  {
-    "date": "2026-12-21",
-    "source": "Kraken",
-    "text": "Kraken offers staking for GRAM, the TON network token; not in Japan, Maine or New York",
-    "url": "https://blog.kraken.com/product/staking/ton-gram-13-apy"
   }
 ]
