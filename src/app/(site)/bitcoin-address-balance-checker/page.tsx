@@ -7,6 +7,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { AdSlot } from "@/components/ads/AdSlot";
 import { FaqSection } from "@/components/FaqSection";
 import { SafetyGuideLink } from "@/components/SafetyGuideLink";
+import { GuideAffiliateCTA } from "@/components/guides/GuideAffiliateCTA";
 import { BalanceChecker } from "./BalanceChecker";
 
 const TITLE = "Bitcoin Address Balance Checker — BTC Balance & USD Value";
@@ -173,6 +174,10 @@ export default function Page() {
       </section>
 
       <SafetyGuideLink placement="tool-btc-balance-safety" className="mt-10 max-w-3xl" />
+
+      <div className="max-w-3xl">
+        <GuideAffiliateCTA kind="wallet" placement="tool-bitcoin-address-balance-checker" />
+      </div>
 
       <FaqSection faq={FAQS} />
 

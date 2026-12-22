@@ -358,7 +358,7 @@ export const platforms: Platform[] = [
       "Koinly connects to your exchanges and wallets, reconciles your history and generates country-specific tax reports.",
     highlights: ["Syncs 700+ integrations", "Country-specific reports", "Free portfolio tracking tier"],
     bonus: "Save on your first Koinly tax report",
-    url: "https://koinly.io/?via=5733C88D&utm_source=friend",
+    url: "https://koinly.io/?via=560A23AB&utm_source=affiliate",
   },
   {
     slug: "coinledger",

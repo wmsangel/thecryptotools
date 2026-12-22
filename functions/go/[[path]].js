@@ -89,6 +89,7 @@ function withSub(url, net, slug) {
   const sub = SUB_PREFIX + (slug || "site");
   if (net === "indoleads") u.searchParams.set("p1", sub);
   else if (net === "admitad") u.searchParams.set("subid", sub);
+  else if (u.hostname === "shop.ledger.com") u.searchParams.set("tracker", sub.slice(0, 60));
   return u.toString();
 }
 
