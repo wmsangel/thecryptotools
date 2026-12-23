@@ -112,6 +112,15 @@ export default function Page() {
           catching the exact bottom and a much better one than catching the exact top. Switch between
           the two on the same dates to see how much of a result was timing rather than the asset.
         </p>
+        <p className="muted mt-3 leading-relaxed">
+          When you choose regular buying, a second block appears under the result: the same total
+          money put in on your start date in one go, side by side with the plan — final value,
+          return, average price paid and the deepest fall. It uses the same daily closes and the
+          same end date, so the only difference is when the money went in. The paper strategies in
+          the{" "}
+          <Link href="/dca" className="font-semibold text-brand-ink hover:underline">DCA strategy lab</Link>{" "}
+          are tracked live if you want to see the idea tested going forward rather than backwards.
+        </p>
 
         <h3 className="mt-6 text-lg font-bold">Why the annualised figure changes between the two</h3>
         <p className="muted mt-2 leading-relaxed">

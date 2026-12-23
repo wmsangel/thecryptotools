@@ -40,7 +40,7 @@ export function generateMetadata({ params }: { params: { coin: string } }): Meta
   // Repeating the asset in the tail pushed 47 of these past 62 characters, so
   // Google cut the interesting half. The coin name is already the first word.
   const title = `${coin.name} Investment Calculator — What If You'd Invested?`;
-  const description = clampDescription(`See what buying ${coin.symbol} would be worth today. Backtest a lump sum or a monthly buy against real ${coin.name} daily prices, including the drawdowns along the way.`);
+  const description = clampDescription(`See what buying ${coin.symbol} would be worth today. Backtest a monthly buy (DCA) against a lump sum on real ${coin.name} daily prices, with the drawdowns along the way.`);
   return {
     title,
     description,
@@ -49,6 +49,7 @@ export function generateMetadata({ params }: { params: { coin: string } }): Meta
       `${coin.symbol.toLowerCase()} investment calculator`,
       `what if i invested in ${coin.name.toLowerCase()}`,
       `${coin.name.toLowerCase()} dca calculator`,
+      `${coin.name.toLowerCase()} dca vs lump sum`,
       `${coin.symbol.toLowerCase()} historical returns`,
     ],
     alternates: { canonical: absoluteUrl(`/investment-calculator/${coin.slug}`) },

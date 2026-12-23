@@ -74,6 +74,19 @@ export function BacktestApp({
     [history, input],
   );
 
+  // Same money, same start date, but all of it on day one: the honest yardstick
+  // for a DCA plan. Only computed for DCA; a lump sum has nothing to compare with.
+  const lump = useMemo(() => {
+    if (!history || !result || result.input.strategy !== "dca") return null;
+    return runBacktest(history, {
+      strategy: "lump",
+      amount: result.totalInvested,
+      from: result.actualFrom,
+      to: history.end,
+      frequency: result.input.frequency,
+    });
+  }, [history, result]);
+
   // One event per settled configuration, debounced so dragging the amount does
   // not send a hit per keystroke. Records the shape of the question, never the
   // numbers the visitor typed.
@@ -87,10 +100,11 @@ export function BacktestApp({
         years: Math.round((parseDay(result.actualTo) - parseDay(result.actualFrom)) / (365 * DAY)),
         contributions: bucket(result.contributions.length),
         profitable: result.profit >= 0,
+        vs_lump: lump ? (result.finalValue >= lump.finalValue ? "dca_ahead" : "lump_ahead") : undefined,
       });
     }, 1500);
     return () => clearTimeout(timer);
-  }, [result]);
+  }, [result, lump]);
 
   const coin = coins.find((c) => c.slug === slug);
 
@@ -333,6 +347,66 @@ export function BacktestApp({
                   </Link>
                 </p>
               </div>
+
+              {lump && (
+                <div className="card mt-6 p-6 sm:p-7">
+                  <h2 className="eyebrow">Same money, two ways</h2>
+                  <p className="mt-3 text-sm leading-relaxed">
+                    Putting the same {money(lump.totalInvested)} in on {lump.actualFrom} in one go would
+                    have ended{" "}
+                    <strong>
+                      {Math.abs(lump.finalValue - result.finalValue) < 0.005
+                        ? "level with"
+                        : `${money(Math.abs(lump.finalValue - result.finalValue))} ${
+                            lump.finalValue > result.finalValue ? "ahead of" : "behind"
+                          }`}
+                    </strong>{" "}
+                    the regular plan on {result.actualTo}.
+                  </p>
+                  <div className="mt-4 overflow-x-auto">
+                    <table className="w-full min-w-[320px] text-sm">
+                      <caption className="sr-only">Regular buying compared with a lump sum of the same total</caption>
+                      <thead>
+                        <tr className="muted text-left text-xs">
+                          <th scope="col" className="py-2 font-medium"><span className="sr-only">Measure</span></th>
+                          <th scope="col" className="py-2 text-right font-medium">Buying regularly</th>
+                          <th scope="col" className="py-2 text-right font-medium">Lump sum on day one</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-[var(--border)]">
+                        <tr>
+                          <th scope="row" className="py-2 text-left font-normal muted">Worth on {result.actualTo}</th>
+                          <td className="py-2 text-right font-semibold">{money(result.finalValue)}</td>
+                          <td className="py-2 text-right font-semibold">{money(lump.finalValue)}</td>
+                        </tr>
+                        <tr>
+                          <th scope="row" className="py-2 text-left font-normal muted">Return on money put in</th>
+                          <td className="py-2 text-right font-semibold">{fmtPct(result.roi)}</td>
+                          <td className="py-2 text-right font-semibold">{fmtPct(lump.roi)}</td>
+                        </tr>
+                        <tr>
+                          <th scope="row" className="py-2 text-left font-normal muted">Average price paid</th>
+                          <td className="py-2 text-right font-semibold">{money(result.averageEntry)}</td>
+                          <td className="py-2 text-right font-semibold">{money(lump.averageEntry)}</td>
+                        </tr>
+                        <tr>
+                          <th scope="row" className="py-2 text-left font-normal muted">Deepest fall along the way</th>
+                          <td className="py-2 text-right font-semibold">−{fmtPct(result.worstDrawdown.pct)}</td>
+                          <td className="py-2 text-right font-semibold">−{fmtPct(lump.worstDrawdown.pct)}</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <p className="muted mt-4 text-xs leading-relaxed">
+                    This is one coin over one period, so it shows what happened here, not which method
+                    wins in general. A lump sum is exposed for longer, so it does better when the price
+                    mostly rose and worse when it fell; regular buying smooths the entry price at the
+                    cost of holding part of the money back. The comparison assumes you had the whole
+                    amount on day one. Live paper strategies are tracked in the{" "}
+                    <Link href="/dca" className="font-semibold text-brand-ink hover:underline">DCA strategy lab</Link>.
+                  </p>
+                </div>
+              )}
             </>
           )}
         </div>
