@@ -1,21 +1,6 @@
 {
-  "checkedOn": "2026-12-22",
+  "checkedOn": "2026-12-23",
   "events": [
-    {
-      "date": "2026-12-22",
-      "time": "10:00 ET",
-      "name": "US consumer confidence, December",
-      "source": "Conference Board",
-      "url": "https://www.conference-board.org/topics/consumer-confidence/"
-    },
-    {
-      "date": "2026-12-22",
-      "time": "10:00 ET",
-      "name": "Richmond Fed manufacturing survey",
-      "source": "Richmond Fed",
-      "url": "https://www.richmondfed.org/region_communities/regional_data_analysis/business_surveys/about",
-      "minor": true
-    },
     {
       "date": "2026-12-23",
       "time": "08:30 ET",
@@ -57,7 +42,7 @@
     {
       "date": "2026-12-28",
       "time": "",
-      "name": "BoJ Summary of Opinions, December meeting",
+      "name": "BoJ Summary of Opinions, Dec",
       "source": "Bank of Japan",
       "url": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm",
       "minor": true
@@ -76,6 +61,13 @@
       "name": "US house price index, October",
       "source": "FHFA",
       "url": "https://www.fhfa.gov/data/hpi"
+    },
+    {
+      "date": "2026-12-30",
+      "time": "14:00 ET",
+      "name": "FOMC minutes, December meeting",
+      "source": "Federal Reserve",
+      "url": "https://www.federalreserve.gov/newsevents/calendar.htm"
     }
   ]
 }
