@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
+import { track } from "@/lib/analytics";
 
 type Cat = { id: string; label: string; icon: string };
 type Item = { href: string; label: string; icon?: string };
@@ -61,6 +62,7 @@ export function MainNav({ categories }: { categories: Cat[] }) {
     },
   ];
   const links: Item[] = [
+    { href: "/crypto-heatmap", label: "Heatmap" },
     { href: "/guides", label: "Guides" },
     { href: "/exchanges", label: "Exchanges" },
   ];
@@ -118,6 +120,7 @@ export function MainNav({ categories }: { categories: Cat[] }) {
         ))}
         {links.map((l) => (
           <Link key={l.href} href={l.href}
+            onClick={() => l.href === "/crypto-heatmap" && track("cta_click", { placement: "nav-heatmap-desktop" })}
             className={`rounded-lg px-3 py-1.5 transition hover:text-brand-ink ${active([l.href]) ? "text-brand-ink" : "muted"}`}>
             {l.label}
           </Link>
@@ -127,6 +130,14 @@ export function MainNav({ categories }: { categories: Cat[] }) {
           Tax report
         </Link>
       </nav>
+
+      {/* ---------- Mobile: heatmap always on view next to the burger ---------- */}
+      <Link href="/crypto-heatmap" aria-label="Crypto heatmap"
+        onClick={() => track("cta_click", { placement: "nav-heatmap-mobile" })}
+        className={`flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-lg border px-2.5 text-sm font-semibold lg:hidden ${active(["/crypto-heatmap"]) ? "border-brand-500/60 text-brand-ink" : "border-[var(--border)]"}`}>
+        <span aria-hidden>🟩</span>
+        <span className="hidden sm:inline">Heatmap</span>
+      </Link>
 
       {/* ---------- Mobile burger ---------- */}
       <button type="button" aria-label="Menu" aria-expanded={mobile} aria-controls={menuId}
