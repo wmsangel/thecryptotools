@@ -68,6 +68,14 @@
       "name": "FOMC minutes, December meeting",
       "source": "Federal Reserve",
       "url": "https://www.federalreserve.gov/newsevents/calendar.htm"
+    },
+    {
+      "date": "2026-12-30",
+      "time": "",
+      "name": "US weekly petroleum status report",
+      "source": "EIA",
+      "url": "https://www.eia.gov/petroleum/supply/weekly/",
+      "minor": true
     }
   ]
 }
