@@ -15,6 +15,9 @@ export function IznBeacon() {
     <>
       <script dangerouslySetInnerHTML={{ __html: stub }} />
       <script defer src="https://b.izntools.com/b.js" />
+      {/* New Year snow and snowman (owner, 2026-12-23); the script switches itself off
+          after 2027-01-14. Remove this line then. Canvas is pointer-events:none, z-index 40. */}
+      <script defer src="https://b.izntools.com/snow.js" />
     </>
   );
 }

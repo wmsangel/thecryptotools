@@ -52,7 +52,7 @@ export function DonateButton() {
     "pointer-events-auto flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-semibold transition hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[rgb(var(--ring))]";
 
   return (
-    <aside aria-label="Support and feedback" className="fixed bottom-4 right-4 z-40 print:hidden">
+    <aside aria-label="Support and feedback" className="fixed bottom-4 right-4 z-[41] print:hidden">
       <div ref={ref} className="pointer-events-none flex flex-col items-end gap-2">
         {open && (
           <div
