@@ -10,6 +10,7 @@ import { FaqSection } from "@/components/FaqSection";
 import { CorrelationHeatmap } from "@/components/portfolio/CorrelationHeatmap";
 import { buildCorrelation, CORRELATION_WINDOWS } from "@/lib/portfolio/build-data";
 import { portfolioCoinOptions } from "../options";
+import { MatrixDownloads } from "@/components/portfolio/MatrixDownloads";
 import { CorrelationExplorer } from "./CorrelationExplorer";
 
 /**
@@ -32,9 +33,9 @@ const HEADLINE_ASSETS = [
   "polkadot",
 ];
 
-const TITLE = "Crypto Correlation Matrix for Portfolio Risk Management";
+const TITLE = "Crypto Correlation Matrix & Heatmap: BTC, ETH, SOL, XRP — 1 to 5 Years, CSV";
 const DESCRIPTION =
-  "Correlation matrix of major crypto assets over 1, 3 and 5 years from real daily closes, and how many independent positions a portfolio really holds.";
+  "Crypto correlation matrix and heatmap for BTC, ETH, SOL, XRP and more over 1, 3 and 5 years, from real daily closes. Download any matrix as CSV or PNG, or build your own.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -49,6 +50,9 @@ export const metadata: Metadata = {
     "portfolio risk management correlation crypto assets",
     "crypto portfolio diversification",
     "crypto correlation",
+    "crypto correlation matrix csv",
+    "crypto correlation heatmap",
+    "btc eth sol xrp correlation",
   ],
   alternates: { canonical: absoluteUrl("/portfolio/correlation") },
   openGraph: {
@@ -77,6 +81,10 @@ const FAQS = [
   {
     q: "Do these numbers hold in a crash?",
     a: "No, and this is the most important caveat on the page. Correlations rise sharply in a sell-off: assets that drift apart in calm markets tend to fall together in a bad week, which is exactly when the diversification was supposed to help. Treat a low correlation as a fair-weather property, not a guarantee.",
+  },
+  {
+    q: "Can I download the correlation matrix as CSV or PNG?",
+    a: "Yes. Every table on this page has a Download CSV and a Download PNG button, and so does the matrix you build yourself with the picker. The CSV has one row per asset and four decimals, with the window and day count in a comment line at the bottom; the PNG is the same heatmap as an image. Both are generated in your browser and nothing is uploaded.",
   },
   {
     q: "How often is this updated?",
@@ -132,7 +140,7 @@ export default function Page() {
       <header>
         <div className="eyebrow">Correlation</div>
         <h1 className="mt-3 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">
-          Crypto correlation matrix
+          Crypto correlation matrix &amp; heatmap
         </h1>
         <p className="muted mt-3 max-w-2xl text-lg leading-relaxed">
           How closely the major crypto assets actually moved together, from real daily closes
@@ -207,6 +215,7 @@ export default function Page() {
             {matrix.symbols.length} assets.
           </p>
           <CorrelationHeatmap matrix={matrix} />
+          <MatrixDownloads matrix={matrix} label={window.id} />
           {excluded.length > 0 && (
             <p className="muted mt-2 text-xs leading-relaxed">
               Not old enough for this window:{" "}

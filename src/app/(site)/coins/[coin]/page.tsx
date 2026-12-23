@@ -14,6 +14,7 @@ import { FaqSection } from "@/components/FaqSection";
 import { coinHubFaq } from "@/lib/coins/hub-faq";
 import { clampDescription } from "@/lib/meta-description";
 import { ToolEngine } from "@/components/ToolEngine";
+import { bitcoinCalculatorLanguages } from "@/lib/intl/hreflang";
 
 export const dynamicParams = false;
 
@@ -44,7 +45,7 @@ export function generateMetadata({ params }: { params: { coin: string } }): Meta
       `${coin.name.toLowerCase()} profit calculator`,
       `${coin.symbol.toLowerCase()} tools`,
     ],
-    alternates: { canonical: url },
+    alternates: { canonical: url, ...(coin.slug === "bitcoin" ? { languages: bitcoinCalculatorLanguages() } : {}) },
     openGraph: { type: "website", url, title: `${title} | ${site.name}`, description, images: [ogImage(`coins/${coin.slug}`, title)] },
   };
 }

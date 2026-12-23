@@ -15,6 +15,7 @@ import { unlocksAsOf } from "@/lib/unlocks/meta";
 import { halvingsComputedAt } from "@/lib/events/halvings";
 import { getStrategyGroups } from "@/lib/dca/build-snapshot";
 import { countryCalculators } from "@/lib/tax-calculator/countries";
+import { HE, RU } from "@/lib/intl/bitcoin-calculator";
 
 /**
  * ============================================================================
@@ -218,6 +219,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }));
 
+  // Localised landings around the Bitcoin calculator (he, ru). No lastModified:
+  // the pages hold no dated data of their own.
+  const intlRoutes: MetadataRoute.Sitemap = [HE, RU].map((l) => ({
+    url: absoluteUrl(l.path),
+    changeFrequency: "monthly" as const,
+    priority: 0.5,
+  }));
+
   const pageRoutes: MetadataRoute.Sitemap = staticPages
     .filter((p) => !p.noindex)
     .map((p) => ({
@@ -284,6 +293,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...backtestRoutes,
     ...compareRoutes,
     ...pageRoutes,
+    ...intlRoutes,
     ...dcaRoutes,
   ];
 }

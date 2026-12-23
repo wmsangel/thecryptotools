@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { correlationMatrix } from "@/lib/portfolio/engine";
 import type { PriceHistory } from "@/lib/portfolio/types";
 import { CorrelationHeatmap } from "@/components/portfolio/CorrelationHeatmap";
+import { MatrixDownloads } from "@/components/portfolio/MatrixDownloads";
 import { track } from "@/lib/analytics";
 import type { PortfolioCoinOption } from "../options";
 
@@ -173,6 +174,7 @@ export function CorrelationExplorer({
         {matrix && (
           <>
             <CorrelationHeatmap matrix={matrix} />
+            <MatrixDownloads matrix={matrix} label="custom" />
             <p className="mt-3 text-sm leading-relaxed">
               Average pairwise correlation: <strong>{matrix.average.toFixed(2)}</strong>
               {matrix.highest && matrix.lowest && matrix.highest.value !== matrix.lowest.value && (

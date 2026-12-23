@@ -112,6 +112,8 @@ function beaconPayload(
       return ["download", { tool: "economic-calendar", format: "ics" }];
     case "sim_csv_export":
       return ["download", { tool: "crypto-trading-simulator", format: "csv" }];
+    case "correlation_download":
+      return ["download", out({ tool: "portfolio-correlation", format: s(p.format) })];
     case "tax_report_export":
       return ["download", { tool: "crypto-tax-report", format: "csv" }];
     default:
