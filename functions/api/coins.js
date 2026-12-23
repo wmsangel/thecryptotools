@@ -31,11 +31,15 @@ export async function onRequestGet({ request, waitUntil }) {
   const hit = await cache.match(freshKey);
   if (hit) return hit;
 
+  let why = "none";
   try {
     const r = await fetch(UPSTREAM, {
       headers: { accept: "application/json", "user-agent": "Mozilla/5.0 (compatible; thecryptotools-heatmap/1.0)" },
     });
-    if (!r.ok) throw new Error(`upstream ${r.status}`);
+    if (!r.ok) {
+      why = `upstream ${r.status}`;
+      throw new Error(why);
+    }
     const data = await r.json();
     if (!Array.isArray(data) || data.length < 20) throw new Error("upstream shape");
     const body = JSON.stringify({
@@ -47,12 +51,13 @@ export async function onRequestGet({ request, waitUntil }) {
     waitUntil(cache.put(freshKey, json(body, 200, "public, max-age=180")));
     waitUntil(cache.put(lastKey, json(body, 200, "public, max-age=86400")));
     return json(body, 200, "public, max-age=180");
-  } catch {
+  } catch (e) {
+    if (why === "none") why = String(e && e.message ? e.message : e).slice(0, 80);
     const last = await cache.match(lastKey);
     if (last) {
       const o = await last.json();
       return json(JSON.stringify({ ...o, stale: true }), 200, "public, max-age=30");
     }
-    return json(JSON.stringify({ error: "unavailable" }), 503, "no-store");
+    return json(JSON.stringify({ error: "unavailable", detail: why }), 503, "no-store");
   }
 }
