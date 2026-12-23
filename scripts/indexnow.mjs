@@ -2,7 +2,7 @@
  * ============================================================================
  * Standalone IndexNow ping — for the Cloudflare Pages deploy path.
  * ============================================================================
- * The GoDaddy deploy (scripts/deploy.mjs) pings IndexNow off the tar.gz diff it
+ * The Pages deploy (npm run deploy:pages) pings IndexNow off the tar.gz diff it
  * already computes (`changed` vs `previous`). The Pages path has no such diff —
  * `wrangler pages deploy` (or a Git-integration build) just ships out/ — so this
  * script recreates the SAME "only brand-new routes" signal a different way: it
