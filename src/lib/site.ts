@@ -52,7 +52,7 @@ export const site = {
     // Public profiles that establish this as the same entity, for the
     // Organization `sameAs`. Only real, owned profiles belong here — there is
     // no X/social account, so the open-source repo is the one honest signal.
-    sameAs: ["https://github.com/wmsangel/thecryptotools", "https://x.com/thecryptotools_"],
+    sameAs: ["https://github.com/wmsangel/thecryptotools", "https://x.com/thecryptotools_", "https://t.me/thecryptotools_com"],
   },
   /**
    * Byline for the guides.

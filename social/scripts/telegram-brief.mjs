@@ -30,7 +30,7 @@ for (const f of [`${stem}.json`, `${stem}.png`]) if (!existsSync(f)) { console.e
 const journal = existsSync(JOURNAL) ? JSON.parse(readFileSync(JOURNAL, "utf8")) : {};
 if (journal[key]) { console.log("already posted", key); process.exit(0); }
 
-const { data, missing } = JSON.parse(readFileSync(`${stem}.json`, "utf8"));
+const { data, missing, snapshotUtc } = JSON.parse(readFileSync(`${stem}.json`, "utf8"));
 if (!data.crypto && !data.calendar) { console.error("not enough data", missing); process.exit(1); }
 
 const utm = (p) => `https://thecryptotools.com${p}?utm_source=telegram&utm_medium=social&utm_campaign=brief-${ed}`;
@@ -39,7 +39,7 @@ const sgn = (v) => `${v >= 0 ? "+" : "−"}${Math.abs(v).toFixed(1)}%`;
 const nice = (iso) => new Date(iso + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
 
 const out = [];
-out.push(`<b>${ed === "evening" ? "🌙 Evening wrap" : "☀️ Morning brief"} · ${nice(day)}</b>`);
+out.push(`<b>${ed === "evening" ? "🌙 Evening wrap" : "☀️ Morning brief"} · ${nice(day)}</b>\nPrices as of ${(snapshotUtc || "").slice(11, 16)} UTC`);
 if (data.crypto) {
   const l = ["<b>📈 Markets</b>"];
   for (const [k, v] of Object.entries(data.crypto)) l.push(`${k}  <b>$${Math.round(v.price).toLocaleString("en-US")}</b>  ${sgn(v.d1)} 24h${ed === "evening" ? "" : `, ${sgn(v.d7)} 7d`}`);

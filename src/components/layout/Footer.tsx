@@ -68,6 +68,7 @@ export function Footer() {
               <li><Link href="/research" className="muted hover:text-brand-ink">Research</Link></li>
               <li><Link href="/about" className="muted hover:text-brand-ink">About</Link></li>
               <li><Link href="/contact" className="muted hover:text-brand-ink">Contact</Link></li>
+              <li><a href="https://t.me/thecryptotools_com" target="_blank" rel="noopener" className="muted hover:text-brand-ink">Telegram channel</a></li>
               <li><Link href="/donate" className="muted hover:text-brand-ink">Support us</Link></li>
               <li><Link href="/sitemap.xml" className="muted hover:text-brand-ink">Sitemap</Link></li>
             </ul>
