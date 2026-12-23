@@ -25,6 +25,7 @@ const REFRESH_MS = 60_000;
 const OTHERS = "__others";
 
 interface CoinsPayload {
+  source?: string;
   fetchedAt: string;
   stale: boolean;
   coins: Array<Record<string, unknown>>;
@@ -67,7 +68,7 @@ async function loadCoins(): Promise<CoinsPayload> {
     "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=100&page=1&price_change_percentage=1h,24h,7d",
   );
   if (!res.ok) throw new Error(`CoinGecko ${res.status}`);
-  return { fetchedAt: new Date().toISOString(), stale: false, coins: (await res.json()) as Array<Record<string, unknown>> };
+  return { source: "CoinGecko", fetchedAt: new Date().toISOString(), stale: false, coins: (await res.json()) as Array<Record<string, unknown>> };
 }
 
 function fmtPct(v: number | null): string {
@@ -124,6 +125,7 @@ export function CryptoHeatmap({ slugs }: { slugs: Record<string, string> }) {
   const [error, setError] = useState(false);
   const [fetchedAt, setFetchedAt] = useState<string>("");
   const [stale, setStale] = useState(false);
+  const [source, setSource] = useState("CoinGecko");
   const [markets, setMarkets] = useState<MarketsPayload | null>(null);
   const [marketsError, setMarketsError] = useState(false);
   const [active, setActive] = useState<string | null>(null);
@@ -149,6 +151,7 @@ export function CryptoHeatmap({ slugs }: { slugs: Record<string, string> }) {
           setRows(r);
           setFetchedAt(p.fetchedAt);
           setStale(Boolean(p.stale));
+          setSource(p.source || "CoinGecko");
           setError(false);
         }
       } catch {
@@ -430,7 +433,7 @@ export function CryptoHeatmap({ slugs }: { slugs: Record<string, string> }) {
           </div>
           <div className="muted">Tile size = market cap · colour = price change. Hover or tap a tile for details.</div>
           <div className="muted">
-            CoinGecko · {fetchedAt ? `data from ${new Date(fetchedAt).toLocaleTimeString()}` : "loading…"}
+            {source} · {fetchedAt ? `data from ${new Date(fetchedAt).toLocaleTimeString()}` : "loading…"}
             {stale && " · source is not answering, showing the last saved data"}
           </div>
         </div>
