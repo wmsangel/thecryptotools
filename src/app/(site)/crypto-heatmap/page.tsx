@@ -40,7 +40,7 @@ const FAQS = [
   },
   {
     q: "Where does the data come from?",
-    a: "Coin prices, market caps and the 1h, 24h and 7d changes come from the CoinGecko public API and are requested by your browser when the page opens and every minute afterwards. The Markets tab uses delayed quotes from Yahoo Finance, fetched through our server and cached for five minutes. The time of the last refresh is printed under each view.",
+    a: "Coin prices, market caps and the 1h, 24h and 7d changes come from the CoinGecko public API, fetched through our server and cached for about three minutes, and the page re-checks every minute. If CoinGecko stops answering, the last saved data stays on the map and is labelled as such. The Markets tab uses delayed quotes from Yahoo Finance, fetched through our server and cached for five minutes. The time of the data is printed under each view. Hover a tile, or tap it on a phone, for the price, the three changes and the market cap; the smallest coins are grouped into one tile you can zoom into, and the search box highlights a coin.",
   },
   {
     q: "Why does a coin I know look so small?",
@@ -102,7 +102,7 @@ export default function Page() {
       <CryptoHeatmap slugs={slugs} />
 
       <p className="muted mt-4 text-xs">
-        Sources: coin data from the CoinGecko public API (live, refreshed every minute in your browser);
+        Sources: coin data from the CoinGecko public API via our server (cached about three minutes; the time of the data is printed under the map);
         indices, commodities, FX and yields from Yahoo Finance delayed quotes via our server (cached five
         minutes). For information only, not financial advice.
       </p>
