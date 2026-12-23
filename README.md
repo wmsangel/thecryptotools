@@ -60,10 +60,8 @@ Each tool is one config in `src/lib/tools/configs/*.ts`, registered in
 
 ## Deployment
 
-The site is hosted on shared hosting behind Cloudflare. `npm run deploy` builds, then
-uploads only the changed files and purges the Cloudflare cache — see
-[`docs/DEPLOY.md`](docs/DEPLOY.md). Deploy credentials live in `scripts/.deploy.env`
-(gitignored); a template is in `scripts/.deploy.env.example`.
+The site runs on Cloudflare Pages. `npm run deploy` builds and publishes it — see
+[`docs/DEPLOY.md`](docs/DEPLOY.md).
 
 > Note: `git push` does **not** deploy. Publishing to production is the separate
 > `npm run deploy` step.
