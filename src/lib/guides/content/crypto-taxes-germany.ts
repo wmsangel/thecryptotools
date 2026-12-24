@@ -7,8 +7,8 @@ const guide: Guide = {
   description:
     "Germany treats crypto unusually kindly: hold for more than a year and the gain is completely tax-free. Here is how §23 EStG works, the €1,000 exemption limit, staking rules and the new DAC8 reporting.",
   readingMinutes: 9,
-  updatedAt: "2026-07-27",
-  reviewedAt: "2026-07-27",
+  updatedAt: "2026-12-24",
+  reviewedAt: "2026-12-24",
   sources: [
     {
       label:

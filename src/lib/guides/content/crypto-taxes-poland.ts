@@ -7,9 +7,15 @@ const guide: Guide = {
   description:
     "Poland taxes crypto at a flat 19% on PIT-38, does not tax crypto-to-crypto swaps at all, and lets unused acquisition costs roll forward indefinitely. It is one of Europe's cleanest regimes — with two sharp edges.",
   readingMinutes: 8,
-  updatedAt: "2026-08-02",
-  reviewedAt: "2026-08-02",
+  updatedAt: "2026-12-24",
+  reviewedAt: "2026-12-24",
   sources: [
+    {
+      label:
+        "Zbycie kryptowalut — PIT-38, 19%, koszty i nadwyżka kosztów",
+      publisher: "podatki.gov.pl (Ministerstwo Finansów)",
+      url: "https://podatki.gov.pl/podatki-osobiste/pit/informacje-podstawowe/co-jest-opodatkowane/zbycie-kryptowalut",
+    },
     {
       label:
         "PIT — podatek dochodowy od osób fizycznych",

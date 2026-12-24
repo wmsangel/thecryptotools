@@ -9,8 +9,8 @@ import { longDate } from "@/lib/events/format";
  */
 /** Guides whose headline rules could not be re-read on the authority's own site at the last check. */
 const NOT_REVERIFIED: Record<string, string> = {
-  "crypto-taxes-germany": "the Federal Ministry of Finance site blocked our automated check",
-  "crypto-taxes-poland": "the tax administration site blocked our automated check",
+  // Germany and Poland were re-read on the BMF letter of 6 March 2025 and on
+  // podatki.gov.pl on 24 Dec 2026; nothing is outstanding.
 };
 
 export function TaxSources({ guideSlugs, country }: { guideSlugs: { slug: string; name: string }[]; country?: string }) {
