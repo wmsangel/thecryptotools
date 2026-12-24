@@ -1,0 +1,20 @@
+[
+  {
+    "date": "2026-12-23",
+    "source": "US Treasury",
+    "text": "US Treasury final rule under the GENIUS Act sets how state stablecoin regimes can qualify as substantially similar to the federal one",
+    "url": "https://home.treasury.gov/news/press-releases/sb0721"
+  },
+  {
+    "date": "2026-12-24",
+    "source": "Bank of Japan",
+    "text": "BoJ Governor Ueda calls AI developments an important factor for the timing and pace of policy adjustment",
+    "url": "https://www.boj.or.jp/en/about/press/koen_2026/ko261224a.htm"
+  },
+  {
+    "date": "2026-12-23",
+    "source": "Ethereum blog",
+    "text": "Ethereum Foundation releases EthBench, a benchmark that ran 17 AI models on 195 protocol coding tasks",
+    "url": "https://blog.ethereum.org/en/2026/12/23/ethbench"
+  }
+]

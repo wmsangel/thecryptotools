@@ -1,28 +1,6 @@
 {
-  "checkedOn": "2026-12-23",
+  "checkedOn": "2026-12-24",
   "events": [
-    {
-      "date": "2026-12-23",
-      "time": "08:30 ET",
-      "name": "US durable goods orders",
-      "source": "Census, OMB",
-      "url": "https://www.whitehouse.gov/wp-content/uploads/2025/09/pfei_schedule_release_dates_cy2026.pdf"
-    },
-    {
-      "date": "2026-12-23",
-      "time": "08:50 Tokyo",
-      "name": "BoJ minutes, October meeting",
-      "source": "Bank of Japan",
-      "url": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm",
-      "minor": true
-    },
-    {
-      "date": "2026-12-23",
-      "time": "10:00 ET",
-      "name": "US new home sales",
-      "source": "Census, OMB",
-      "url": "https://www.whitehouse.gov/wp-content/uploads/2025/09/pfei_schedule_release_dates_cy2026.pdf"
-    },
     {
       "date": "2026-12-24",
       "time": "",
@@ -71,11 +49,19 @@
     },
     {
       "date": "2026-12-30",
-      "time": "",
+      "time": "10:30 ET",
       "name": "US weekly petroleum status report",
       "source": "EIA",
-      "url": "https://www.eia.gov/petroleum/supply/weekly/",
+      "url": "https://www.eia.gov/petroleum/supply/weekly/schedule.php",
       "minor": true
+    },
+    {
+      "date": "2026-12-31",
+      "time": "14:00 ET",
+      "name": "US bond market closes early",
+      "source": "SIFMA",
+      "url": "https://www.sifma.org/resources/general/holiday-schedule",
+      "markets": true
     }
   ]
 }
