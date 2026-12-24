@@ -1,20 +1,20 @@
 [
   {
-    "date": "2026-12-23",
-    "source": "US Treasury",
-    "text": "US Treasury final rule under the GENIUS Act sets how state stablecoin regimes can qualify as substantially similar to the federal one",
-    "url": "https://home.treasury.gov/news/press-releases/sb0721"
-  },
-  {
     "date": "2026-12-24",
-    "source": "Bank of Japan",
-    "text": "BoJ Governor Ueda calls AI developments an important factor for the timing and pace of policy adjustment",
-    "url": "https://www.boj.or.jp/en/about/press/koen_2026/ko261224a.htm"
+    "source": "ECB",
+    "text": "ECB's Isabel Schnabel names services prices and wage agreements as key factors for the next rate decision",
+    "url": "https://www.ecb.europa.eu/press/inter/date/2026/html/ecb.in261224~e2c981aef6.en.html"
+  },
+  {
+    "date": "2026-12-22",
+    "source": "CFTC",
+    "text": "CFTC chairman says its proposed rules for leveraged crypto platforms cover registration, customer protection and oversight",
+    "url": "https://www.cftc.gov/PressRoom/SpeechesTestimony/seligstatement122226"
   },
   {
     "date": "2026-12-23",
-    "source": "Ethereum blog",
-    "text": "Ethereum Foundation releases EthBench, a benchmark that ran 17 AI models on 195 protocol coding tasks",
-    "url": "https://blog.ethereum.org/en/2026/12/23/ethbench"
+    "source": "EIA",
+    "text": "US natural gas in storage fell by 101 Bcf to 3,655 Bcf in the week to December 18",
+    "url": "https://ir.eia.gov/ngs/ngs.html"
   }
 ]
