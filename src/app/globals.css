@@ -260,3 +260,9 @@ html.theme-switching *::after {
 }
 .newsletter-embed:not(#_):not(#__) .ml-form-embedSubmit button:hover { background-color: var(--btn-bg-hover) !important; }
 .newsletter-embed:not(#_):not(#__) .ml-form-embedSubmit button.loading { display: none; }
+
+/* New-Year greeting card: soft entrance, off under reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .ny-banner { animation: ny-banner-in .5s ease-out both; }
+  @keyframes ny-banner-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+}

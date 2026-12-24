@@ -12,6 +12,7 @@ import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 import { IznBeacon } from "@/components/analytics/IznBeacon";
 import { CookieConsent } from "@/components/CookieConsent";
 import { DonateButton } from "@/components/DonateButton";
+import { NewYearBanner } from "@/components/layout/NewYearBanner";
 import { OutboundTracker } from "@/components/analytics/OutboundTracker";
 import { ServiceWorker } from "@/components/ServiceWorker";
 import { JsonLd } from "@/components/JsonLd";
@@ -69,6 +70,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </main>
         <Footer />
         <DonateButton />
+        <NewYearBanner />
         <CookieConsent />
         <OutboundTracker />
         <ServiceWorker />
