@@ -52,6 +52,8 @@ export function ToolEngine({
   const didMount = useRef(false);
   const interacted = useRef(false);
   const trackedUse = useRef(false);
+  const trackedFocus = useRef(false);
+  const trackedInvalid = useRef(false);
 
   // Opening a tool page counts as using it — that's the signal the "recently
   // used" list wants, and it's the only place every tool page passes through.
@@ -162,6 +164,19 @@ export function ToolEngine({
     return () => clearTimeout(timer);
   }, [tool, result, prefill?.symbol]);
 
+  // Funnel gaps (events review 25.12.2026: ~50 opens -> ~3 "compute" on the generic calculators):
+  // `focus` = the visitor touched a field at all (once per mount), `invalid` = they edited and the
+  // inputs produced no result (once per mount, no input values sent). Separates "read the prefilled
+  // result and left" from "tried and got stuck".
+  useEffect(() => {
+    if (!tool || !interacted.current || trackedInvalid.current || result || !error) return;
+    const timer = setTimeout(() => {
+      trackedInvalid.current = true;
+      trackTool("invalid", tool.slug, { toolCategory: tool.category, coin: prefill?.symbol });
+    }, 1200);
+    return () => clearTimeout(timer);
+  }, [tool, result, error, prefill?.symbol]);
+
   if (!tool) {
     return <div className="card p-6 muted">Tool not found.</div>;
   }
@@ -174,7 +189,15 @@ export function ToolEngine({
   return (
     <div className="grid gap-6 md:grid-cols-2 md:gap-8">
       {/* Form */}
-      <form className="card p-6 sm:p-7" onSubmit={(e) => e.preventDefault()}>
+      <form
+        className="card p-6 sm:p-7"
+        onSubmit={(e) => e.preventDefault()}
+        onFocusCapture={() => {
+          if (trackedFocus.current || !tool) return;
+          trackedFocus.current = true;
+          trackTool("focus", tool.slug, { toolCategory: tool.category, coin: prefill?.symbol });
+        }}
+      >
         <h2 className="eyebrow mb-5">Inputs</h2>
         <div className="space-y-5">
           {tool.inputs.map((input) => (
@@ -266,7 +289,7 @@ function Field({
  * config tools, so instrumenting it here covers the whole tool catalogue at
  * once. Undefined params are dropped by track().
  */
-type ToolAction = "view" | "compute" | "copy_result" | "share";
+type ToolAction = "view" | "compute" | "copy_result" | "share" | "focus" | "invalid";
 function trackTool(
   action: ToolAction,
   toolSlug: string,
