@@ -101,3 +101,7 @@ Bybit spot API (BTC, ETH), alternative.me (страх и жадность), Ми
   из `posts.js`, ключ журнала `balance-checker-reel`. Старый `make-reel.sh` (слайд-шоу) отключён.
 - Перед публикацией любого нового рилса: `python3 make_balance_reel.py --sheet` (или аналог) даёт раскадровку
   `*-sheet.png` через 0,75 с: проверить, что элементы движутся, тексты не накладываются и ничего не обрезано.
+
+## Рендер роликов: один за раз, через общий замок (диспетчер 25.12.2026)
+Mac владельца перегружен. Любую сборку видео запускать так: `lockf -k /tmp/izn-render.lock <команда>`, например
+`lockf -k /tmp/izn-render.lock python3 social/scripts/morning-brief.py` и `lockf -k /tmp/izn-render.lock python3 social/scripts/make_balance_reel.py`.
