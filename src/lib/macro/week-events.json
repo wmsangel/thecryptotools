@@ -1,14 +1,6 @@
 {
-  "checkedOn": "2026-12-24",
+  "checkedOn": "2026-12-25",
   "events": [
-    {
-      "date": "2026-12-24",
-      "time": "",
-      "name": "Early close: stocks 1pm, bonds 2pm ET",
-      "source": "NYSE, SIFMA",
-      "url": "https://www.sifma.org/resources/general/holiday-schedule",
-      "markets": true
-    },
     {
       "date": "2026-12-25",
       "time": "",
@@ -60,6 +52,14 @@
       "time": "14:00 ET",
       "name": "US bond market closes early",
       "source": "SIFMA",
+      "url": "https://www.sifma.org/resources/general/holiday-schedule",
+      "markets": true
+    },
+    {
+      "date": "2027-01-01",
+      "time": "",
+      "name": "US stock and bond markets closed",
+      "source": "NYSE, SIFMA",
       "url": "https://www.sifma.org/resources/general/holiday-schedule",
       "markets": true
     }

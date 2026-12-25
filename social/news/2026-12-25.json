@@ -1,0 +1,20 @@
+[
+  {
+    "date": "2026-12-23",
+    "source": "Go Ethereum",
+    "text": "Ethereum client Geth v1.17.12 schedules the Amsterdam fork on mainnet for January 26, 2027, 14:40 UTC",
+    "url": "https://github.com/ethereum/go-ethereum/releases/tag/v1.17.12"
+  },
+  {
+    "date": "2026-12-24",
+    "source": "Tether",
+    "text": "Tether says it helped Singapore police recover about $3.84 million in stolen crypto within six hours of the report",
+    "url": "https://tether.io/news/tether-assists-singapore-police-force-in-recovering-3-84-million-in-stolen-cryptocurrency-within-six-hours/"
+  },
+  {
+    "date": "2026-12-25",
+    "source": "Statistics Japan",
+    "text": "Tokyo consumer prices rose 3.1% in the year to December, also 3.1% without fresh food (preliminary)",
+    "url": "https://www.stat.go.jp/data/cpi/sokuhou/tsuki/index-t.html"
+  }
+]

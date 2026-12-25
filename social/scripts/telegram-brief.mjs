@@ -55,7 +55,7 @@ const extra = (data.extra || []).filter((e) => e.date === day && !e.minor);
 if (today.length || extra.length || ahead.length) {
   const l = ["<b>🗓 Calendar</b>"];
   for (const e of today) l.push(`Today, ${esc(e.time)}: <b>${esc(e.short)}</b> — ${esc(e.covers)} (${esc(e.publisher)})`);
-  for (const e of extra) l.push(`Today, ${esc(e.time)}: ${esc(e.name)} (<a href="${esc(e.url)}">${esc(e.source)}</a>)`);
+  for (const e of extra) l.push(`Today${e.time ? `, ${esc(e.time)}` : ""}: ${esc(e.name)} (<a href="${esc(e.url)}">${esc(e.source)}</a>)`);
   for (const e of ahead) l.push(`${nice(e.date)}: ${esc(e.short)} — ${esc(e.covers)}`);
   l.push(`<a href="${utm("/economic-calendar/")}">Full economic calendar →</a>`);
   out.push(l.join("\n"));
