@@ -1,15 +1,15 @@
 [
   {
-    "date": "2026-12-23",
-    "source": "Go Ethereum",
-    "text": "Ethereum client Geth v1.17.12 schedules the Amsterdam fork on mainnet for January 26, 2027, 14:40 UTC",
-    "url": "https://github.com/ethereum/go-ethereum/releases/tag/v1.17.12"
+    "date": "2026-12-25",
+    "source": "Lighthouse",
+    "text": "Ethereum client Lighthouse v9.0.0 is mandatory: mainnet operators must upgrade before January 7, 2027, 06:27 UTC",
+    "url": "https://github.com/sigp/lighthouse/releases/tag/v9.0.0"
   },
   {
-    "date": "2026-12-24",
-    "source": "Tether",
-    "text": "Tether says it helped Singapore police recover about $3.84 million in stolen crypto within six hours of the report",
-    "url": "https://tether.io/news/tether-assists-singapore-police-force-in-recovering-3-84-million-in-stolen-cryptocurrency-within-six-hours/"
+    "date": "2026-12-25",
+    "source": "Bank of Japan",
+    "text": "Bank of Japan schedules about 2.1 trillion yen of government bond purchases a month for January to March 2027",
+    "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/mpr261225a.pdf"
   },
   {
     "date": "2026-12-25",
