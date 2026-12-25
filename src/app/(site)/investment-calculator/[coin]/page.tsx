@@ -52,6 +52,9 @@ export function generateMetadata({ params }: { params: { coin: string } }): Meta
       `${coin.name.toLowerCase()} dca vs lump sum`,
       `${coin.symbol.toLowerCase()} historical returns`,
     ],
+    // I1 (25.12.2026): ~70 per-coin twins, 3 Bing impressions and 1 Google impression in 90 days —
+    // out of the index and the sitemap so crawl budget goes to pages that rank. Still linked and usable.
+    robots: { index: false, follow: true },
     alternates: { canonical: absoluteUrl(`/investment-calculator/${coin.slug}`) },
     openGraph: {
       type: "website",

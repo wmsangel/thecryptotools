@@ -39,6 +39,9 @@ export function generateMetadata({ params }: { params: { strategy: string } }): 
   return {
     title,
     description,
+    // I1 (25.12.2026): zero impressions in Google and Bing over 90 days on ~37 live-strategy pages;
+    // the hub /dca stays indexed, these leave the index and the sitemap.
+    robots: { index: false, follow: true },
     alternates: { canonical: absoluteUrl(`/dca/${params.strategy}`) },
     openGraph: { title, description, url: absoluteUrl(`/dca/${params.strategy}`), images: [ogImage(`dca/${params.strategy}`, name)] },
   };

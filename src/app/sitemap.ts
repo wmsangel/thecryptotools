@@ -8,12 +8,11 @@ import { staticPages } from "@/lib/pages/registry";
 import { sortedCoins } from "@/lib/coins/registry";
 import { allCoinToolPages } from "@/lib/coins/pairs";
 import { coinToolNoindex } from "@/lib/coins/indexing";
-import { getHistoryMeta, historyThrough } from "@/lib/backtest/history-index";
+import { historyThrough } from "@/lib/backtest/history-index";
 import { CHECKED_ON } from "@/lib/compare/data";
 import { pairSlug, validPairs } from "@/lib/compare/pairs";
 import { unlocksAsOf } from "@/lib/unlocks/meta";
 import { halvingsComputedAt } from "@/lib/events/halvings";
-import { getStrategyGroups } from "@/lib/dca/build-snapshot";
 import { countryCalculators } from "@/lib/tax-calculator/countries";
 import { HE, RU } from "@/lib/intl/bitcoin-calculator";
 
@@ -198,19 +197,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }));
 
-  // Same filter as the route's generateStaticParams — listing a coin with no
-  // price series would point Google at a page that was never generated.
-  const backtestRoutes: MetadataRoute.Sitemap = coins
-    .filter((c) => getHistoryMeta(c.slug))
-    .map((c) => ({
-    url: absoluteUrl(`/investment-calculator/${c.slug}`),
-    lastModified: (() => {
-      const end = getHistoryMeta(c.slug)?.end;
-      return end ? new Date(end) : undefined;
-    })(),
-    changeFrequency: "weekly",
-    priority: 0.7,
-  }));
+  // /investment-calculator/<coin> pages are noindex since 2026-12-25 (I1: no impressions), so they
+  // are not listed; the hub /investment-calculator stays in staticRoutes.
+  const backtestRoutes: MetadataRoute.Sitemap = [];
 
   const compareRoutes: MetadataRoute.Sitemap = validPairs().map((pair) => ({
     url: absoluteUrl(`/compare/${pairSlug(pair)}`),
@@ -272,14 +261,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // DCA strategy lab: the hub plus one page per live strategy (from the
   // build-time snapshot of the strategies feed). Volatile numbers, but each
   // page is a unique strategy with its own coins/params — worth crawling.
-  const dcaGroups = getStrategyGroups();
   const dcaRoutes: MetadataRoute.Sitemap = [
     { url: absoluteUrl("/dca"), changeFrequency: "daily", priority: 0.8 },
-    ...dcaGroups.map((g) => ({
-      url: absoluteUrl(`/dca/${g.slug}`),
-      changeFrequency: "daily" as const,
-      priority: 0.6,
-    })),
+    // /dca/<strategy> pages are noindex since 2026-12-25 (I1), so only the hub is listed.
   ];
 
   return [
