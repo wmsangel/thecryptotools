@@ -361,6 +361,37 @@ def still(blocks, path):
     fr.convert("RGB").save(path)
 
 
+def row_bounds(data, key, height):
+    """(first animated row, y edges) of the agenda and news cards, matching b_agenda and b_news."""
+    if key == "agenda":
+        today, ahead = agenda(data)
+        y = 62 + 46 * max(1, len(today))
+        edges = [62 + 46 * i for i in range(max(1, len(today)) + 1)] + [y + 48 + 46 * i for i in range(len(ahead) + 1)]
+        return 1, edges + [height - 4]
+    probe = ImageDraw.Draw(m.layer(1, 1))
+    edges = [58]
+    for r in data["news"]:
+        edges.append(edges[-1] + 32 * len(wrap(probe, r["text"], m.font("Medium", 25), BW - 230)) + 14)
+    return 0, edges
+
+
+def rows_in(img, first, edges, k):
+    """The card with its rows sliding in from the right one after another; rows before `first` stay put."""
+    out, (blank, _) = img.copy(), box(img.height)
+    for i, (y0, y1) in enumerate(zip(edges, edges[1:])):
+        if i < first:
+            continue
+        e = m.ease((k - 0.25 - 0.2 * (i - first)) / 0.45)
+        if e >= 1:
+            continue
+        area = (28, y0, BW - 28, y1)
+        empty, row = blank.crop(area), img.crop(area)
+        moved, dx = empty.copy(), round(260 * (1 - e))
+        moved.paste(row.crop((0, 0, row.width - dx, row.height)), (dx, 0))
+        out.paste(Image.blend(empty, moved, max(0.0, e)), area[:2])
+    return out
+
+
 def reel(data, blocks, path):
     hdr, ftr, bg = header(), footer(), m.Background()
     count = max(b[0] for b in blocks) + 1
@@ -394,8 +425,9 @@ def reel(data, blocks, path):
         for p, (a, b) in enumerate(spans):
             if not a <= s < b:
                 continue
-            fade = 1 - m.ease((s - (b - 0.3)) / 0.3)
             for i, (_, x, y, img, key) in enumerate(pages[p]):
+                # leave to the left, one block after another (owner rule 25.12: no plain fade between frames)
+                leave = m.ease((s - (b - 0.5 + 0.06 * i)) / 0.38)
                 # the first block of the reel is on screen from frame 0 (the cover)
                 delay = -1 if p == 0 and (i == 0 or key == "eth") else {"eth": 0.1}.get(key, 0.1 + 0.8 * i)
                 k = s - a - delay
@@ -403,7 +435,9 @@ def reel(data, blocks, path):
                     continue
                 if key == "fng":
                     img = b_fng(data["fng"], m.ease(k / 1.4))
-                m.paste(fr, img, 80 + x, y + 90 * (1 - m.back(k / 0.6)), m.ease(k / 0.3) * fade)
+                if key in ("agenda", "news"):
+                    img = rows_in(img, *row_bounds(data, key, img.height), s - a if p == 0 else k)
+                m.paste(fr, img, 80 + x - int(1250 * leave**3), y + 90 * (1 - m.back(k / 0.6)), m.ease(k / 0.3))
         if s >= spans[-1][1]:
             k = s - spans[-1][1]
             m.paste(fr, cta1, 0, 640 + 60 * (1 - m.ease(k / 0.6)), m.ease(k / 0.4))

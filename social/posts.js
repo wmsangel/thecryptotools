@@ -134,7 +134,7 @@ export const POSTS = [
       { type: "cta", title: "Check an address", sub: "Free, BTC only, nothing is stored.", action: "thecryptotools.com/bitcoin-address-balance-checker" },
     ],
     caption: { en: "Bitcoin addresses are public, so anyone can look up a balance without a wallet. Our new checker shows BTC, transaction count and USD value for any address. Free, no login. Link in bio." },
-    hashtags: { en: "#bitcoin #crypto #blockchain #btc #cryptotools #onchain #cryptotips #hodl" },
+    hashtags: { en: "#bitcoin #blockchain #onchain #cryptotools #btc" },
   },
 
   // ── Sun 20.12 · Tool promo (post) ──
