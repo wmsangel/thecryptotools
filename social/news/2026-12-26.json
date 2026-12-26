@@ -1,20 +1,20 @@
 [
   {
-    "date": "2026-12-25",
-    "source": "Lodestar",
-    "text": "Ethereum client Lodestar v2.1.0 is mandatory for mainnet: attester slashings switch off on January 7, 2027",
-    "url": "https://github.com/ChainSafe/lodestar/releases/tag/v2.1.0"
+    "date": "2026-12-26",
+    "source": "Teku",
+    "text": "Ethereum client Teku 26.12.1 is a required mainnet update, to be installed before January 7, 2027, 06:27 UTC",
+    "url": "https://github.com/Consensys-Incorporated/teku/releases/tag/26.12.1"
   },
   {
-    "date": "2026-12-23",
-    "source": "US Treasury",
-    "text": "US Treasury final rule lets existing state-licensed stablecoin issuers keep operating for up to 12 months during state certification",
-    "url": "https://home.treasury.gov/news/press-releases/sb0721"
+    "date": "2026-12-24",
+    "source": "Bank of Japan",
+    "text": "Bank of Japan Governor Ueda says AI developments are one of the factors it watches for the timing and pace of rate hikes",
+    "url": "https://www.boj.or.jp/en/about/press/koen_2026/ko261224a.htm"
   },
   {
-    "date": "2026-12-23",
-    "source": "Ethereum Fdn",
-    "text": "Ethereum Foundation releases EthBench, a benchmark that tested 17 AI models on 195 custom Ethereum protocol specs",
-    "url": "https://blog.ethereum.org/en/2026/12/23/ethbench"
+    "date": "2026-12-24",
+    "source": "Cardano node",
+    "text": "Cardano node 12.0.0 pre-release is the first feature-complete version for the Dijkstra hard fork; not yet advised for mainnet",
+    "url": "https://github.com/IntersectMBO/cardano-node/releases/tag/12.0.0"
   }
 ]
