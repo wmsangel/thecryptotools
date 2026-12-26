@@ -13,7 +13,7 @@ import { fmtUsd, fmtNumber } from "@/lib/format";
  */
 const tool: ToolConfig = {
   slug: "grid-calculator",
-  updatedAt: "2026-08-06",
+  updatedAt: "2026-12-26",
   title: "Grid Trading Calculator",
   description:
     "Plan a grid bot and find out whether the settings can make money at all — spacing, profit per grid after fees, capital per order, and a warning when the grid is too tight to clear its own costs.",
@@ -31,6 +31,9 @@ const tool: ToolConfig = {
       "spot grid calculator",
       "grid trading",
       "grid bot profit",
+      "grid bot",
+      "gridbot calculator",
+      "how much does a grid bot make",
     ],
     description:
       "Free grid trading calculator. Enter your range, grid count and fee to see profit per grid, profit per full cycle and whether spacing clears your fee.",

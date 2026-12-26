@@ -7,7 +7,7 @@ const guide: Guide = {
   description:
     "How a grid bot works, why the spacing has to clear twice your trading fee, what happens when price leaves the range, and how to size a grid you can live with.",
   readingMinutes: 11,
-  updatedAt: "2026-08-06",
+  updatedAt: "2026-12-26",
   reviewedAt: "2026-08-06",
   seo: {
     title: "Grid Trading in Cryptocurrency — How Grid Bots Work, and When They Don't",
@@ -21,6 +21,10 @@ const guide: Guide = {
       "grid trading strategy",
       "grid bot profit",
       "arithmetic vs geometric grid",
+      "grid bot",
+      "how much does a grid bot make",
+      "can you make money with a grid bot",
+      "is a grid bot safe",
     ],
     description:
       "Grid trading explained properly: how grid bots buy low and sell high across a range, the fee maths that decides whether a grid can be profitable at all, arithmetic vs geometric spacing, and what happens on a breakout.",
@@ -213,6 +217,18 @@ const guide: Guide = {
     {
       q: "Are grid bots safe?",
       a: "Spot grid bots risk the value of the asset you end up holding. Futures grid bots add leverage and can be liquidated, which is a different category of risk entirely — there the distance between your lower bound and your liquidation price matters more than any grid setting.",
+    },
+    {
+      q: "How much does a grid bot earn?",
+      a: "There is no fixed figure, and any site quoting a daily or monthly percentage without the range, the market and the fee is selling something. What a grid earns is the number of completed buy-sell pairs times the gap between levels, minus the fee on both legs of each pair. Completed pairs depend on how often price crosses your levels, so a choppy sideways market pays and a steady trend does not. The grid calculator on this site works it out from your own range, number of levels and fee, so you can see the per-trade margin before you start.",
+    },
+    {
+      q: "Can you really make money with a grid bot, or is it a scam?",
+      a: "The mechanism is real: a grid bot is just automated limit orders, and it earns when price oscillates inside the range. What is misleading is how it is sold. The bot does not create profit on its own, it trades your upside for frequent small gains, and it leaves you holding the asset if price breaks down. Treat any promise of guaranteed or daily returns as a red flag, check the exchange itself, and keep the position small enough that a breakdown does not hurt.",
+    },
+    {
+      q: "Is a grid bot safe to leave running?",
+      a: "Not unattended forever. A spot grid cannot be liquidated, but it can sit in a losing position for months after a downside break, and a futures grid can be liquidated. Set the lower bound where you would genuinely accept holding the asset, use a stop or an exit rule for the whole grid, and check it whenever price nears either edge of the range.",
     },
     {
       q: "Do grid bots work in a bull market?",
