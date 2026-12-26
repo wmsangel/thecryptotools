@@ -2,14 +2,6 @@
   "checkedOn": "2026-12-25",
   "events": [
     {
-      "date": "2026-12-25",
-      "time": "",
-      "name": "US stock and bond markets closed",
-      "source": "NYSE, SIFMA",
-      "url": "https://www.sifma.org/resources/general/holiday-schedule",
-      "markets": true
-    },
-    {
       "date": "2026-12-28",
       "time": "",
       "name": "BoJ Summary of Opinions, Dec",

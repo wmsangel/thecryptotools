@@ -1,0 +1,20 @@
+[
+  {
+    "date": "2026-12-25",
+    "source": "Lodestar",
+    "text": "Ethereum client Lodestar v2.1.0 is mandatory for mainnet: attester slashings switch off on January 7, 2027",
+    "url": "https://github.com/ChainSafe/lodestar/releases/tag/v2.1.0"
+  },
+  {
+    "date": "2026-12-23",
+    "source": "US Treasury",
+    "text": "US Treasury final rule lets existing state-licensed stablecoin issuers keep operating for up to 12 months during state certification",
+    "url": "https://home.treasury.gov/news/press-releases/sb0721"
+  },
+  {
+    "date": "2026-12-23",
+    "source": "Ethereum Fdn",
+    "text": "Ethereum Foundation releases EthBench, a benchmark that tested 17 AI models on 195 custom Ethereum protocol specs",
+    "url": "https://blog.ethereum.org/en/2026/12/23/ethbench"
+  }
+]
