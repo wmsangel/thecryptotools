@@ -8,10 +8,14 @@ const guide: Guide = {
   description:
     "Which hardware wallet should you actually buy? What separates the main options — Ledger, Trezor, Tangem and air-gapped devices — on security model, openness, coin support and who each one is really for.",
   readingMinutes: 9,
-  updatedAt: "2026-11-12",
-  reviewedAt: "2026-11-12",
+  updatedAt: "2026-12-27",
+  reviewedAt: "2026-12-27",
   seo: {
+    title: "Hardware Wallet Comparison 2026: Ledger, Trezor, Tangem",
     keywords: [
+      "hardware wallet comparison 2026",
+      "latest crypto hardware wallets",
+      "newest hardware wallets",
       "best hardware wallet",
       "best crypto hardware wallet 2026",
       "ledger vs trezor",
@@ -29,6 +33,11 @@ const guide: Guide = {
     "The device is only half the job — store the seed phrase on metal and **test recovery before funding it**.",
   ],
   relatedTools: ["satoshi-converter"],
+  sources: [
+    { label: "Ledger Nano Gen5 — product page and specifications", publisher: "Ledger", url: "https://shop.ledger.com/products/ledger-nano-gen5" },
+    { label: "Trezor Safe 7 — product page and specifications", publisher: "Trezor", url: "https://trezor.io/trezor-safe-7" },
+    { label: "Tangem Wallet — how it works and set prices", publisher: "Tangem", url: "https://tangem.com/en/" },
+  ],
   body: [
     { type: "p", text: "A hardware wallet does one job: it keeps the keys to your crypto offline and signs transactions without ever exposing them, so even a fully compromised computer cannot steal your funds. Once your balance is worth more than you would carry as cash, it is the standard way to protect it. The good news is that every device below does that core job well — the differences are about **openness, coin support, convenience and trust**, not whether they work. If you are new to the concept, start with [how to choose a hardware wallet](/guides/how-to-choose-a-hardware-wallet); this page is about which one to actually buy." },
     { type: "callout", text: "Buy sealed, directly from the manufacturer — never a marketplace listing or a used device. A pre-initialised wallet can arrive with a seed a thief already knows. Every reputable device makes you generate your own phrase on first boot; if one is already set up, return it." },
@@ -53,6 +62,22 @@ const guide: Guide = {
       ],
     },
 
+    { type: "h2", text: "What is new: the latest generation side by side" },
+    { type: "p", text: "The newest devices from the two biggest brands changed the comparison in two ways: both now ship with Bluetooth, and Trezor added post-quantum protection to the device itself. The table lists only what the manufacturers publish on their own product pages, checked on 27 December 2026; prices move, so confirm the current price before you buy." },
+    {
+      type: "table",
+      headers: ["", "Ledger Nano Gen5", "Trezor Safe 7", "Tangem Wallet"],
+      caption: "Source: manufacturer product pages (shop.ledger.com, trezor.io, tangem.com), 27 Dec 2026. Tangem is priced per set of cards.",
+      rows: [
+        { cells: ["Form", "Pocket device, 2.8-inch E Ink touchscreen", "Aluminium body, 2.5-inch colour touchscreen", "Credit-card-sized NFC cards (2 or 3 per set)"] },
+        { cells: ["Secure element", "ST33K1M5, Common Criteria EAL6+", "TROPIC01 plus an EAL6+ Optiga element and an STM32U5 controller", "Samsung-built chip, EAL6+"] },
+        { cells: ["Connectivity", "USB-C, Bluetooth 5.2, NFC", "USB-C, Bluetooth, Qi2 wireless charging", "NFC, powered by the phone (no battery)"] },
+        { cells: ["Open source", "Apps open, secure-element firmware closed", "100% open-source firmware; TROPIC01 described as auditable", "App open, card firmware audited"] },
+        { cells: ["Standout in the latest model", "Ledger Recovery Key included in the box", "Post-quantum protection of firmware updates, device authentication and boot", "Optional seed: keys can stay inside the chip, with backup cards"] },
+        { cells: ["Price on the maker's page", "$179", "see trezor.io", "$59.90 (2 cards) / $69.90 (3 cards)"] },
+      ],
+    },
+    { type: "p", text: "How to read it: none of these chips is a weak link, so the choice is mostly about trust model and convenience. Trezor now leads on verifiability and on the quantum-readiness of the device itself (it protects the device's own firmware and boot process; it does not change how your coins' signatures work on their blockchains). Ledger leads on app and asset breadth and ships a hardware recovery backup. Tangem leads on price and simplicity. A quantum computer that can break today's blockchain signatures does not exist; treat the post-quantum feature as future-proofing, not a reason to move funds." },
     { type: "h2", text: "Ledger — the broad default" },
     { type: "ul", items: [
       "The widest coin and app support of any device, managed through the Ledger Live app — the strongest choice if you hold many different assets or use DeFi across chains.",

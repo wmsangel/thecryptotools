@@ -145,7 +145,7 @@ export const POSTS = [
       { type: "cta", title: "Practice with $10,000 of fake money", sub: "Buy and sell 7 coins at live prices with a 0.1% fee on every trade. Your account stays in your browser. Export it to CSV when you are done.", action: "thecryptotools.com/crypto-trading-simulator" },
     ],
     caption: { en: "Want to try trading without risking a cent? The simulator gives you $10,000 of fake money, live prices and a realistic 0.1% fee on every trade. It runs in your browser and nothing is uploaded. Link in bio." },
-    hashtags: { en: "#crypto #cryptotrading #papertrading #bitcoin #tradingsimulator #learncrypto #cryptotools #beginners" },
+    hashtags: { en: "#papertrading #cryptotrading #tradingsimulator #learncrypto #cryptotools" },
   },
 
   // ── Tue 22.12 · Breakdown (carousel) ──
@@ -161,7 +161,7 @@ export const POSTS = [
       { type: "cta", title: "Calculate your own break-even", sub: "Enter your buy price and fees. Free, in your browser.", action: "thecryptotools.com/tools/profit-calculator" },
     ],
     caption: { en: "A trade that sells at exactly your buy price still loses money, because the fee is charged on both sides. Break-even = buy × (1 + fee) / (1 − fee). With 0.1% fees that is +0.2%, with 0.5% it is +1.01%. Run your own numbers, link in bio." },
-    hashtags: { en: "#crypto #cryptofees #bitcoin #cryptotrading #profitcalculator #breakeven #cryptotips #cryptotools" },
+    hashtags: { en: "#cryptofees #profitcalculator #breakeven #cryptotips #cryptotools" },
   },
 
   // ── Thu 24.12 · Myth vs fact (post) ──
@@ -172,6 +172,6 @@ export const POSTS = [
       { type: "mythfact", tag: "Myth vs fact", claim: "Your average entry is the average of your buy prices.", answer: "Equal dollar buys get you more coins when the price is low. $100 at $50,000 and $100 at $25,000 gives an average entry of $33,333, not $37,500.", cta: "Work out yours → link in bio" },
     ],
     caption: { en: "If you buy the same dollar amount each time, your average entry is lower than the plain average of the prices: $200 buys 0.006 BTC here, so the average is $33,333. Try your own buys in the DCA calculator. Link in bio." },
-    hashtags: { en: "#dca #crypto #bitcoin #dollarcostaveraging #cryptoinvesting #cryptotips #hodl #cryptotools" },
+    hashtags: { en: "#dca #dollarcostaveraging #cryptoinvesting #cryptotips #cryptotools" },
   },
 ];
