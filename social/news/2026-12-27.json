@@ -1,0 +1,20 @@
+[
+  {
+    "date": "2026-12-25",
+    "source": "Coinbase",
+    "text": "Coinbase says a platform bug, now patched, led to a small loss of corporate cash; customer funds not affected",
+    "url": "https://x.com/CoinbaseSupport/status/2136434487609184487"
+  },
+  {
+    "date": "2026-12-26",
+    "source": "Cardano node",
+    "text": "Cardano's Preview testnet is expected to hard fork to Dijkstra on Monday, December 28, at 00:00 UTC",
+    "url": "https://github.com/IntersectMBO/cardano-node/releases/tag/12.0.1"
+  },
+  {
+    "date": "2026-12-25",
+    "source": "Lodestar",
+    "text": "Ethereum client Lodestar v2.1.1 fixes v2.1.0; it is mandatory for mainnet nodes that do not set the network explicitly",
+    "url": "https://github.com/ChainSafe/lodestar/releases/tag/v2.1.1"
+  }
+]
