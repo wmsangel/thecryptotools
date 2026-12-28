@@ -12,9 +12,9 @@ const guide: Guide = {
   sources: [
     {
       label:
-        "Crypto-assets",
+        "Part 02-01-03 — Taxation of Crypto-Asset Transactions (reviewed January 2026)",
       publisher: "Revenue",
-      url: "https://www.revenue.ie/en/companies-and-charities/financial-services/crypto-assets/index.aspx",
+      url: "https://www.revenue.ie/en/tax-professionals/tdm/income-tax-capital-gains-tax-corporation-tax/part-02/02-01-03.pdf",
     },
   ],
   seo: {

@@ -46,7 +46,7 @@ const guide: Guide = {
     {
       label: "USDC Transparency & monthly reserve attestations",
       publisher: "Circle",
-      url: "https://www.circle.com/en/transparency",
+      url: "https://www.circle.com/transparency",
     },
     {
       label: "Transparency — reserves breakdown & attestations",

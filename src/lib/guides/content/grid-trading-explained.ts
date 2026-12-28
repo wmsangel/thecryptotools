@@ -34,7 +34,7 @@ const guide: Guide = {
     {
       label: "Spot Grid Trading — how it works",
       publisher: "Binance",
-      url: "https://www.binance.com/en/support/faq/detail/1ca1a52c8fa04a9d9c1a4a3d21a5e0a0",
+      url: "https://www.binance.com/en/support/faq/detail/d5f441e8ab544a5b98241e00efb3a4ab",
     },
   ],
   body: [

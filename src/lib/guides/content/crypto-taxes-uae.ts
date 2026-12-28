@@ -14,7 +14,7 @@ const guide: Guide = {
       label:
         "Corporate Tax",
       publisher: "Federal Tax Authority",
-      url: "https://tax.gov.ae/en/taxes/corporate.tax/corporate.tax.topics.aspx",
+      url: "https://tax.gov.ae/en/taxes/corporate.tax/corporate.tax.topics/what.is.corporate.tax.aspx",
     },
   ],
   seo: {

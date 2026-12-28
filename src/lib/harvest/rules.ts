@@ -103,7 +103,7 @@ export const repurchaseRules: Record<string, RepurchaseRule> = {
       "HMRC pools each token type under TCGA92/S104, but a disposal is matched first against acquisitions made the SAME day, then against acquisitions in the following 30 days, and only then against the pool. Buying back inside that window does not so much deny the loss as delete it: the sale is matched to the repurchase instead of the pool, so there is little or no gain or loss to report. This is the “bed and breakfasting” rule, and the report on this page already applies the matching order.",
     sources: [
       { label: "CRYPTO22200 — pooling", publisher: "HMRC", url: "https://www.gov.uk/hmrc-internal-manuals/cryptoassets-manual/crypto22200" },
-      { label: "CRYPTO22250 — same-day and 30-day matching examples", publisher: "HMRC", url: "https://www.gov.uk/hmrc-internal-manuals/cryptoassets-manual/crypto22250" },
+      { label: "CRYPTO22200 — pooling, same-day and 30-day matching rules", publisher: "HMRC", url: "https://www.gov.uk/hmrc-internal-manuals/cryptoassets-manual/crypto22200" },
     ],
   },
 
@@ -151,7 +151,6 @@ export const repurchaseRules: Record<string, RepurchaseRule> = {
       "Section 581 TCA 1997 sets aside the normal matching order where shares or securities of the same class are sold and reacquired within four weeks, specifically to stop manufactured losses. It is drafted for “shares or securities”, and Revenue's own Tax and Duty Manual on crypto-assets — Part 02-01-03, last reviewed January 2026 — neither mentions section 581 nor extends it to crypto-assets; it states that no special tax rules for crypto-asset transactions are required and that each disposal is computed on a disposal-by-disposal basis. Several commercial tax packages apply a four-week rule to Irish crypto anyway. We are not going to tell you it definitely applies or definitely does not: treat it as unsettled and get advice before relying on a quick repurchase.",
     sources: [
       { label: "Part 02-01-03 — Taxation of Crypto-Asset Transactions (reviewed January 2026)", publisher: "Revenue", url: "https://www.revenue.ie/en/tax-professionals/tdm/income-tax-capital-gains-tax-corporation-tax/part-02/02-01-03.pdf" },
-      { label: "Crypto-assets", publisher: "Revenue", url: "https://www.revenue.ie/en/companies-and-charities/financial-services/crypto-assets/index.aspx" },
     ],
   },
 
@@ -165,7 +164,7 @@ export const repurchaseRules: Record<string, RepurchaseRule> = {
       "Article 33.5 of the IRPF law blocks a loss where you reacquire “valores homogéneos” within two months (for assets admitted to trading). The Dirección General de Tributos has ruled that units of the same cryptocurrency are homogeneous with one another, which pulls crypto into that rule. The loss is deferred rather than lost: it attaches to the cost of the coins you bought back and surfaces when you eventually sell them without repurchasing. Two months is a materially longer window than the 30 days most people assume from reading about the US or Canada.",
     sources: [
       { label: "Ley 35/2006 del IRPF — artículo 33.5", publisher: "Boletín Oficial del Estado", url: "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764" },
-      { label: "Moneda virtual — información fiscal", publisher: "Agencia Tributaria", url: "https://sede.agenciatributaria.gob.es/Sede/procedimientoini/GI44.shtml" },
+      { label: "Modelo 721 — declaración de monedas virtuales en el extranjero", publisher: "Agencia Tributaria", url: "https://sede.agenciatributaria.gob.es/Sede/procedimientoini/GI55.shtml" },
     ],
   },
 

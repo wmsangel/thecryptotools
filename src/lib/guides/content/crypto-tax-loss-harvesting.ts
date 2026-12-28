@@ -39,9 +39,9 @@ const guide: Guide = {
       url: "https://www.irs.gov/filing/digital-assets",
     },
     {
-      label: "CRYPTO22250 — same-day and 30-day matching rules",
+      label: "CRYPTO22200 — same-day and 30-day matching rules",
       publisher: "HMRC",
-      url: "https://www.gov.uk/hmrc-internal-manuals/cryptoassets-manual/crypto22250",
+      url: "https://www.gov.uk/hmrc-internal-manuals/cryptoassets-manual/crypto22200",
     },
     {
       label: "Capital losses and deductions — the superficial loss rule",

@@ -14,7 +14,7 @@ const guide: Guide = {
       label:
         "Modelo 721 — declaración de monedas virtuales en el extranjero",
       publisher: "Agencia Tributaria",
-      url: "https://sede.agenciatributaria.gob.es/Sede/procedimientoini/GI44.shtml",
+      url: "https://sede.agenciatributaria.gob.es/Sede/procedimientoini/GI55.shtml",
     },
   ],
   seo: {
