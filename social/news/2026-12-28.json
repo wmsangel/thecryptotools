@@ -1,20 +1,20 @@
 [
   {
     "date": "2026-12-28",
-    "source": "Bank of Japan",
-    "text": "Bank of Japan's December opinions show a split: some backed a 0.25-point rate hike, others preferred to wait",
-    "url": "https://www.boj.or.jp/en/mopo/mpmsche_minu/opinion_2026/opi261218.pdf"
+    "source": "FSC Korea",
+    "text": "South Korea plans to have crypto exchanges weigh AI and quantum computing risks when they review coins for listing",
+    "url": "https://www.fsc.go.kr/eng/pr010101/88477"
   },
   {
-    "date": "2026-12-27",
-    "source": "Nimbus",
-    "text": "Ethereum client Nimbus v26.12.1 is a high-urgency release; mainnet users must update by January 7, 2027",
-    "url": "https://github.com/status-im/nimbus-eth2/releases/tag/v26.12.1"
+    "date": "2026-12-28",
+    "source": "Dallas Fed",
+    "text": "Texas factory production index rose 16 points to 20.2 in December; general business activity fell to -1.9",
+    "url": "https://www.dallasfed.org/research/surveys/tmos/2026/2612"
   },
   {
-    "date": "2026-12-25",
-    "source": "Lighthouse",
-    "text": "Ethereum's Glamsterdam upgrade is set for mainnet on January 26, 2027, 14:40 UTC, per the Lighthouse v9.0.0 notes",
-    "url": "https://github.com/sigp/lighthouse/releases/tag/v9.0.0"
+    "date": "2026-12-28",
+    "source": "Korea FIU",
+    "text": "South Korea's FIU asked for local access to 9 unregistered crypto businesses to be blocked",
+    "url": "https://www.fsc.go.kr/no010101/88475"
   }
 ]
