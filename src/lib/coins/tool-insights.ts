@@ -80,6 +80,10 @@ export interface DailyStats {
   bigDownDate: string;
   /** Days that moved ≥10% in either direction. */
   daysOver10: number;
+  /** Exchange the closes came from. */
+  source: string;
+  /** Closes N days before `windowEnd`, for the horizons the series is long enough for. */
+  past: { days: number; date: string; price: number }[];
 }
 
 const statsCache = new Map<string, DailyStats | null>();
@@ -132,6 +136,10 @@ export function coinDailyStats(slug: string): DailyStats | null {
         bigUpPct: bigUp * 100, bigUpDate: isoDate(h.start, base + bigUpIdx),
         bigDownPct: bigDown * 100, bigDownDate: isoDate(h.start, base + bigDownIdx),
         daysOver10: over10,
+        source: h.source,
+        past: [30, 90, 180, 365]
+          .filter((d) => d < all.length)
+          .map((d) => ({ days: d, date: isoDate(h.start, all.length - 1 - d), price: all[all.length - 1 - d] })),
       };
     }
   } catch {
@@ -145,6 +153,44 @@ export interface ToolInsight {
   heading: string;
   paragraphs: string[];
   stats: { label: string; value: string }[];
+  /** Source and first/last daily close behind the price figures. */
+  window?: string;
+  scenarios?: ScenarioTable;
+}
+
+/** "Bought N days ago, sold at the last close": real closes, the calculator's own fee maths. */
+export interface ScenarioTable {
+  caption: string;
+  rows: { days: number; boughtOn: string; buy: string; sell: string; result: string; roi: string; up: boolean; href: string }[];
+}
+
+const STAKE = 1000;
+const FEE_PCT = 0.1;
+
+export function profitScenarios(s: DailyStats): ScenarioTable | undefined {
+  if (!s.past.length) return undefined;
+  const fee = FEE_PCT / 100;
+  return {
+    caption: `$1,000 of ${s.symbol} bought N days before ${prettyDate(s.windowEnd)} and sold at that day's close, with a ${FEE_PCT}% fee on each side`,
+    rows: s.past.map((p) => {
+      const amount = Number((STAKE / p.price).toPrecision(6));
+      const cost = amount * p.price;
+      const proceeds = amount * s.lastPrice;
+      const net = proceeds - cost - (cost + proceeds) * fee;
+      const sign = net >= 0 ? "+" : "−";
+      const q = new URLSearchParams({ buyPrice: String(p.price), sellPrice: String(s.lastPrice), amount: String(amount), feePct: String(FEE_PCT) });
+      return {
+        days: p.days,
+        boughtOn: prettyDate(p.date),
+        buy: money(p.price),
+        sell: money(s.lastPrice),
+        result: `${sign}$${Math.abs(net).toLocaleString("en-US", { maximumFractionDigits: 0 })}`,
+        roi: `${sign}${pct(Math.abs((net / cost) * 100))}%`,
+        up: net >= 0,
+        href: `?${q.toString()}`,
+      };
+    }),
+  };
 }
 
 /**
@@ -152,6 +198,19 @@ export interface ToolInsight {
  * the data (a coin with no price history simply keeps its templated body).
  */
 export function toolInsight(coin: Coin, toolSlug: string): ToolInsight | null {
+  const insight = baseInsight(coin, toolSlug);
+  // Market-cap and staking blocks are built from registry facts, not closes.
+  if (!insight || toolSlug === "market-cap-calculator" || toolSlug === "staking-calculator") return insight;
+  const s = coinDailyStats(coin.slug);
+  if (!s) return insight;
+  return {
+    ...insight,
+    window: `Daily closes from ${s.source}, ${prettyDate(s.windowStart)} to ${prettyDate(s.windowEnd)}.`,
+    scenarios: toolSlug === "profit-calculator" ? profitScenarios(s) : undefined,
+  };
+}
+
+function baseInsight(coin: Coin, toolSlug: string): ToolInsight | null {
   const sym = coin.symbol;
   const name = coin.name;
 

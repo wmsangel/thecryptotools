@@ -38,9 +38,50 @@ export function CoinToolInsight({
         </p>
       ))}
 
+      {insight.scenarios && (
+        <div className="mt-6 overflow-x-auto">
+          <table className="w-full text-sm">
+            <caption className="muted mb-3 text-left text-sm">{insight.scenarios.caption}</caption>
+            <thead>
+              <tr className="muted text-left text-xs uppercase tracking-wide">
+                <th className="py-2 pr-3">Bought</th>
+                <th className="py-2 pr-3">Buy → sell</th>
+                <th className="py-2 pr-3">Net</th>
+                <th className="py-2">
+                  <span className="sr-only">Load into the calculator</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {insight.scenarios.rows.map((r) => (
+                <tr key={r.days} className="border-t border-[var(--border)]">
+                  <td className="py-2 pr-3">
+                    {r.days} days before<span className="muted block text-xs">{r.boughtOn}</span>
+                  </td>
+                  <td className="py-2 pr-3">
+                    {r.buy} → {r.sell}
+                  </td>
+                  <td className={`py-2 pr-3 font-bold ${r.up ? "text-emerald-600" : "text-red-600"}`}>
+                    {r.result}
+                    <span className="block text-xs">{r.roi}</span>
+                  </td>
+                  <td className="py-2">
+                    {/* Full page load on purpose: the calculator reads the query string once, on mount. */}
+                    <a href={r.href} rel="nofollow" className="font-semibold underline">
+                      Try it
+                    </a>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+
       <p className="muted mt-4 text-xs">
-        Figures are derived from {coin.symbol}&apos;s own daily closes over the window shown and are
-        bounded by it — not all-time values. Prices move; treat them as context, not a forecast.
+        {insight.window ? `${insight.window} ` : ""}
+        Figures are derived from {coin.symbol}&apos;s own daily closes and are
+        bounded by that window — not all-time values. Prices move; treat them as context, not a forecast.
       </p>
     </section>
   );

@@ -21,10 +21,13 @@ fi
 
 {
     echo "===== $(date '+%Y-%m-%d %H:%M:%S') dca-redeploy start ====="
+    # Дневные цены монет: без этого «последние 12 месяцев» на страницах монет
+    # застывают (27.12 они стояли на 13.09). Сбой источника деплой не отменяет.
+    node scripts/extend-history.mjs || echo "history: не обновилась"
     npm run deploy:pages
     rc=$?
     if [ "$rc" -eq 0 ]; then
-        git add src/lib/dca/snapshot.json 2>/dev/null
+        git add src/lib/dca/snapshot.json public/data/history src/lib/backtest/history-index.ts 2>/dev/null
         if git -c user.name="Igor Zagorodnyi" -c user.email="wmsangel@gmail.com" \
                commit -m "chore(dca): daily snapshot refresh" 2>/dev/null; then
             echo "snapshot: закоммичен свежий фид"
