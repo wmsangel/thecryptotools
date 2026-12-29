@@ -73,7 +73,8 @@ export default function Page() {
           <p className="muted mt-1.5 text-xs leading-relaxed">
             Deadlines are for individuals filing their own return — an accountant usually extends
             them. Each entry links to our full guide for that country, which carries the primary
-            source it was checked against.
+            source it was checked against. The next filing dates with their sources are in one table:{" "}
+            <Link href="/crypto-tax-deadlines" className="underline">crypto tax deadlines 2027</Link>.
           </p>
         </div>
       </header>

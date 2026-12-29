@@ -1,3 +1,4 @@
+import { DEADLINES_CHECKED } from "@/lib/tax-calculator/deadlines";
 import { CHECKED_ON as MACRO_CHECKED_ON } from "@/lib/macro/releases";
 import type { MetadataRoute } from "next";
 import { absoluteUrl } from "@/lib/site";
@@ -151,6 +152,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: absoluteUrl("/crypto-tax-report"), changeFrequency: "weekly", priority: 0.9 },
     // Per-country tax calculator cluster. No honest single date for these, so
     // lastModified is omitted (see the note above) rather than asserting today.
+    { url: absoluteUrl("/crypto-tax-deadlines"), lastModified: new Date(DEADLINES_CHECKED), changeFrequency: "monthly", priority: 0.8 },
     { url: absoluteUrl("/crypto-tax-calculator"), changeFrequency: "monthly", priority: 0.8 },
     ...countryCalculators.map((c) => ({
       url: absoluteUrl(`/crypto-tax-calculator/${c.meta.slug}`),

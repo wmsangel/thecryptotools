@@ -76,7 +76,8 @@ export default function CryptoTaxCalculatorHubPage() {
           Pick your country for a capital gains estimate that applies its real rules — the
           holding-period relief, the allowance or Freigrenze, the inclusion rate and the headline
           rate — not a one-size-fits-all number. Each page links through to a full {TAX_YEAR} report
-          from your exchange CSV.
+          from your exchange CSV. Filing dates are on{" "}
+          <Link href="/crypto-tax-deadlines" className="underline">crypto tax deadlines 2027</Link>.
         </p>
       </header>
 
