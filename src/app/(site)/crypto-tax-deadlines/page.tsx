@@ -51,9 +51,9 @@ export default function CryptoTaxDeadlinesPage() {
         </p>
       </header>
 
-      <div className="mt-8 overflow-x-auto rounded-2xl border border-[var(--border)]">
-        <table className="w-full min-w-[640px] text-left text-sm">
-          <thead className="bg-[var(--bg-subtle)]">
+      <div className="mt-8 rounded-2xl border border-[var(--border)]">
+        <table className="block w-full text-left text-sm md:table">
+          <thead className="hidden bg-[var(--bg-subtle)] md:table-header-group">
             <tr>
               <th className="px-4 py-3">Deadline</th>
               <th className="px-4 py-3">Country</th>
@@ -62,22 +62,22 @@ export default function CryptoTaxDeadlinesPage() {
               <th className="px-4 py-3">Source</th>
             </tr>
           </thead>
-          <tbody>
+          <tbody className="block md:table-row-group">
             {taxDeadlines.map((d) => (
-              <tr key={`${d.slug}-${d.date}`} className="border-t border-[var(--border)] align-top">
-                <td className="whitespace-nowrap px-4 py-3 font-semibold">
+              <tr key={`${d.slug}-${d.date}`} className="block border-t border-[var(--border)] py-2 align-top first:border-t-0 md:table-row md:py-0 md:first:border-t">
+                <td className="block px-4 py-1 text-base font-semibold md:table-cell md:whitespace-nowrap md:py-3 md:text-sm">
                   {longDate(d.date)}
                   <span className="muted block text-xs font-normal">{d.basis === "published" ? "date published" : "from the standing rule"}</span>
                 </td>
-                <td className="whitespace-nowrap px-4 py-3">
+                <td className="block px-4 py-1 md:table-cell md:whitespace-nowrap md:py-3">
                   <Link href={`/crypto-tax-calculator/${d.slug}`} className="underline">{d.flag} {d.country}</Link>
                 </td>
-                <td className="px-4 py-3">
+                <td className="block px-4 py-1 md:table-cell md:py-3">
                   {d.what}
                   <span className="muted block text-xs leading-relaxed">{d.note}</span>
                 </td>
-                <td className="px-4 py-3">{d.taxYear}</td>
-                <td className="px-4 py-3">
+                <td className="block px-4 py-1 md:table-cell md:py-3">{d.taxYear}</td>
+                <td className="block px-4 py-1 md:table-cell md:py-3">
                   <a href={d.source.url} target="_blank" rel="noopener noreferrer" className="underline">{d.source.label}</a>
                 </td>
               </tr>
