@@ -92,6 +92,10 @@ export default function HomePage() {
           <Link href="/crypto-stories" className="font-semibold text-brand-ink hover:underline">
             ☀️ Crypto today in stories: prices, macro and movers →
           </Link>
+          <span className="muted mx-2" aria-hidden>·</span>
+          <Link href="/crypto-heatmap" className="font-semibold text-brand-ink hover:underline">
+            🟩 Crypto heatmap →
+          </Link>
         </p>
 
         {/* Returning visitors land straight on what they used last; renders
