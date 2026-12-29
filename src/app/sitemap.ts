@@ -152,6 +152,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: absoluteUrl("/crypto-tax-report"), changeFrequency: "weekly", priority: 0.9 },
     // Per-country tax calculator cluster. No honest single date for these, so
     // lastModified is omitted (see the note above) rather than asserting today.
+    { url: absoluteUrl("/crypto-stories"), lastModified: new Date("2026-12-29"), changeFrequency: "daily", priority: 0.7 },
     { url: absoluteUrl("/crypto-tax-deadlines"), lastModified: new Date(DEADLINES_CHECKED), changeFrequency: "monthly", priority: 0.8 },
     { url: absoluteUrl("/crypto-tax-calculator"), changeFrequency: "monthly", priority: 0.8 },
     ...countryCalculators.map((c) => ({

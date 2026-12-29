@@ -88,6 +88,11 @@ export default function HomePage() {
       <div className="mx-auto max-w-content px-4">
         {/* ---------- SPOTLIGHT: one of our own pages, rotating weekly ---------- */}
         <Spotlight className="mt-8" />
+        <p className="mt-4 text-center text-sm">
+          <Link href="/crypto-stories" className="font-semibold text-brand-ink hover:underline">
+            ☀️ Crypto today in stories: prices, macro and movers →
+          </Link>
+        </p>
 
         {/* Returning visitors land straight on what they used last; renders
             nothing at all for a first-time visitor. */}
