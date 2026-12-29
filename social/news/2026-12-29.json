@@ -1,20 +1,20 @@
 [
   {
-    "date": "2026-12-28",
-    "source": "Strategy 8-K",
-    "text": "Strategy bought no bitcoin on December 21-27; it holds 855,000 BTC and repurchased $242.6 million of STRC preferred stock",
-    "url": "https://www.sec.gov/Archives/edgar/data/0001050446/000119312526509243/mstr-20261228.htm"
+    "date": "2026-12-29",
+    "source": "Ethereum Foundation",
+    "text": "Ethereum will pause automatic attester slashings on January 7, 2027; node and validator operators must update before then",
+    "url": "https://blog.ethereum.org/en/2026/12/29/cl-upgrade-jan727"
   },
   {
     "date": "2026-12-29",
-    "source": "FSC Korea",
-    "text": "South Korea plans to let financial firms test blockchain services in its sandbox from January 2027; stablecoin services are excluded",
-    "url": "https://www.fsc.go.kr/eng/pr010101/88483"
+    "source": "FHFA",
+    "text": "US house prices fell 0.6% in October from September and were up 1.5% from a year earlier",
+    "url": "https://www.fhfa.gov/news/news-release/fhfa-house-price-index-down-0.6-percent-in-october-up-1.5-percent-from-last-year"
   },
   {
-    "date": "2026-12-28",
-    "source": "Prysm",
-    "text": "Ethereum client Prysm v7.5.0 is mandatory for mainnet nodes and validators; update before January 7, 2027",
-    "url": "https://github.com/OffchainLabs/prysm/releases/tag/v7.5.0"
+    "date": "2026-12-29",
+    "source": "Bitcoin Core",
+    "text": "Bitcoin Core 32.2 is out with bug fixes, performance improvements and updated translations",
+    "url": "https://github.com/bitcoin/bitcoin/releases/tag/v32.2"
   }
 ]
