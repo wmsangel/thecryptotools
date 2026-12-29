@@ -1,22 +1,6 @@
 {
-  "checkedOn": "2026-12-28",
+  "checkedOn": "2026-12-29",
   "events": [
-    {
-      "date": "2026-12-28",
-      "time": "8:50 JST",
-      "name": "BoJ Summary of Opinions, Dec",
-      "source": "Bank of Japan",
-      "url": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm",
-      "minor": true
-    },
-    {
-      "date": "2026-12-28",
-      "time": "9:30 CT",
-      "name": "Texas manufacturing survey",
-      "source": "Dallas Fed",
-      "url": "https://www.dallasfed.org/research/surveys/tmos",
-      "minor": true
-    },
     {
       "date": "2026-12-29",
       "time": "",
