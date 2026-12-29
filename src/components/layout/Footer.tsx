@@ -116,7 +116,10 @@ export function Footer() {
             <Link href="/disclaimer" className="hover:text-brand-ink underline">
               read the risk disclaimer
             </Link>
-            .
+            .{" "}
+            <Link href="/imprint" className="hover:text-brand-ink underline">
+              Imprint
+            </Link>
           </p>
         </div>
       </div>
