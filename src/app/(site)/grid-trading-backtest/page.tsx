@@ -19,6 +19,10 @@ const FAQ = [
     a: "It replays a spot grid bot against real daily closing prices: it places your grid between the lower and upper price, buys as price falls to each line and sells one line up, and tracks what the pot would have been worth day by day. It then compares that against simply buying and holding the same money over the same period — the only benchmark that tells you whether the grid was worth running.",
   },
   {
+    q: "Are unsold coins counted in the result?",
+    a: "Yes. The headline is total capital: the cash left plus the coins still held, valued at the last daily close. The profit banked from completed trades is shown separately, because on its own it can look positive while the unsold coins are worth far less than they cost. The result also shows the most money that was tied up in coins at once and the deepest fall of total capital next to the same figure for buy and hold.",
+  },
+  {
     q: "Why does holding sometimes beat the grid?",
     a: "A grid earns from price oscillating inside a fixed range. In a straight rally it sells its coins off into the rise and then sits in cash while price keeps climbing, so it captures far less than holding. Grids tend to win in choppy, sideways markets and lose in strong trends — the backtest lets you see which one each period actually was.",
   },
@@ -156,6 +160,7 @@ export default function GridBacktestPage() {
         <ul className="mt-4 space-y-2">
           {[
             { href: "/tools/grid-calculator", label: "Grid trading calculator — plan the exact spacing and profit per grid" },
+            { href: "/tools/trade-cost-calculator", label: "What a trade really costs — fees, spread and slippage in one number" },
             { href: "/tools/dca-bot-calculator", label: "DCA bot calculator — model a base order plus a safety-order ladder" },
             { href: "/investment-calculator", label: "Investment calculator — backtest a lump sum or regular buy instead" },
             { href: "/guides/best-crypto-grid-trading-bots", label: "Best crypto grid trading bots — where to run one" },

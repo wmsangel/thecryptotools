@@ -66,10 +66,17 @@ export interface GridBacktestResult {
   buyCount: number;
   /** Market value of coin still held at the end (open position). */
   openPositionValue: number;
+  /** What that unsold coin cost, fees included. */
+  openPositionCost: number;
+  /** Cash not tied up in coin at the end. */
+  cashLeft: number;
+  /** The most money that sat in coin at any one close. */
+  maxDeployed: { value: number; pct: number; date: string };
 
   /** Buying and holding the same money at the start, one fee paid. */
   holdValue: number;
   holdRoi: number;
+  holdDrawdown: { from: string; to: string; pct: number };
   /** finalValue / holdValue − 1, as a percentage. Positive = grid won. */
   vsHoldPct: number;
 
@@ -188,6 +195,10 @@ export function runGridBacktest(history: PriceHistory, input: GridBacktestInput)
   let minPrice = firstPrice;
   let maxPrice = firstPrice;
   let lastPrice = firstPrice;
+  const rungsHeld = () => inventory.filter((u) => u > 0).length;
+  // The opening buys count: they are tied up before the first close is processed.
+  let maxRungs = rungsHeld();
+  let maxRungsDate = toIso(firstMs);
 
   for (let ms = firstMs; ms <= toMs; ms += DAY) {
     const price = priceOn(history, ms);
@@ -211,6 +222,11 @@ export function runGridBacktest(history: PriceHistory, input: GridBacktestInput)
         cash -= cashPerRung;
         buyCount++;
       }
+    }
+
+    if (rungsHeld() > maxRungs) {
+      maxRungs = rungsHeld();
+      maxRungsDate = toIso(ms);
     }
 
     prev = price;
@@ -254,9 +270,13 @@ export function runGridBacktest(history: PriceHistory, input: GridBacktestInput)
     completedTrades,
     buyCount,
     openPositionValue,
+    openPositionCost: rungsHeld() * cashPerRung,
+    cashLeft: cash,
+    maxDeployed: { value: maxRungs * cashPerRung, pct: (maxRungs / rungs) * 100, date: maxRungsDate },
 
     holdValue,
     holdRoi: ((holdValue - input.investment) / input.investment) * 100,
+    holdDrawdown: maxDrawdown(series.map((p) => ({ ...p, value: holdUnits * (priceOn(history, parseDay(p.date)) as number) }))),
     vsHoldPct: holdValue > 0 ? (finalValue / holdValue - 1) * 100 : 0,
 
     daysTotal: series.length,

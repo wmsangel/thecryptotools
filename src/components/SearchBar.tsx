@@ -67,7 +67,7 @@ export function SearchBar({ items }: { items: SearchItem[] }) {
       <input
         type="search"
         value={query}
-        placeholder="Search 100+ tools…"
+        placeholder="Search tools…"
         onChange={(e) => {
           setQuery(e.target.value);
           setOpen(true);

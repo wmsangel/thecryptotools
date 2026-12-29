@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { parseDay, toIso } from "@/lib/backtest/engine";
 import { runGridBacktest, type GridBacktestInput } from "@/lib/backtest/grid-engine";
@@ -84,7 +84,13 @@ export function GridBacktestApp({ coins }: { coins: CoinOption[] }) {
   );
 
   useEffect(() => {
-    if (!result) return;
+    track("tool_used", { action: "view", tool_slug: "grid-trading-backtest" });
+  }, []);
+
+  // A run counts only once the visitor has changed something: the default result is not a use.
+  const touched = useRef(false);
+  useEffect(() => {
+    if (!result || !touched.current) return;
     const t = setTimeout(() => {
       track("grid_backtest_run", {
         coin: result.history.symbol,
@@ -105,7 +111,14 @@ export function GridBacktestApp({ coins }: { coins: CoinOption[] }) {
     <div className="mt-8">
       <div className="grid gap-6 lg:grid-cols-[minmax(0,340px)_minmax(0,1fr)] lg:gap-8">
         {/* Controls */}
-        <form className="card h-max p-6" onSubmit={(e) => e.preventDefault()}>
+        <form
+          className="card h-max p-6"
+          onSubmit={(e) => e.preventDefault()}
+          onInputCapture={() => (touched.current = true)}
+          onClickCapture={(e) => {
+            if ((e.target as HTMLElement).closest("button")) touched.current = true;
+          }}
+        >
           <h2 className="eyebrow mb-5">The grid</h2>
 
           <label className="mb-5 block">
@@ -267,7 +280,8 @@ export function GridBacktestApp({ coins }: { coins: CoinOption[] }) {
                 </h2>
               </div>
 
-              <div className="mt-5 text-4xl font-extrabold leading-tight text-gradient break-words sm:text-5xl">
+              <p className="mt-5 text-sm font-semibold">Total capital on {result.actualTo}: cash plus unsold coins</p>
+              <div className="mt-1 text-4xl font-extrabold leading-tight text-gradient break-words sm:text-5xl">
                 {money(result.finalValue)}
               </div>
               <p className="mt-2 text-sm muted">
@@ -320,10 +334,21 @@ export function GridBacktestApp({ coins }: { coins: CoinOption[] }) {
               <GrowthChart series={result.series} />
 
               <dl className="mt-6 divide-y divide-[var(--border)]">
-                <Row label="Profit banked from grid trades" value={money(result.realizedProfit)} hint={`${result.completedTrades.toLocaleString("en-US")} completed buy→sell cycles`} emphasis />
-                <Row label="Open position still held" value={money(result.openPositionValue)} hint="coin bought but not yet sold at a higher line" />
+                <Row label="Cash at the end" value={money(result.cashLeft)} />
+                <Row
+                  label="Unsold coins at the end"
+                  value={money(result.openPositionValue)}
+                  hint={result.openPositionCost > 0 ? `bought for ${money(result.openPositionCost)}, not yet sold at a higher line` : "every bought rung has been sold"}
+                />
+                <Row label="Profit banked from grid trades" value={money(result.realizedProfit)} hint={`${result.completedTrades.toLocaleString("en-US")} completed buy→sell cycles, not counting unsold coins`} />
+                <Row
+                  label="Most capital tied up in coins"
+                  value={money(result.maxDeployed.value)}
+                  hint={`${fmtPct(result.maxDeployed.pct)} of the investment, first reached ${result.maxDeployed.date}`}
+                />
                 <Row label="Time price stayed in range" value={fmtPct(result.inRangePct)} hint={`${result.daysInRange.toLocaleString("en-US")} of ${result.daysTotal.toLocaleString("en-US")} days`} />
-                <Row label="Deepest fall along the way" value={`−${fmtPct(result.worstDrawdown.pct)}`} hint={`${result.worstDrawdown.from} → ${result.worstDrawdown.to}`} />
+                <Row label="Deepest fall of total capital" value={`−${fmtPct(result.worstDrawdown.pct)}`} hint={`${result.worstDrawdown.from} → ${result.worstDrawdown.to}`} />
+                <Row label="Same, if simply held" value={`−${fmtPct(result.holdDrawdown.pct)}`} hint={`${result.holdDrawdown.from} → ${result.holdDrawdown.to}`} />
                 <Row label={`Price on ${result.actualTo}`} value={money(result.lastPrice)} hint={`started at ${money(result.firstPrice)}`} />
               </dl>
 

@@ -65,6 +65,7 @@ import cagrCalculator from "./configs/cagr-calculator";
 import lossRecoveryCalculator from "./configs/loss-recovery-calculator";
 import cryptoArbitrageCalculator from "./configs/crypto-arbitrage-calculator";
 import tradingFeeCalculator from "./configs/trading-fee-calculator";
+import tradeCostCalculator from "./configs/trade-cost-calculator";
 import hashrateConverter from "./configs/hashrate-converter";
 import tokenVestingDilutionCalculator from "./configs/token-vesting-dilution-calculator";
 import cryptoSavingsGoalCalculator from "./configs/crypto-savings-goal-calculator";
@@ -143,6 +144,7 @@ const builtinTools: ToolConfig[] = [
   lossRecoveryCalculator,
   cryptoArbitrageCalculator,
   tradingFeeCalculator,
+  tradeCostCalculator,
   hashrateConverter,
   tokenVestingDilutionCalculator,
   cryptoSavingsGoalCalculator,

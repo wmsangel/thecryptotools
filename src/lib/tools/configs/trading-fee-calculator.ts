@@ -38,7 +38,7 @@ const tool: ToolConfig = {
   ],
   resultLabel: "Total fees paid",
   precision: 2,
-  relatedSlugs: ["profit-calculator", "break-even-calculator", "crypto-arbitrage-calculator"],
+  relatedSlugs: ["trade-cost-calculator", "profit-calculator", "break-even-calculator", "crypto-arbitrage-calculator"],
   compute: (i) => {
     const size = Number(i.size);
     const fee = Number(i.fee) / 100;

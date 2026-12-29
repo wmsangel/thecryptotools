@@ -1,3 +1,4 @@
+import { tools } from "@/lib/tools/registry";
 import { clampDescription } from "@/lib/meta-description";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -115,7 +116,7 @@ export default function GlossaryPage() {
         <section className="mt-14 max-w-3xl">
           <h2 className="text-2xl font-bold">Put the terms to work</h2>
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
-            <Related href="/tools" title="All calculators" desc="69+ free crypto tools, no signup." />
+            <Related href="/tools" title="All calculators" desc={`${tools.length} free crypto tools, no signup.`} />
             <Related href="/guides" title="All guides" desc="Plain-English deep dives on every topic here." />
             <Related href="/fear-and-greed-index" title="Fear & Greed Index" desc="Today's market sentiment, 0–100." />
             <Related href="/dca" title="Live DCA strategy lab" desc="See strategies run on the real market." />
