@@ -399,7 +399,9 @@ def reel(data, blocks, path):
     for p in range(count):
         group = [b for b in blocks if b[0] == p]
         h = sum(b[2].height + 36 for b in group if b[3] != "btc") - 36
-        pages.append(layout(group, 420 + max(0, (1120 - h) // 3), 36))
+        # Лента Instagram режет 9:16 до 4:5: видно y 285–1635, держим смысловое в 300–1620
+        pages.append(layout(group, 500 + max(0, (1040 - h) // 3), 36))
+        assert 500 + h <= 1550, f"страница {p}: блоки ({h}px) не помещаются в зону 4:5"
     cta1 = m.text(["Free tools and the", "full macro calendar"], "Bold", 78, m.TEXT, center=True)
     button = m.layer(BW, 130)
     bd = ImageDraw.Draw(button)
@@ -421,7 +423,7 @@ def reel(data, blocks, path):
     for n in range(frames):
         s = n / m.FPS
         fr = bg.draw(s)
-        m.paste(fr, hdr, 80, 220)
+        m.paste(fr, hdr, 80, 320)
         for p, (a, b) in enumerate(spans):
             if not a <= s < b:
                 continue
@@ -445,8 +447,8 @@ def reel(data, blocks, path):
             m.paste(fr, bio, 0, 1100, m.ease((k - 0.7) / 0.4))
         m.paste(fr, ftr, 0, 1560)
         d = ImageDraw.Draw(fr)
-        d.rounded_rectangle([80, 1650, 1000, 1656], radius=3, fill=m.BORDER)
-        d.rounded_rectangle([80, 1650, 80 + 920 * (n + 1) / frames, 1656], radius=3, fill=m.TEAL)
+        d.rounded_rectangle([80, 1622, 1000, 1628], radius=3, fill=m.BORDER)
+        d.rounded_rectangle([80, 1622, 80 + 920 * (n + 1) / frames, 1628], radius=3, fill=m.TEAL)
         enc.stdin.write(fr.convert("RGB").tobytes())
     enc.stdin.close()
     if enc.wait():

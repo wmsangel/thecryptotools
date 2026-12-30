@@ -131,10 +131,10 @@ class Reel:
                     continue
                 m.paste(fr, img, x, y, a, sc)
         if self.footer is not None:
-            m.paste(fr, self.footer, 0, 1560)
+            m.paste(fr, self.footer, 0, 1540)
         d = ImageDraw.Draw(fr)
-        d.rounded_rectangle([80, 1650, 1000, 1656], radius=3, fill=m.BORDER)
-        d.rounded_rectangle([80, 1650, 80 + 920 * min(1.0, t / self.total), 1656], radius=3, fill=m.TEAL)
+        d.rounded_rectangle([80, 1622, 1000, 1628], radius=3, fill=m.BORDER)
+        d.rounded_rectangle([80, 1622, 80 + 920 * min(1.0, t / self.total), 1628], radius=3, fill=m.TEAL)
         return fr
 
     def render(self, path):
