@@ -8,6 +8,8 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { AdSlot } from "@/components/ads/AdSlot";
 import { renderInline } from "@/components/RichText";
+import { FaqSection } from "@/components/FaqSection";
+import { longDate } from "@/lib/events/format";
 import { glossaryTerms, GLOSSARY_CATEGORIES } from "@/lib/glossary/terms";
 
 export const dynamicParams = false;
@@ -73,6 +75,9 @@ export default function GlossaryTermPage({ params }: { params: { slug: string } 
         url: absoluteUrl("/glossary"),
       },
     },
+    ...(t.faq
+      ? [{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: t.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }]
+      : []),
   ];
 
   return (
@@ -100,6 +105,34 @@ export default function GlossaryTermPage({ params }: { params: { slug: string } 
         </header>
 
         <div className="mt-6 leading-relaxed text-[var(--text)]/90">{renderInline(t.body)}</div>
+
+        {t.sections?.map((s) => (
+          <section key={s.h2} className="mt-8">
+            <h2 className="text-2xl font-bold tracking-tight">{s.h2}</h2>
+            {s.paragraphs.map((p) => (
+              <p key={p} className="mt-3 leading-relaxed">{renderInline(p)}</p>
+            ))}
+            {s.table && (
+              <table className="mt-4 w-full text-left text-sm tabular-nums">
+                <thead>
+                  <tr className="border-b border-[var(--border)]">
+                    {s.table.head.map((h) => <th key={h} className="py-2 pr-3">{h}</th>)}
+                  </tr>
+                </thead>
+                <tbody>
+                  {s.table.rows.map((r) => (
+                    <tr key={r[0]} className="border-b border-[var(--border)]">
+                      {r.map((c, i) => <td key={i} className="py-2 pr-3">{c}</td>)}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+          </section>
+        ))}
+
+        {t.faq && <FaqSection faq={t.faq} />}
+        {t.updatedAt && <p className="muted mt-4 text-xs">Updated {longDate(t.updatedAt)}</p>}
 
         {t.links && t.links.length > 0 && (
           <section className="mt-8">

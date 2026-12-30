@@ -30,6 +30,11 @@ export interface GlossaryTerm {
   short: string;
   body: string;
   links?: GlossaryLink[];
+  /** Long form for terms that have one: sections with a worked example, then FAQ. */
+  sections?: { h2: string; paragraphs: string[]; table?: { head: string[]; rows: string[][] } }[];
+  faq?: { q: string; a: string }[];
+  /** ISO date of the last substantive edit, printed on the page. */
+  updatedAt?: string;
 }
 
 export const GLOSSARY_CATEGORIES: { id: GlossaryCategory; title: string; blurb: string }[] = [
@@ -318,7 +323,44 @@ export const glossaryTerms: GlossaryTerm[] = [
     category: "trading",
     short: "The gap between the price you expect and the price your order actually fills at.",
     body: "Slippage happens when the market moves before your order fills, or the order book is too thin to fill it all at one price, so part fills worse. Market orders on low-liquidity pairs slip the most; a limit order caps the price you'll accept but may not fully fill.",
-    links: [{ label: "Order types explained", href: "/guides/crypto-order-types-explained" }, { label: "Trading fee calculator", href: "/tools/trading-fee-calculator" }],
+    links: [{ label: "Trade cost calculator", href: "/tools/trade-cost-calculator" }, { label: "Order types explained", href: "/guides/crypto-order-types-explained" }, { label: "Order book", href: "/glossary/order-book" }],
+    updatedAt: "2026-12-30",
+    sections: [
+      {
+        h2: "Slippage formula",
+        paragraphs: [
+          "For a buy: (average fill price − expected price) ÷ expected price × 100. For a sell, swap the two prices, so that a worse fill is a positive number in both cases. The expected price is the best quote on screen when you sent the order.",
+        ],
+      },
+      {
+        h2: "Worked example: a market buy that walks the book",
+        paragraphs: [
+          "Round numbers chosen to show the arithmetic, not a real market. You want to buy 2 units. The best ask is $100.00, but only 0.5 units are offered there, so the order takes the next levels too.",
+        ],
+        table: {
+          head: ["Price level", "Units filled", "Cost"],
+          rows: [["$100.00", "0.5", "$50.00"], ["$100.20", "0.5", "$50.10"], ["$100.50", "1.0", "$100.50"], ["Total", "2.0", "$200.60"]],
+        },
+      },
+      {
+        h2: "What the example costs",
+        paragraphs: [
+          "The average fill is $200.60 ÷ 2 = $100.30, so slippage is $0.30 per unit, or 0.30%: $0.60 more than the screen price suggested. Selling back through a similar book loses about as much again, before any exchange fee.",
+          "Put your own figures into the [trade cost calculator](/tools/trade-cost-calculator) to see slippage next to fees and spread.",
+        ],
+      },
+      {
+        h2: "How to reduce slippage",
+        paragraphs: [
+          "Use a limit order when the price matters more than being filled. Check the depth of the [order book](/glossary/order-book) against your order size, split a large order into parts, and prefer the more liquid pair or venue. On a decentralised exchange, set a slippage tolerance: the trade reverts if the price moves past it.",
+        ],
+      },
+    ],
+    faq: [
+      { q: "Can slippage be positive?", a: "Yes. If the price moves in your favour between sending and filling, the average fill is better than expected and the formula gives a negative cost." },
+      { q: "Is slippage the same as the spread?", a: "No. The spread is the gap between the best bid and best ask before you trade. Slippage is how far your own fill lands from the price you expected." },
+      { q: "Do limit orders have slippage?", a: "A limit order never fills at a worse price than its limit. The risk moves to not being filled, or being filled only in part." },
+    ],
   },
   {
     slug: "order-book",

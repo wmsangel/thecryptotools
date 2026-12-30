@@ -242,6 +242,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // the /glossary hub carries the freshness signal.
   const glossaryRoutes: MetadataRoute.Sitemap = glossaryTerms.map((t) => ({
     url: absoluteUrl(`/glossary/${t.slug}`),
+    ...(t.updatedAt ? { lastModified: new Date(t.updatedAt) } : {}),
     changeFrequency: "monthly",
     priority: 0.6,
   }));
