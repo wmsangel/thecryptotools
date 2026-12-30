@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "../globals.css";
+import { ChunkGuardScript } from "@/components/ChunkGuardScript";
 import { EmbedThemeScript } from "@/components/embed/EmbedThemeScript";
 
 /**
@@ -45,6 +46,7 @@ export default function EmbedLayout({ children }: { children: React.ReactNode })
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        <ChunkGuardScript />
         <EmbedThemeScript />
       </head>
       {/* No min-h-screen: the widget should be exactly as tall as its content,

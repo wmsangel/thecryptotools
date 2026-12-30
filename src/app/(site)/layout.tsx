@@ -4,6 +4,7 @@ import { buildBaseMetadata, websiteJsonLd, organizationJsonLd } from "@/lib/seo"
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { PriceTicker } from "@/components/PriceTicker";
+import { ChunkGuardScript } from "@/components/ChunkGuardScript";
 import { ThemeScript } from "@/components/ThemeScript";
 import { site } from "@/lib/site";
 import { ConsentModeScript } from "@/components/ConsentModeScript";
@@ -42,6 +43,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="dns-prefetch" href="https://api.binance.com" />
         <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+        <ChunkGuardScript />
         <ThemeScript />
         {site.adsenseClient ? (
           <meta name="google-adsense-account" content={site.adsenseClient} />
