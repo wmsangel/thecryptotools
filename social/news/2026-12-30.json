@@ -1,20 +1,20 @@
 [
   {
     "date": "2026-12-29",
-    "source": "Metaplanet",
-    "text": "Japan's Metaplanet plans a credit card that pays rewards in bitcoin; issuer is Nudge, reward rate not yet announced",
-    "url": "https://www.metaplanet.jp/disclosure-pdf/140120261229504908.pdf"
+    "source": "21shares",
+    "text": "21shares will close three US crypto ETFs: TETH, TSOL and TDOG; last trading day is expected to be January 28, 2027",
+    "url": "https://www.globenewswire.com/news-release/2026/12/29/3428234/0/en/21shares-announces-closure-and-liquidation-of-three-u-s-etfs.html"
   },
   {
-    "date": "2026-12-29",
-    "source": "Dallas Fed",
-    "text": "Texas service sector revenue index slipped 2 points to 3.0 in December; employment index rose 8 points to 8.4",
-    "url": "https://www.dallasfed.org/research/surveys/tssos/2026/2612"
+    "date": "2026-12-30",
+    "source": "MNI",
+    "text": "Chicago Business Barometer fell 3.5 points to 53.9 in December, the lowest since August but still above 50",
+    "url": "https://www.mnimarkets.com/articles/chicago-business-barometertm-softened-to-539-in-december-1798641900391"
   },
   {
-    "date": "2026-12-28",
-    "source": "NBS China",
-    "text": "Profits of China's large industrial firms rose 14.8% in January-November from a year earlier",
-    "url": "https://www.stats.gov.cn/english/PressRelease/202612/t20261228_1966178.html"
+    "date": "2026-12-30",
+    "source": "EIA",
+    "text": "US commercial crude stocks rose by 5.0 million barrels to 428.3 million in the week to December 25",
+    "url": "https://www.eia.gov/petroleum/supply/weekly/"
   }
 ]
