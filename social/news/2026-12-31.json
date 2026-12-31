@@ -1,20 +1,20 @@
 [
   {
+    "date": "2026-12-31",
+    "source": "Ethereum",
+    "text": "Ethereum's Hegotá upgrade, expected in 2027, will stop new validators with old 0x00 credentials; ETH in such deposits would be lost",
+    "url": "https://blog.ethereum.org/en/2026/12/31/disallow-new-0x00-validators"
+  },
+  {
     "date": "2026-12-30",
     "source": "Federal Reserve",
     "text": "Fed minutes: almost all participants saw further rate increases as likely appropriate if the economy follows their baseline outlook",
     "url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20261209.htm"
   },
   {
-    "date": "2026-12-30",
-    "source": "FinCEN",
-    "text": "US order barring certain transfers of funds involving crypto exchange MEXC now takes effect on February 8, 2027, not January 9",
-    "url": "https://www.fincen.gov/news/news-releases/fincen-extends-effective-date-9714-order-prohibiting-certain-transmittals-funds-involving-mexc-global"
-  },
-  {
     "date": "2026-12-31",
-    "source": "NBS China",
-    "text": "China's official manufacturing PMI edged up to 49.5 in December from 49.4, still below the 50 mark",
-    "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261231_1966220.html"
+    "source": "EIA",
+    "text": "US natural gas in storage fell by 79 Bcf to 3,576 Bcf in the week to December 25, still 260 Bcf above the five-year average",
+    "url": "https://ir.eia.gov/ngs/ngs.html"
   }
 ]
