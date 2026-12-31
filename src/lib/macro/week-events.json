@@ -1,21 +1,6 @@
 {
-  "checkedOn": "2026-12-30",
+  "checkedOn": "2026-12-31",
   "events": [
-    {
-      "date": "2026-12-30",
-      "time": "14:00 ET",
-      "name": "FOMC minutes, December meeting",
-      "source": "Federal Reserve",
-      "url": "https://www.federalreserve.gov/newsevents/calendar.htm"
-    },
-    {
-      "date": "2026-12-30",
-      "time": "10:30 ET",
-      "name": "US weekly petroleum status report",
-      "source": "EIA",
-      "url": "https://www.eia.gov/petroleum/supply/weekly/schedule.php",
-      "minor": true
-    },
     {
       "date": "2026-12-31",
       "time": "14:00 ET",
@@ -46,6 +31,13 @@
       "source": "EIA",
       "url": "https://www.eia.gov/petroleum/supply/weekly/schedule.php",
       "minor": true
+    },
+    {
+      "date": "2027-01-07",
+      "time": "10:00 ET",
+      "name": "ISM services PMI, December",
+      "source": "ISM",
+      "url": "https://www.ismworld.org/supply-management-news-and-reports/reports/rob-report-calendar/"
     }
   ]
 }
