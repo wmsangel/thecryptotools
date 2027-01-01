@@ -1,0 +1,20 @@
+[
+  {
+    "date": "2027-01-01",
+    "source": "MOTIR Korea",
+    "text": "South Korea's exports reached a record $141.3 billion in December, up 103.3% from a year earlier; chip exports rose 258%",
+    "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172611/view"
+  },
+  {
+    "date": "2026-12-31",
+    "source": "Freddie Mac",
+    "text": "The average US 30-year mortgage rate ended the year at 7.25%, up from 7.21% a week earlier and 6.15% a year ago",
+    "url": "https://www.freddiemac.com/pmms"
+  },
+  {
+    "date": "2026-12-29",
+    "source": "Prysm",
+    "text": "Prysm 7.5.0, an Ethereum client, is a mandatory update before January 7; it also schedules the Glamsterdam upgrade for January 26",
+    "url": "https://github.com/OffchainLabs/prysm/releases/tag/v7.5.0"
+  }
+]
