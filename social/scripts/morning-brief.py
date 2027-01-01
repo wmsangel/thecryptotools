@@ -78,9 +78,18 @@ def c_fng():
 
 
 def c_us10y():
-    url = ("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/"
-           f"{DAY.year}/all?type=daily_treasury_yield_curve&field_tdr_date_value={DAY.year}&page&_format=csv")
-    rows = list(csv.DictReader(io.StringIO(get(url))))
+    def year(y):
+        url = ("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/"
+               f"{y}/all?type=daily_treasury_yield_curve&field_tdr_date_value={y}&page&_format=csv")
+        return [r for r in csv.DictReader(io.StringIO(get(url))) if r.get("Date") and r.get("10 Yr")]
+
+    # The file is per year: in the first days of January the last two readings are in the previous one.
+    rows = year(DAY.year) if DAY > date(DAY.year, 1, 10) else []
+    if len(rows) < 2:
+        try:
+            rows = year(DAY.year) + year(DAY.year - 1)
+        except Exception:
+            rows = year(DAY.year - 1)
     d = lambda r: datetime.strptime(r["Date"], "%m/%d/%Y").date()
     rows.sort(key=d, reverse=True)
     fresh(d(rows[0]))
