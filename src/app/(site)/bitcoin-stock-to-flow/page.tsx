@@ -6,6 +6,7 @@ import { ogImage, datasetJsonLd } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { AdSlot } from "@/components/ads/AdSlot";
+import { CommodityRadarCTA } from "@/components/CommodityRadarCTA";
 import { FaqSection } from "@/components/FaqSection";
 import { getStockToFlowStudy, type S2FStudy } from "@/lib/research/btc-stock-to-flow";
 
@@ -114,6 +115,8 @@ export default function StockToFlowPage() {
           </div>
           <p className="mt-3 text-xs muted">Daily closes {study.start} → {study.end}. Log-log fit r² = {study.r2.toFixed(2)}. Supply modelled from the halving schedule.</p>
         </div>
+
+        <CommodityRadarCTA placement="s2f-cost" />
 
         <AdSlot slot="s2f-mid" className="mt-12" />
 

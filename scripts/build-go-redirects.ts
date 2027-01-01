@@ -38,7 +38,7 @@ function netOf(url: string): "indoleads" | "admitad" | "direct" {
   // The owner's own Indoleads click-tracker domains (sub-id parameter: p1).
   if (["o10o.xyz", "i05o.xyz", "gettracker.net"].includes(host)) return "indoleads";
   // Admitad tracking domains (sub-id parameter: subid).
-  if (["ntzgd.com", "xcdus.com", "qbzdl.com"].includes(host)) return "admitad";
+  if (["ntzgd.com", "xcdus.com", "qbzdl.com", "qwpeg.com"].includes(host)) return "admitad";
   return "direct"; // exchange / brand programs with a fixed referral code, no sub-id
 }
 
@@ -48,6 +48,9 @@ const EXTRA: Record<string, string> = {
   ishosting: "https://xcdus.com/g/t7pdcms1vhff871df07df6378a678b/",
   protonvpn: "https://ntzgd.com/g/px9exodsjkff871df07d08612d8f27/",
   expressvpn: "https://gettracker.net/6ac88e36883aa",
+  // Deeplink to the bitcoin chart with production costs.
+  "commodity-radar":
+    "https://qwpeg.com/g/jjqctuauqkff871df07d44d02c2b6d/?ulp=https%3A%2F%2Fwww.commodity-radar.com%2Fen%2Fbitcoin",
 };
 
 type Entry = { u?: string; n: string };

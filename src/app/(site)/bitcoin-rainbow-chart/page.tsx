@@ -6,6 +6,7 @@ import { ogImage, datasetJsonLd } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { AdSlot } from "@/components/ads/AdSlot";
+import { CommodityRadarCTA } from "@/components/CommodityRadarCTA";
 import { FaqSection } from "@/components/FaqSection";
 import { getRainbowStudy, RAINBOW_BANDS, type RainbowStudy } from "@/lib/research/btc-rainbow";
 
@@ -174,6 +175,8 @@ export default function BitcoinRainbowPage() {
             Daily closes {study.start} → {study.end}. Log regression fit r² = {study.r2.toFixed(2)}. Source: our own price history.
           </p>
         </div>
+
+        <CommodityRadarCTA placement="rainbow-cost" />
 
         <AdSlot slot="rainbow-mid" className="mt-12" />
 
