@@ -369,7 +369,52 @@ export const glossaryTerms: GlossaryTerm[] = [
     category: "trading",
     short: "The live list of buy and sell orders waiting at each price.",
     body: "The order book stacks bids (buyers) below the current price and asks (sellers) above it; the gap between the best bid and best ask is the spread. A deep book absorbs large orders with little slippage; a thin one lets a single order walk the price.",
-    links: [{ label: "Order types explained", href: "/guides/crypto-order-types-explained" }, { label: "Slippage", href: "/glossary/slippage" }],
+    links: [{ label: "Trade cost calculator", href: "/tools/trade-cost-calculator" }, { label: "Slippage", href: "/glossary/slippage" }, { label: "Order types explained", href: "/guides/crypto-order-types-explained" }],
+    updatedAt: "2027-01-01",
+    sections: [
+      {
+        h2: "How to read an order book",
+        paragraphs: [
+          "Bids are offers to buy, asks are offers to sell. The highest bid and the lowest ask are the best prices available right now, and the gap between them is the spread. The mid price is halfway between the two: (best bid + best ask) ÷ 2. To compare pairs with different prices, express the spread as a share of the mid price: (best ask − best bid) ÷ mid price × 100.",
+          "Public feeds usually add all orders at one price into a single level. [Coinbase Exchange's order book documentation](https://docs.cdp.coinbase.com/api-reference/exchange-api/rest-api/products/get-product-book) (checked 1 January 2027), for example, offers the best bid and ask only, an aggregated book and a non-aggregated one.",
+        ],
+      },
+      {
+        h2: "Worked example: spread and depth",
+        paragraphs: [
+          "Round numbers chosen to show the arithmetic, not a real market. Total units is the running sum from the best price outward, which traders call depth.",
+        ],
+        table: {
+          head: ["Side", "Price", "Units", "Total units"],
+          rows: [
+            ["Ask 3", "$100.50", "1.0", "2.0"],
+            ["Ask 2", "$100.20", "0.5", "1.0"],
+            ["Ask 1 (best)", "$100.00", "0.5", "0.5"],
+            ["Bid 1 (best)", "$99.80", "0.8", "0.8"],
+            ["Bid 2", "$99.60", "1.2", "2.0"],
+            ["Bid 3", "$99.30", "2.0", "4.0"],
+          ],
+        },
+      },
+      {
+        h2: "What the book says about your trade",
+        paragraphs: [
+          "The spread is $100.00 − $99.80 = $0.20, the mid price is $99.90, and the spread is 0.20% of it.",
+          "A market buy of 2 units takes all three ask levels and costs $200.60, an average of $100.30. A market sell of 2 units takes two bid levels: 0.8 × $99.80 + 1.2 × $99.60 = $199.36, an average of $99.68. Buying and selling back at once would lose $1.24, about 0.62% of the purchase, before any fee. A small order pays mostly the spread; a larger one also pays [slippage](/glossary/slippage).",
+        ],
+      },
+      {
+        h2: "What an order book does not show",
+        paragraphs: [
+          "It is a snapshot. Orders can be cancelled before yours arrives, so visible depth is not a promise. Some venues allow orders that show only part of their size. Automated market makers on decentralised exchanges price trades from a liquidity pool and have no order book of this kind.",
+        ],
+      },
+    ],
+    faq: [
+      { q: "What does a wide spread mean?", a: "Few orders compete near the current price, so entering and leaving a position costs more. It is common on thinly traded pairs." },
+      { q: "What is a buy wall or a sell wall?", a: "An unusually large order, or group of orders, at one price. It can be cancelled at any moment, so it does not guarantee that the price will stop there." },
+      { q: "Does a limit order appear in the order book?", a: "Usually yes, if it does not fill immediately: it rests at its price until it is matched or cancelled. A market order takes resting orders and does not wait in the book." },
+    ],
   },
   {
     slug: "perpetual-futures",

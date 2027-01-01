@@ -5,7 +5,7 @@ import { platforms } from "@/lib/platforms";
 import goMap from "@/lib/go-map.generated.json";
 
 /** Manual /go offers that live outside platforms.ts (see scripts/build-go-redirects.ts EXTRA). */
-const MANUAL_OFFER_SLUGS = new Set(["2ndnumber", "ishosting", "protonvpn", "expressvpn", "amazon"]);
+const MANUAL_OFFER_SLUGS = new Set(["commodity-radar", "2ndnumber", "ishosting", "protonvpn", "expressvpn", "amazon"]);
 
 describe("go-token signed round-trip", () => {
   const id = "binance";

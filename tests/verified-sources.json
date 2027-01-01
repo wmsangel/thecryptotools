@@ -9,6 +9,7 @@
     "https://www.circle.com/transparency"
   ],
   "urls": [
+    "https://docs.cdp.coinbase.com/api-reference/exchange-api/rest-api/products/get-product-book",
     "https://3commas.io",
     "https://3commas.io/pricing",
     "https://bitcoin.org/bitcoin.pdf",
